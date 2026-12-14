@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore Microsoft 365 Administration: Notes</title>
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --panel: #ffffff;
+            --text: #1d2433;
+            --muted: #5b667a;
+            --line: #e1e5ee;
+            --accent: #0f6cbd;
+            --accent-soft: #e6f0fa;
+            --code: #eef1f7;
+            --note: #fff7e0;
+            --note-line: #f0c040;
+            --sb: #101826;
+            --sb-text: #c9d3e4;
+            --sb-hover: #1b2740;
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root {
+                --bg: #0e131d;
+                --panel: #161d2b;
+                --text: #e6ebf4;
+                --muted: #93a0b8;
+                --line: #263147;
+                --accent: #5aa9f0;
+                --accent-soft: #18283f;
+                --code: #1d2638;
+                --note: #2a2513;
+                --note-line: #a6821c;
+                --sb: #0a0f18;
+                --sb-hover: #162036
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+        }
+
+        #sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 300px;
+            background: var(--sb);
+            color: var(--sb-text);
+            overflow-y: auto;
+            padding: 16px 12px 40px;
+            z-index: 30;
+            transition: transform .25s
+        }
+
+        #sidebar h1 {
+            font-size: 15px;
+            margin: 4px 8px 12px;
+            color: #fff;
+            line-height: 1.3
+        }
+
+        #filter {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #2a3753;
+            background: #0d1522;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 14px
+        }
+
+        .grp {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: #7f8fab;
+            margin: 16px 8px 4px
+        }
+
+        #sidebar a {
+            display: block;
+            padding: 7px 10px;
+            border-radius: 8px;
+            color: var(--sb-text);
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.35
+        }
+
+        #sidebar a:hover {
+            background: var(--sb-hover)
+        }
+
+        #sidebar a.active {
+            background: var(--accent);
+            color: #fff
+        }
+
+        #menuBtn {
+            display: none;
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 40;
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+        #backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            z-index: 20
+        }
+
+        main {
+            margin-left: 300px;
+            padding: 32px clamp(16px, 4vw, 56px) 80px;
+            max-width: 1100px
+        }
+
+        .session {
+            display: none
+        }
+
+        .session.show {
+            display: block
+        }
+
+        .session>h2 {
+            font-size: clamp(22px, 3vw, 30px);
+            margin: 0 0 4px;
+            line-height: 1.25
+        }
+
+        .crumb {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 16px 0
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            color: var(--accent)
+        }
+
+        .card h4 {
+            margin: 14px 0 4px;
+            font-size: 15px
+        }
+
+        p {
+            margin: 8px 0
+        }
+
+        ul {
+            margin: 8px 0;
+            padding-left: 22px
+        }
+
+        li {
+            margin: 4px 0
+        }
+
+        code {
+            background: var(--code);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: .9em
+        }
+
+        .tw {
+            overflow-x: auto;
+            margin: 10px 0;
+            border: 1px solid var(--line);
+            border-radius: 10px
+        }
+
+        .learn-figure {
+            margin: 12px 0 4px
+        }
+
+        .learn-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        .learn-figure figcaption {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 520px;
+            font-size: 14.5px
+        }
+
+        th,
+        td {
+            padding: 9px 12px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            background: var(--accent-soft);
+            font-weight: 600
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .note {
+            background: var(--note);
+            border-left: 4px solid var(--note-line);
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 15px
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 28px
+        }
+
+        .nav button {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        .nav button:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--accent), #0a3d73);
+            color: #fff;
+            border-radius: 16px;
+            padding: 26px 24px;
+            margin-bottom: 18px
+        }
+
+        .hero h2 {
+            margin: 0 0 8px;
+            color: #fff
+        }
+
+        .hero p {
+            margin: 4px 0;
+            opacity: .95
+        }
+
+        .chip {
+            display: inline-block;
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 12.5px;
+            margin: 2px 4px 2px 0
+        }
+
+        @media (max-width:900px) {
+            #sidebar {
+                transform: translateX(-100%)
+            }
+
+            #sidebar.open {
+                transform: none
+            }
+
+            #backdrop.open {
+                display: block
+            }
+
+            #menuBtn {
+                display: block
+            }
+
+            main {
+                margin-left: 0;
+                padding-top: 64px
+            }
+        }
+
+        @media print {
+
+            #sidebar,
+            #menuBtn,
+            .nav {
+                display: none
+            }
+
+            main {
+                margin: 0
+            }
+
+            .session {
+                display: block !important;
+                page-break-after: always
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="menuBtn" aria-label="Open menu">&#9776; Menu</button>
+    <div id="backdrop"></div>
+    <nav id="sidebar">
+        <h1>Explore Microsoft 365 administration</h1>
+        <input id="filter" type="search" placeholder="Filter sections...">
+        <div id="navlist"></div>
+    </nav>
+    <main id="content"></main>
+
+    <script>
+        /* Data model: extend by appending to SESSIONS */
+        const SESSIONS = [
+
+            {
+                id: 'overview', group: 'Start here', title: 'Learning path overview', blocks: [
+                    {t: 'hero', x: '<h2>Explore Microsoft 365 administration</h2><p>Beginner learning path, 3 modules, about 3 hr 10 min. Sets up core services, manages users and access securely, and protects organisational data with built-in tools and best practices.</p><p><span class="chip">Administrator</span><span class="chip">Functional Consultant</span><span class="chip">Microsoft 365</span><span class="chip">Identity and access</span><span class="chip">Threat protection</span><span class="chip">Insider risk</span><span class="chip">AI</span></p>'},
+                    {t: 'card', h: 'Prerequisites', x: [{t: 'ul', x: ['Basic functional experience with Microsoft 365 services.', 'Proficient understanding of general IT practices.']}]},
+                    {
+                        t: 'card', h: 'Modules', x: [{
+                            t: 'table', h: ['#', 'Module', 'Units', 'Focus'], r: [
+                                ['1', 'Explore Microsoft 365 security foundations', '10 (about 81 min)', 'Zero Trust, threat protection, identity and authentication, access, Entra, troubleshooting'],
+                                ['2', 'Introduction to Microsoft 365 core services and admin controls', '8', 'Ecosystem, admin center, Exchange / Teams / SharePoint setup, security foundations, RBAC'],
+                                ['3', 'Protect and govern Microsoft 365 data', '8 (about 62 min)', 'Purview, data risks, compliance and eDiscovery, oversharing, Copilot data protection']]
+                        }]
+                    },
+                    {t: 'note', x: 'Source: Microsoft Learn learning path <b>learn.microsoft.com/training/paths/explore-microsoft-365-administration</b> and its module unit pages. Use the sidebar to jump to any unit; use Quick revision before an assessment.'}
+                ]
+            },
+
+            /* MODULE 1 */
+            {
+                id: 'm1u2', group: 'Module 1: Security foundations', title: 'Unit 2: Zero Trust security model', blocks: [
+                    {t: 'p', x: 'Zero Trust is a paradigm shift from perimeter-based security. Traditional models trust the internal network; Zero Trust trusts <b>no user, device or application by default</b>, wherever it sits. It matters most in hybrid work, where users connect from many devices outside the firewall. It is a strategy, not a product, applied in layers using Microsoft Entra ID, Microsoft Defender, Intune and Purview.'},
+                    {
+                        t: 'card', h: 'Why Zero Trust?', x: [
+                            {t: 'p', x: 'The model responds to four changes: complex IT environments, the limits of trusted-network security, assets moving beyond the network, and attacks increasingly targeting identities.'},
+                            {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/zero-trust-conversation.png', alt: 'Why Zero Trust: IT security is complex, trusted-network security has limits, assets leave the network, and attackers target identities.', caption: 'Zero Trust addresses changing work patterns and identity-focused attacks.', source: 'https://learn.microsoft.com/training/modules/explore-microsoft-365-security-foundations/2-analyze-zero-trust-security-model/'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Principle 1: Verify explicitly', x: [
+                            {t: 'p', x: 'Every access request (user, device, application) is authenticated and authorised using all available signals: identity attributes, device health, location, behaviour, risk level. Decisions are dynamic, not based on static credentials.'},
+                            {t: 'ul', x: ['<b>Conditional Access (Entra ID):</b> rules based on identity, device compliance, location, app sensitivity, real-time risk. Example: require MFA for SharePoint Online from outside the corporate network; block non-compliant Intune devices. Supports session controls (read-only, no downloads) and combined conditions. Secure Score highlights gaps; policies can be simulated before deployment.', '<b>Risk-based authentication:</b> Entra Identity Protection uses machine learning and global threat intelligence to detect impossible travel, unfamiliar sign-in properties and known compromised credentials; access is blocked, challenged with MFA or allowed with restrictions.', '<b>MFA:</b> second factor (app notification, biometric, hardware token). Passwordless options: Windows Hello, FIDO2 keys. Risk-based MFA prompts only when needed.']}]
+                    },
+                    {
+                        t: 'card', h: 'Principle 2: Least privilege access', x: [
+                            {t: 'p', x: 'Grant only the minimum access needed. Shrinks the attack surface and contains damage if an account is compromised. Requires mapping which users need which systems under what conditions.'},
+                            {t: 'ul', x: ['<b>RBAC:</b> predefined roles. Example: helpdesk gets Password Administrator (reset passwords, no mailbox access). Prevents privilege creep, enforces separation of duties.', '<b>Privileged Identity Management (PIM):</b> just-in-time (JIT) elevation, with approval workflow and audit logging; privileges auto-revoked after the task.']}]
+                    },
+                    {
+                        t: 'card', h: 'Principle 3: Assume breach', x: [
+                            {t: 'p', x: 'Shift from prevention to containment: treat every user, device, app and piece of infrastructure as potentially compromised. Emphasis on segmentation, continuous monitoring and rapid response.'},
+                            {t: 'ul', x: ['<b>Defender for Endpoint:</b> behavioural analytics detect lateral movement, privilege escalation, ransomware; auto-isolate devices; timeline and forensic views.', '<b>Microsoft Sentinel:</b> aggregates logs and alerts from Microsoft and non-Microsoft sources, correlates events with ML, runs automated playbooks. Example chain: phishing email (Defender for Office 365), compromised account (Entra ID), malicious file (SharePoint).', '<b>Defender for Identity:</b> detects Pass-the-Hash, Golden Ticket and domain enumeration; important for hybrid environments.']}]
+                    },
+                    {
+                        t: 'card', h: 'Six pillars', x: [
+                            {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/zero-trust-principles.png', alt: 'The six Zero Trust pillars: identity, endpoints, data, applications, infrastructure, and network.', caption: 'Six connected pillars guide Zero Trust visibility, automation, and orchestration.', source: 'https://learn.microsoft.com/training/modules/explore-microsoft-365-security-foundations/2-analyze-zero-trust-security-model/'},
+                            {
+                                t: 'table', h: ['Pillar', 'Key tools', 'What it does', 'Example'], r: [
+                                ['Identity', 'Entra ID, Conditional Access, Windows Hello for Business, FIDO2, Authenticator', 'Central authentication and authorisation; passwordless; risk-based access; federation with Google or Facebook under corporate policy', 'Known device and trusted location: seamless; unknown device abroad: MFA or block'],
+                                ['Endpoints', 'Intune, Defender for Endpoint, Endpoint Analytics', 'Compliance policies (encryption, antivirus, minimum OS); app protection for BYOD; compliance feeds Conditional Access', 'Jailbroken iPhone blocked from Teams'],
+                                ['Applications', 'Defender for Cloud Apps, Entra App Proxy', 'Visibility of shadow IT; session controls; reverse-proxy access to on-premises apps', 'Upload to personal Dropbox blocked'],
+                                ['Data', 'Purview Information Protection, DLP', 'Classify, label, encrypt; labels persist across services; DLP blocks, warns or allows with justification', 'Card numbers auto-labelled Confidential and encrypted'],
+                                ['Infrastructure', 'Defender for Cloud, Azure Policy', 'Posture assessment incl. AWS and Google Cloud; ISO 27001 and NIST; governance (VM sizes, tagging, encryption)', 'VM without endpoint protection flagged'],
+                                ['Network', 'Azure Firewall, VPN Gateway, Defender for Identity', 'Segmentation; limit outbound traffic; secure remote access; detect lateral movement', 'Firewall restricts outbound to safe destinations']]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                id: 'm1u3', group: 'Module 1: Security foundations', title: 'Unit 3: Implement Zero Trust in Microsoft 365', blocks: [
+                    {t: 'p', x: 'Implementation is a <b>continuous process</b>, not a single product or one-time configuration: assess, apply layered controls, refine. It needs cross-team coordination and continuous monitoring, tailored to risk profile and regulations. Six phases:'},
+                    {t: 'card', h: 'Phase 1: Assess current security posture', x: [{t: 'ul', x: ['Identify critical resources, who accesses them and under what conditions.', '<b>Microsoft Secure Score:</b> quantitative posture measure; finds gaps like missing MFA, outdated DLP, excessive admin privileges. Example: score 45/100 suggests no MFA and unlabelled data. Recommends enabling MFA for all, Conditional Access, sensitivity labels; prioritise by impact and feasibility.', '<b>Microsoft Purview Compliance Manager:</b> maps configuration to standards such as HIPAA and ISO 27001 with improvement actions.']}]},
+                    {t: 'card', h: 'Phase 2: Enable identity protection', x: [{t: 'p', x: 'Identity is the first and most critical control plane. Securing it means continuously evaluating trust, not just authenticating.'}, {t: 'ul', x: ['<b>Conditional Access policies:</b> rules on user, device, location, risk; enforced in real time using Microsoft threat intelligence; risky sign-ins can force password reset or block. Example: Teams only for compliant device, trusted location, low risk.', '<b>Risk-based authentication:</b> ML detects impossible travel (two locations within minutes), unfamiliar properties, leaked credentials.', '<b>Identity governance:</b> access reviews and entitlement management; temporary project members get time-limited access with automatic expiry; reduces privilege creep.']}]},
+                    {t: 'card', h: 'Phase 3: Enforce endpoint compliance', x: [{t: 'ul', x: ['<b>Endpoint compliance policies (Intune):</b> encryption, antivirus, OS version; failing devices blocked or quarantined. Example: BitLocker and latest patches required for OneDrive.', '<b>App protection policies:</b> app-level encryption and isolation, ideal for BYOD. Example: Outlook on iOS blocks copy-paste, needs PIN, encrypts data on unmanaged devices; Teams read-only on personal devices.', '<b>Endpoint Analytics:</b> device performance, crashes, outdated drivers, insecure settings; prioritise remediation. Combined with Conditional Access so compliance is a dynamic access factor.']}]},
+                    {t: 'card', h: 'Phase 4: Classify and protect data', x: [{t: 'p', x: 'Data is the target of most attacks. Use Purview Information Protection and DLP.'}, {t: 'ul', x: ['<b>Sensitivity labels:</b> classify by content and context; manual or automatic; enforce encryption and access limits; persist across Exchange, SharePoint, OneDrive, Teams. "Highly Confidential" email can be limited to internal recipients with MFA.', '<b>DLP policies:</b> across Exchange, SharePoint, OneDrive, Teams. Example: spreadsheet with SSNs is blocked, warned, or needs justification; tailor by department, data type, risk.', '<b>Policy tuning and incident response:</b> monitor violations, reduce false positives, use Purview dashboards.']}]},
+                    {t: 'card', h: 'Phase 5: Monitor and respond to threats', x: [{t: 'ul', x: ['<b>Defender for Endpoint:</b> behavioural analytics and threat intelligence; example: device talking to a known command-and-control server is auto-isolated; integrates with Intune for remediation (reset device, revoke access).', '<b>Microsoft Sentinel:</b> cloud-native <b>SIEM</b>; ML correlates multi-stage attacks; automated playbooks; dashboards (failed sign-ins, malware, policy violations); hunting queries.', '<b>Defender for Identity:</b> monitors <b>on-premises Active Directory domain controller</b> traffic and Windows events for credential theft, reconnaissance, lateral movement; works with Entra ID Protection inside Defender XDR for a unified hybrid view.']}]},
+                    {t: 'card', h: 'Phase 6: Educate users', x: [{t: 'p', x: 'Users are often the weakest link.'}, {t: 'ul', x: ['<b>Attack simulation training</b> (Defender for Office 365): realistic phishing simulations (credential harvesting, BEC); clickers get training; reports on susceptibility.', '<b>Security awareness campaigns</b> via Viva Learning, Teams, email: password hygiene, data handling, incident reporting.', '<b>Role-specific training:</b> finance (invoice fraud), developers (secure coding), executives (strategic risk).']}]}
+                ]
+            },
+
+            {
+                id: 'm1u4', group: 'Module 1: Security foundations', title: 'Unit 4: Threat protection and intelligence', blocks: [
+                    {
+                        t: 'card', h: 'Microsoft Defender XDR', x: [
+                            {t: 'p', x: 'Coordinates detection, prevention, investigation and response across Microsoft 365, covering <b>pre-breach</b> (block before it reaches users) and <b>post-breach</b> (investigate, contain, remediate). Uses trillions of daily signals; a campaign found in one region can be blocked worldwide in minutes.'},
+                            {
+                                t: 'table', h: ['Component', 'Protects against', 'Example'], r: [
+                                    ['Defender for Office 365', 'Phishing, business email compromise (BEC), malware in email and collaboration tools', 'Blocks link to fake sign-in page'],
+                                    ['Defender for Endpoint', 'EDR, antivirus, attack surface reduction, automated investigation and response', 'Quarantines laptop with ransomware'],
+                                    ['Defender for Identity', 'Identity threats from on-premises Active Directory: lateral movement, pass-the-hash, Kerberos ticket abuse', 'Alert when stolen credentials move laterally'],
+                                    ['Defender for Cloud Apps', 'Shadow IT, app governance, data exfiltration', 'Flags upload to personal Dropbox']]
+                            },
+                            {t: 'note', x: '<b>Purview is not part of Defender XDR</b> but integrates with it for data security investigations and insider risk management. Purview services are licensed within Microsoft 365 suites and are not freestanding like Defender services.'}]
+                    },
+                    {
+                        t: 'card', h: 'Core threat protection features', x: [
+                            {t: 'h4', x: 'Anti-phishing'},
+                            {t: 'ul', x: ['<b>Spoof intelligence:</b> sender impersonating your domain (hr@yourcompany.com from an unauthorised IP).', '<b>Impersonation protection:</b> mimics of users or executives (ceo@yourcompany.net) and lookalike domains.', '<b>Safe Links:</b> rewrites URLs and scans at time of click, so a document later swapped with malware is still caught.']},
+                            {t: 'h4', x: 'Anti-malware'},
+                            {t: 'ul', x: ['Multiple scanning engines across Exchange Online, SharePoint, OneDrive, Teams.', '<b>Zero-hour Auto Purge (ZAP):</b> retroactively removes malicious messages after new threats are identified.', '<b>Common attachment filter:</b> block .exe, .js, .vbs (invoice.js is quarantined).']},
+                            {t: 'h4', x: 'Anti-spam and transport rules'},
+                            {t: 'ul', x: ['Heuristics, machine learning, reputation; learns from users marking Junk or Not junk.', '<b>Transport (mail flow) rules:</b> custom logic, e.g. block external mail with "wire transfer" in the subject, force encryption, redirect attachments to a review mailbox.', 'Connection filtering (known bad IPs), outbound spam protection (compromised accounts), quarantine policies (release false positives, trust sender).']}]
+                    },
+                    {
+                        t: 'card', h: 'Threat intelligence', x: [{
+                            t: 'table', h: ['Tool', 'What it is', 'Key points'], r: [
+                                ['Microsoft Threat Intelligence Center (MSTIC)', 'Microsoft global security operations hub', 'Analyses <b>65+ trillion signals a day</b>; nation-state actor tracking; dark web monitoring; endpoint telemetry; feeds intelligence into products'],
+                                ['Threat Explorer', 'Real-time investigation in <b>Defender for Office 365 Plan 2</b>', 'Live email threats; pivot by sender, subject, URL, file hash; see delivered / blocked / clicked; act from the pane (delete mail, block sender, start automated investigation)'],
+                                ['Threat Analytics', 'Curated reports from Microsoft researchers', 'Attacker behaviour, mapped to <b>MITRE ATT&amp;CK</b>, remediation steps; integrated in the Defender XDR portal']]
+                        }]
+                    }
+                ]
+            },
+
+            {
+                id: 'm1u5', group: 'Module 1: Security foundations', title: 'Unit 5: Identity and authentication', blocks: [
+                    {t: 'p', x: '<b>Identity</b> = who is trying to access? <b>Authentication</b> = how do we prove it? Both handled by <b>Microsoft Entra ID</b>.'},
+                    {t: 'card', h: 'Identity in Microsoft 365', x: [{t: 'ul', x: ['An identity has a username (UPN, e.g. jane.doe@contoso.com), a sign-in method, attributes (title, department, groups) and permissions.', '<b>Cloud-only:</b> created and managed entirely in Entra ID.', '<b>Hybrid:</b> originates in on-premises Active Directory and is synchronised to Entra ID with <b>Microsoft Entra Connect Sync</b> or <b>Cloud Sync</b>.', 'Once authenticated, Entra ID authorises based on roles, group membership and policies.']}]},
+                    {
+                        t: 'card', h: 'Sign-in methods', x: [{
+                            t: 'table', h: ['Method', 'How it works'], r: [
+                                ['Microsoft Authenticator', 'TOTP or push notification (2FA); passwordless with biometric or device PIN'],
+                                ['FIDO2 security keys', 'USB or NFC token; public-key cryptography; no password transmitted (useful on public kiosks)'],
+                                ['Windows Hello', 'Face, fingerprint or PIN tied to the device; MFA = something you have (device) + something you are (biometric)'],
+                                ['Certificate-based authentication (CBA)', 'Certificate on smart card or device; proves possession of private key, usually plus PIN']]
+                        },
+                        {t: 'ul', x: ['<b>MFA:</b> two or more verification forms; drastically cuts account compromise even when a password is stolen.', '<b>Self-Service Password Reset (SSPR):</b> user registers methods (phone, Authenticator) and resets without helpdesk.', '<b>Entra Identity Protection:</b> ML detects risky sign-ins and behaviour; can require extra verification, block, or flag.', 'Policy options: MFA for all or only high risk; require passwordless; block legacy authentication; monitor activity.']}]
+                    },
+                    {
+                        t: 'card', h: 'Authentication in hybrid environments', x: [{
+                            t: 'table', h: ['Method', 'Behaviour', 'When to use'], r: [
+                                ['Password hash synchronization (PHS)', 'Hash of the password hash synced to the cloud; sign-in validated in the cloud, no on-premises server involved', 'Simplest and most resilient; <b>most commonly recommended</b>; supports Identity Protection and smart lockout'],
+                                ['Pass-through authentication (PTA)', 'Encrypted request queued in cloud; on-premises agent validates against Active Directory in real time; passwords never stored in the cloud', 'Need real-time on-premises validation or compliance forbids cloud hashes'],
+                                ['Federation (e.g. AD FS)', 'Redirect to on-premises federation server which issues a token Entra ID trusts', 'Highly regulated, custom sign-in pages; more infrastructure; Microsoft now recommends PHS or PTA']]
+                        },
+                        {t: 'p', x: 'PHS and PTA are configured through Entra Connect Sync or Cloud Sync.'}]
+                    },
+                    {t: 'card', h: 'Single sign-on (SSO)', x: [{t: 'ul', x: ['Sign in once to Entra ID (identity provider); a short-lived <b>token</b> is reused across Outlook, SharePoint, Teams, OneDrive and approved non-Microsoft apps (Salesforce, Adobe, ServiceNow) until the session expires or risk changes.', '<b>Cloud-only setup:</b> no on-premises dependency; typical of cloud-first organisations and small to mid-sized businesses.', '<b>Hybrid setup:</b> identities synced from on-premises Active Directory; domain-joined machines sign in automatically.', 'Device-based: Intune SSO extensions on iOS and macOS; on Entra-joined or hybrid-joined Windows, SSO is default via Windows Integrated Authentication.', 'Example: Jane signs into an Entra-joined laptop with Windows Hello; Outlook, Teams and OneDrive open without prompts; on her phone Authenticator signs her into Teams.', 'Benefit: fewer password prompts means less reuse of weak passwords and fewer phishing opportunities. SSO + Conditional Access + MFA = seamless and secure.']}]}
+                ]
+            },
+
+            {
+                id: 'm1u6', group: 'Module 1: Security foundations', title: 'Unit 6: Manage access and permissions', blocks: [
+                    {t: 'p', x: '<b>Authorization</b> decides what an authenticated user may do, enforcing least privilege. Layered: admin roles (broad), resource-specific permissions (narrow), Conditional Access (contextual).'},
+                    {t: 'card', h: 'Authorization mechanisms', x: [{t: 'ul', x: ['<b>RBAC:</b> built-in, service-specific Entra roles. Global Administrator (full control, only a few trusted people), Exchange Administrator, SharePoint Administrator, Teams Administrator, User Administrator, and more; custom roles possible.', '<b>Group-based and resource-specific:</b> for normal users. Microsoft 365 Group membership grants shared mailbox, calendar, SharePoint site, Planner. SharePoint levels: site, library, folder, file; built-in roles <b>Visitor</b> (read), <b>Member</b> (edit), <b>Owner</b> (full control).', '<b>Conditional Access:</b> dynamic rules from risk, device compliance, location, app sensitivity.', '<b>PIM:</b> just-in-time admin roles with automatic removal.', '<b>Access packages</b> (entitlement management): bundle permissions across resources with workflows and approval; good for onboarding and external collaborators.', '<b>Sensitivity labels:</b> restrict print, copy, forward; protection follows the document.']}]},
+                    {
+                        t: 'card', h: 'Users and groups', x: [
+                            {t: 'p', x: 'A <b>user</b> in Entra ID is an individual identity (UPN, credentials, licences, roles): employees, guests, service accounts. Properties (title, department, manager) drive organisation and automation. <b>Groups</b> assign access at scale and simplify onboarding and offboarding.'},
+                            {
+                                t: 'table', h: ['Group type', 'Purpose', 'Notes'], r: [
+                                    ['Security group', 'Assign permissions to SharePoint, Teams, mailboxes, Conditional Access', 'Access only; no mailbox or storage of its own'],
+                                    ['Microsoft 365 group', 'Collaboration', 'Auto-creates shared mailbox, calendar, SharePoint library, Planner board, optional Teams workspace; permissions at group level'],
+                                    ['Mail-enabled security group', 'Permissions plus email distribution', 'Works as security group and distribution list'],
+                                    ['Distribution group', 'Email distribution only', 'Cannot assign permissions (e.g. Company Announcements)'],
+                                    ['Dynamic group', 'Membership by attributes (e.g. Department = Sales)', 'Auto add and remove; <b>no manual membership</b>; can be security or Microsoft 365 type']]
+                            }]
+                    },
+                    {t: 'card', h: 'Group administration', x: [{t: 'ul', x: ['<b>Microsoft 365 admin center:</b> everyday tasks, small to medium environments.', '<b>Microsoft Entra admin center:</b> dynamic group rules, Conditional Access tied to groups, audit and sign-in logs.', '<b>PowerShell and Microsoft Graph API:</b> bulk and automated changes, HR system integration.', 'Best practice: align groups to departments (Finance Team), projects (Product Launch Q1) and dynamic attributes; keep membership current so leaving a group revokes access.']}]}
+                ]
+            },
+
+            {
+                id: 'm1u7', group: 'Module 1: Security foundations', title: 'Unit 7: Identity and access management in Microsoft Entra', blocks: [
+                    {
+                        t: 'card', h: 'Microsoft Entra family', x: [{
+                            t: 'table', h: ['Capability', 'Purpose'], r: [
+                                ['Entra ID', 'Central directory: authentication, SSO, groups and roles, app integration'],
+                                ['Conditional Access', 'Dynamic, risk-based access policies (MFA, device compliance, geography)'],
+                                ['Identity Secure Score', 'Tracks identity posture; prioritised recommendations; benchmarking'],
+                                ['Privileged Identity Management (PIM)', 'Just-in-time privileged access to Entra and Azure roles'],
+                                ['Entra ID Governance', 'Identity lifecycle, entitlement management, access reviews'],
+                                ['Entra ID Protection', 'ML detection of compromised accounts and risky sign-ins; automated remediation'],
+                                ['Entra Verified ID', 'Decentralised identity: issue, present, verify digital credentials'],
+                                ['Entra Permissions Management', 'Visibility and right-sizing of permissions across Azure, AWS, Google Cloud'],
+                                ['Entra Internet Access and Private Access', 'Zero Trust replacements for VPN and proxy']]
+                        }]
+                    },
+                    {
+                        t: 'card', h: 'Conditional Access', x: [
+                            {t: 'p', x: 'Policy engine that evaluates signals in real time to grant or restrict access.'},
+                            {t: 'ul', x: ['<b>Signals:</b> user and sign-in risk (low, medium, high), device state (Intune compliance), application sensitivity, location and IP, session context (Defender for Cloud Apps).']},
+                            {t: 'h4', x: 'Common policies'},
+                            {t: 'ul', x: ['Require MFA for external access.', 'Block access from unmanaged devices (SharePoint, OneDrive need Intune-compliant device).', 'Require risk mitigation for high-risk users (block or MFA).', 'Enforce Terms of Use acceptance.', 'Restrict guests to specific apps (Teams or one SharePoint site).', '<b>Block legacy authentication</b> (POP3, IMAP, SMTP) to stop brute force and password spray.', 'Apply session controls with Defender for Cloud Apps (monitor, block downloads, watermark).']},
+                            {t: 'note', x: 'Use the <b>What If</b> tool in the Entra admin center to simulate policy impact before deployment. Example scenario: Windows 365 Cloud PC requires MFA every sign-in, compliant Intune device, approved regions and low user risk.'}]
+                    },
+                    {t: 'card', h: 'Identity Secure Score', x: [{t: 'ul', x: ['<b>Security recommendations:</b> curated, each worth points (enforce MFA, remove stale accounts, block legacy protocols, configure Conditional Access).', '<b>Improvement actions:</b> step-by-step tasks linked to recommendations.', '<b>Action statuses:</b> Completed, Planned, Resolved via Third Party, Risk Accepted.', '<b>Benchmarking</b> against similar organisations by industry, region or size.', 'Example: 30% MFA registration, 100+ inactive accounts, legacy auth allowed; fixing them raised the score 40 points and the trend graph proved progress to auditors.']}]},
+                    {
+                        t: 'card', h: 'Privileged Identity Management (PIM)', x: [
+                            {t: 'p', x: 'Just-in-time access to sensitive roles instead of permanent admin rights. Reduces the attack surface by limiting time and scope of elevated access.'},
+                            {t: 'ul', x: ['<b>Time-bound activation</b> (e.g. Security Administrator for two hours).', '<b>MFA and business justification</b> on activation.', '<b>Approval workflows</b> (team lead or manager approves).', '<b>Access reviews and expiration</b> (e.g. re-approve after 30 days); prevents privilege creep.', '<b>Audit logs and alerts</b> in Entra admin center and Microsoft Sentinel; alert on Global Administrator activation.']},
+                            {t: 'h4', x: 'Example flow'},
+                            {t: 'ul', x: ['Engineer is <b>eligible</b> for Network Contributor.', 'Requests activation for 4 hours: MFA plus justification.', 'Team lead approves.', 'Access works for the window, then revokes automatically.', 'Logged and reviewed at quarterly access review (supports ISO 27001).']}]
+                    }
+                ]
+            },
+
+            {
+                id: 'm1u8', group: 'Module 1: Security foundations', title: 'Unit 8: Troubleshoot and monitor identity security', blocks: [
+                    {t: 'card', h: 'Tools', x: [{t: 'ul', x: ['<b>Microsoft Entra admin center:</b> main hub for identity troubleshooting.', '<b>Sign-in logs:</b> every sign-in attempt: time, location, device, app, MFA result, Conditional Access policies applied, failure reason; filter by user, app, IP, date.', '<b>What If tool:</b> simulate Conditional Access for a chosen user, device and app without a real sign-in.']}]},
+                    {
+                        t: 'card', h: 'Common scenarios', x: [{
+                            t: 'table', h: ['Scenario', 'Diagnose and fix'], r: [
+                                ['Blocked by MFA or phishing-resistant policy', 'Check sign-in logs; confirm registered methods match policy (FIDO2, Authenticator with number matching); reset MFA registration and re-enrol; check device clock for TOTP (codes change every 30 s; clock drift fails)'],
+                                ['Conditional Access denial', 'Use What If; check device compliance in Intune; check Defender for Endpoint alerts; user remediates device (e.g. missing patches)'],
+                                ['Risky sign-in (Identity Protection)', 'Filter logs by risk level; require password reset and MFA or block; confirm anomaly first'],
+                                ['Location or IP restriction', 'Check Location and IP fields; review named locations; temporary adjustment, PIM just-in-time access, or IP allow list'],
+                                ['Legacy protocol or unsupported client', 'Check Client App field (IMAP, POP3, SMTP AUTH); legacy basic auth is retired; upgrade client, use OAuth 2.0 modern authentication; app passwords discouraged']]
+                        }]
+                    },
+                    {t: 'card', h: 'Audit logs', x: [{t: 'ul', x: ['Unified record of activity across Exchange, SharePoint, Teams, Entra.', 'Access via <b>Microsoft Purview portal</b> or PowerShell (<code>Search-UnifiedAuditLog</code>).', 'Required role: <b>Audit Logs</b> or <b>View-Only Audit Logs</b>.', 'Use cases: FileDownloaded / FileAccessed in SharePoint (exfiltration); admin role assignment changes (privilege escalation); Teams policy and mailbox permission changes.', 'Export to Excel, Power BI, Microsoft Sentinel or Splunk; automate with PowerShell; integrate with Sentinel for real-time alerting.']}]},
+                    {t: 'card', h: 'App registrations and enterprise apps', x: [{t: 'ul', x: ['<b>App registration:</b> identity and configuration metadata (authentication flows, permissions, supported account types) for integrating with the Microsoft identity platform. Created in Entra admin center, PowerShell or Graph API.', '<b>Enterprise application:</b> the service principal instance in your tenant that users and admins interact with.', 'Apps prove identity with a <b>client secret or certificate</b>: protect and rotate.', 'Custom apps (Power App reading calendars): admin reviews requested permissions; non-Microsoft apps (HR system) use SSO with certificates, group assignment and MFA; audit logs track sign-ins.', '<b>Manage user consent:</b> limit which apps users can approve to avoid over-permissioned apps.']}]}
+                ]
+            },
+
+            /* MODULE 2 */
+            {
+                id: 'm2u2', group: 'Module 2: Core services and admin controls', title: 'Unit 2: Microsoft 365 ecosystem and core services', blocks: [
+                    {
+                        t: 'card', h: 'Layered architecture', x: [{
+                            t: 'table', h: ['Layer', 'Contents'], r: [
+                                ['Identity', 'Microsoft Entra ID (formerly Azure Active Directory): authentication, Conditional Access, identity protection'],
+                                ['Service', 'Exchange, Teams, SharePoint, OneDrive, Copilot'],
+                                ['Data', '<b>Microsoft Graph</b> (RESTful API) connects data across services; powers Copilot context'],
+                                ['Intelligence', 'Copilot and AI agents using data and signals across Microsoft 365'],
+                                ['Security and compliance', 'DLP, eDiscovery, retention, auditing (Purview, Defender, Secure Score)']]
+                        },
+                        {t: 'p', x: 'Example impact: a Conditional Access change in Entra ID affects Teams, SharePoint and Exchange at once; Purview DLP applies across email, chat and files. Microsoft <b>Entra</b> is the broader platform: Entra ID, Permissions Management, Verified ID.'}]
+                    },
+                    {t: 'card', h: 'Domain names', x: [{t: 'ul', x: ['Default domain: <code>contoso.onmicrosoft.com</code>; most organisations add and verify a <b>custom domain</b> (contoso.com).', 'Verification of ownership is via <b>DNS records</b>; then configure Exchange, SharePoint, Teams to use it.', 'Multiple domains in one tenant supported (brands, subsidiaries, regions); security and compliance features respect domain boundaries.']}]},
+                    {
+                        t: 'card', h: 'Core services', x: [{
+                            t: 'table', h: ['Service', 'Key points'], r: [
+                                ['Exchange Online', 'Cloud email and calendar. Object types: <b>user mailboxes</b>, <b>shared mailboxes</b>, <b>distribution lists</b>. Transport (mail flow) rules; hybrid with on-premises; built-in anti-malware, anti-spam, DLP'],
+                                ['Microsoft Teams', 'Collaboration hub: chat, meetings, calls, apps. Built on <b>Microsoft 365 Groups and SharePoint</b>: every team provisions a SharePoint site and an Exchange group mailbox. Channels with threaded conversations, files, tabs. Policies via Teams admin center or PowerShell; assign individually, in bulk, by policy package or group'],
+                                ['SharePoint Online', 'Content management and intranet. <b>Communication sites</b> (broadcast) and <b>team sites</b> (linked to Microsoft 365 Groups). Document libraries with versioning, metadata, co-authoring; lists with Power Automate and Power Apps; folders'],
+                                ['OneDrive', 'Personal storage, typically 1 TB per user. Sync client; <b>Known Folder Move (KFM)</b> redirects Desktop, Documents, Pictures to OneDrive. Sharing links with view/edit, expiry, password; version history'],
+                                ['Copilot and agents', 'AI assistant using LLMs and organisational data: contextual assistance, content generation, workflow automation, personalised insights via Graph. Agents automate tasks, personalise help, converse in natural language; custom agents built in <b>Copilot Studio</b>']]
+                        }]
+                    },
+                    {t: 'card', h: 'Copilot as the Intelligence Layer engine', x: [{t: 'ul', x: ['Connects signals through Microsoft Graph to understand intent, relationships and workflow patterns.', 'Graph respects RBAC, sensitivity labels and Conditional Access, so Copilot only returns data the user is authorised to see.', 'Functions: contextual intelligence, cross-service automation (extract action items from Teams meeting, create Planner tasks, notify via Outlook), personalised recommendations, conversational interaction, extensibility (Copilot Studio), governance and control by IT admins.']}]},
+                    {t: 'card', h: 'Security and compliance', x: [{t: 'ul', x: ['Zero Trust: access based on identity, device health, location, behaviour; Conditional Access for MFA, risky-location blocking, compliant devices.', 'Defender XDR (incl. Defender for Office 365) against phishing, malware, BEC.', 'Purview: sensitivity labels (encryption, watermarking, access restrictions), DLP (card numbers, health records), eDiscovery, audit logs, retention.', 'Copilot respects permissions, applies DLP and labels, and logs interactions for audit.']}]}
+                ]
+            },
+
+            {
+                id: 'm2u3', group: 'Module 2: Core services and admin controls', title: 'Unit 3: Microsoft 365 admin center and key admin tools', blocks: [
+                    {t: 'card', h: 'The admin center', x: [{t: 'ul', x: ['Web portal at <code>admin.microsoft.com</code>; unified tenant management; <b>role-aware</b> (what you see depends on your roles).', 'Dashboard: user activity, licence usage, service health, recommended actions.', 'Navigation categories: Users, Devices, Roles, Billing, Reports, Settings.', 'Links out to specialised portals: Exchange admin center (EAC), Teams admin center, SharePoint admin center.']}]},
+                    {t: 'card', h: 'User and licence management', x: [{t: 'ul', x: ['Licence type determines features: <b>E3</b> = Exchange, SharePoint, Teams core productivity; <b>E5</b> adds Defender for Office 365, eDiscovery, compliance analytics.', '<b>Users &gt; Active users:</b> create users (manual or bulk import), assign or remove licences, reset passwords, configure MFA, set location, department, job title.', '<b>Billing &gt; Licenses:</b> view subscriptions, assign, purchase.', '<b>Group-based licensing:</b> auto-provisions licences to group members. Limits: maximum <b>20 groups</b> per assignment, <b>no nested groups</b>; each user needs a <b>location</b> set.', 'Example: new remote employee gets E3, MFA enabled, added to Remote Workers security group, Conditional Access applied by group.']}]},
+                    {
+                        t: 'card', h: 'Service management portals', x: [{
+                            t: 'table', h: ['Portal', 'Typical tasks'], r: [
+                                ['Exchange admin center (EAC)', 'Mailboxes (user, shared, resource); mail flow rules, connectors, accepted domains; retention policies, litigation hold'],
+                                ['Teams admin center', 'Teams and channels; meeting policies, messaging, app permissions; call quality and usage analytics'],
+                                ['SharePoint admin center', 'Site collections, storage quotas; sharing policies and access controls; activity and usage. <b>OneDrive settings are managed here</b> (sync, sharing, storage, retention, device access)']]
+                        },
+                        {t: 'note', x: 'Troubleshooting file sharing in Teams may need both Teams and SharePoint settings, because Teams files live in SharePoint.'}]
+                    },
+                    {t: 'card', h: 'Configuration tasks', x: [{t: 'ul', x: ['<b>Org Settings:</b> domains and DNS records, vanity domains, data residency, external sharing, collaboration boundaries; multitenant role, calendar sharing and collaboration settings.', '<b>Organisation profile:</b> company name, logo, contact info, branding.', '<b>Security defaults:</b> MFA for all, block legacy authentication, baseline policies.', '<b>Email signatures and disclaimers:</b> Exchange transport rules.', '<b>External sharing:</b> allow or restrict guest access, require authentication, set expiry; e.g. allow for projects, restrict for Finance and Legal.']}]},
+                    {t: 'card', h: 'Monitoring', x: [{t: 'ul', x: ['<b>Service Health dashboard:</b> real-time incidents, advisories, planned maintenance with resolution timelines; subscribe to email alerts.', '<b>Usage reports:</b> adoption and engagement across Exchange, Teams, SharePoint, OneDrive (active users, storage, collaboration).', '<b>Message Center:</b> upcoming features, deprecations, configuration recommendations.']}]},
+                    {
+                        t: 'card', h: 'PowerShell and automation', x: [{
+                            t: 'table', h: ['Module', 'Use'], r: [
+                                ['Exchange Online PowerShell', 'Mailboxes, transport rules, compliance settings'],
+                                ['Teams PowerShell Module', 'Policies, teams, provisioning'],
+                                ['SharePoint Online Management Shell', 'Sites, storage, sharing'],
+                                ['Microsoft Graph PowerShell SDK', 'Unified API access across services']]
+                        },
+                        {t: 'p', x: 'Enables bulk operations, scheduled scripts (e.g. disable mailboxes inactive 90 days, which also saves licences), and integration with other systems.'},
+                        {t: 'note', x: '<b>Outage scenario:</b> users report email problems; check Service Health (Exchange Online incident), subscribe to updates, notify users via Teams, watch Message Center, verify mail flow with Exchange PowerShell, send a follow-up and update documentation once resolved.'}]
+                    }
+                ]
+            },
+
+            {
+                id: 'm2u4', group: 'Module 2: Core services and admin controls', title: 'Unit 4: Exchange, Teams, and SharePoint configuration', blocks: [
+                    {
+                        t: 'card', h: 'Exchange Online', x: [
+                            {t: 'h4', x: 'Roles'},
+                            {t: 'ul', x: ['<b>Global administrator:</b> full access, use sparingly.', '<b>Exchange administrator:</b> mailboxes, mail flow, anti-spam.', '<b>Organization Management role group:</b> most Exchange features via EAC or PowerShell.', 'Exchange RBAC roles: <b>Role Management</b> (create and modify role groups), <b>View-Only Organization Management</b> (helpdesk-style). Manage in EAC under Roles &gt; Admin roles.', 'End users get <b>role assignment policies</b> (manage own mailbox settings, own distribution groups, Outlook on the web and mobile), not direct roles.']},
+                            {t: 'h4', x: 'Mailboxes'},
+                            {
+                                t: 'table', h: ['Type', 'Details'], r: [
+                                    ['User mailbox', 'Auto-provisioned when an Exchange Online licence is assigned; default quota (e.g. 50 GB or 100 GB); Plan 2 enables archiving and retention'],
+                                    ['Shared mailbox', 'Common address like support@contoso.com; <b>no licence needed</b> unless accessed on mobile devices; assign permissions, send-as or send-on-behalf'],
+                                    ['Resource mailbox', 'Rooms and equipment; auto accept or decline by availability, booking policies, delegates for manual approval']]
+                            },
+                            {t: 'h4', x: 'Mail flow and policies'},
+                            {t: 'ul', x: ['<b>Transport rules:</b> inspect content, headers, attachments; block, encrypt, redirect, add disclaimers (block executables; encrypt mail containing card numbers using Purview DLP).', '<b>Accepted domains</b> (verify ownership to enable mail flow) and <b>connectors</b> (route to on-premises or non-Microsoft systems; hybrid mail flow).']},
+                            {t: 'h4', x: 'Security and compliance'},
+                            {t: 'ul', x: ['<b>Retention policies:</b> retention tags and policies; e.g. keep deleted mail 30 days.', '<b>Litigation hold:</b> preserves all mailbox content including deleted items and original versions for legal discovery (e.g. CEO mailbox during an investigation).']}]
+                    },
+                    {
+                        t: 'card', h: 'SharePoint Online', x: [
+                            {t: 'ul', x: ['Roles: <b>Global administrator</b>; <b>SharePoint administrator</b> (site collections, permissions, sharing); managed in the SharePoint admin center.', 'End-user access: Microsoft 365 group membership (auto access to site) and site-level roles: Visitor (read), Member (edit), Owner (full control).']},
+                            {t: 'h4', x: 'Site provisioning'},
+                            {t: 'ul', x: ['<b>Team sites:</b> collaboration; linked to Microsoft 365 Groups; provision shared library, group mailbox, calendar.', '<b>Communication sites:</b> broadcast company news, policies, training to wide audience (e.g. HR onboarding).', '<b>Site templates:</b> document centre, project management, knowledge base; configure versioning, metadata.']},
+                            {t: 'h4', x: 'Libraries and lists'},
+                            {t: 'ul', x: ['<b>Libraries:</b> versioning, metadata tagging, content types, real-time co-authoring, approval workflows (e.g. Legal Contracts library).', '<b>Custom lists:</b> structured data (issue tracking, asset inventory); Power Automate triggers alerts.']},
+                            {t: 'h4', x: 'Permissions and sharing'},
+                            {t: 'ul', x: ['Permissions at site, library, folder or item level via SharePoint groups or Entra ID.', '<b>External sharing:</b> guest access per site, authenticated links, expiry; sensitive sites (Finance) can block it.', '<b>Permission inheritance:</b> child objects inherit from the parent container; admins can <b>break inheritance</b> for unique permissions.', 'Sharing links: View or Edit, expiry date, password; e.g. vendor link expires in 7 days, view only.']}]
+                    },
+                    {
+                        t: 'card', h: 'Microsoft Teams', x: [
+                            {t: 'ul', x: ['Roles: <b>Global administrator</b>, <b>Teams administrator</b> (team creation, policies, app integrations), managed in Teams admin center; delegate permissions under Settings &gt; Delegation &gt; Manage Delegates.', 'End users gain chats, channels, SharePoint files, apps and calendars through team membership; no elevated role needed.']},
+                            {t: 'h4', x: 'Teams and channels'},
+                            {t: 'ul', x: ['A team can be created manually or automatically when a Microsoft 365 group is provisioned with team creation; privacy public or private.', 'Channel types: <b>standard</b> (all members), <b>private</b> (selected members), <b>shared</b> (across teams).']},
+                            {t: 'h4', x: 'Policies'},
+                            {
+                                t: 'table', h: ['Policy', 'Controls'], r: [
+                                    ['Meeting policies', 'Recording, transcription, anonymous join (e.g. recording for managers only)'],
+                                    ['Messaging policies', 'Chat features, file sharing, GIFs and stickers, external chat'],
+                                    ['App permissions', 'Approve or block non-Microsoft and custom apps']]
+                            },
+                            {t: 'h4', x: 'Integration and automation'},
+                            {t: 'ul', x: ['<b>Tabs and connectors:</b> pin SharePoint, OneNote, Power BI; connectors pull in Trello or Salesforce updates.', '<b>Bots and workflows:</b> helpdesk bot; Power Automate routes approvals and unresolved issues.']}]
+                    }
+                ]
+            },
+
+            {
+                id: 'm2u5', group: 'Module 2: Core services and admin controls', title: 'Unit 5: Security, identity and compliance foundations', blocks: [
+                    {t: 'p', x: 'Baseline controls use <b>Microsoft Entra, Microsoft Purview and Microsoft Intune</b>, applied through the admin center and PowerShell, with automation and reporting.'},
+                    {t: 'card', h: 'Device access policies', x: [{t: 'ul', x: ['<b>Device compliance policies (Intune):</b> minimum standards: encryption (BitLocker), antivirus, firewall status, minimum OS version, password complexity. A compliant device is flagged in Intune and used as a Conditional Access condition. Example: Windows 11 laptops accessing SharePoint need BitLocker and Defender Antivirus.', '<b>Conditional Access based on device state:</b> compliant, hybrid Azure AD joined, or Intune-managed. Example: Teams and Exchange only for compliant and hybrid-joined devices; or browser-only sessions on personal devices.', '<b>App protection policies:</b> app-level, <b>no full device enrolment</b>; block copy to personal apps, block access from <b>rooted</b> (Android) or <b>jailbroken</b> (iOS) devices that have bypassed OS security.']}]},
+                    {t: 'card', h: 'Conditional Access configuration', x: [{t: 'ul', x: ['<b>User and group targeting:</b> e.g. MFA for the Finance group on Exchange Online; block guests from SharePoint unless on a compliant device.', '<b>Sign-in risk evaluation:</b> signals from Defender for Identity and others (unfamiliar location, impossible travel, leaked credentials, malware); actions: MFA, block, password reset.', '<b>Session controls</b> (via Defender for Cloud Apps): limit download, copy, print even after access is granted; e.g. browser-only SharePoint with no download from unmanaged devices.', 'Admin builds a policy by choosing users or groups, cloud apps, conditions (sign-in risk, device platform), then action (require MFA, block, session control).']}]},
+                    {
+                        t: 'card', h: 'Content protection policies', x: [{
+                            t: 'table', h: ['Tool', 'What it does', 'Example'], r: [
+                                ['Sensitivity labels (Purview Information Protection)', 'Classify and protect; encryption, restricted groups, headers, footers, watermarks; manual or automatic', '"Confidential - Legal" encrypts and limits to Legal; adds watermark'],
+                                ['DLP', 'Detect sensitive data (card, health, government ID); block, notify, alert; across Outlook, SharePoint, Teams', 'Block email with SSNs to external recipients; incident logged in Purview portal'],
+                                ['Retention policies', 'Preserve or delete by business and regulatory need; emails, documents, Teams messages', 'HR site: keep 7 years, then auto-delete unless on legal hold']]
+                        }]
+                    },
+                    {
+                        t: 'card', h: 'Deployment, monitoring and best practices', x: [
+                            {t: 'ul', x: ['<b>Microsoft Purview portal:</b> DLP alerts, audit logs, policy matches, reports.', '<b>Microsoft Entra admin center:</b> Conditional Access sign-in logs showing applied policies.', '<b>Intune reporting dashboards:</b> compliance status, app protection enforcement, trends.']},
+                            {t: 'h4', x: 'Best practices'},
+                            {t: 'ul', x: ['Start with a <b>pilot group</b> before organisation-wide rollout.', 'Use <b>built-in templates</b> for DLP and Conditional Access (e.g. "Protect sensitive information").', 'Review audit logs and policy reports regularly.', 'Educate users on why policies exist (labels, DLP triggers).', 'Use <b>Power Automate</b> to automate alerts and enforcement.']}]
+                    }
+                ]
+            },
+
+            {
+                id: 'm2u6', group: 'Module 2: Core services and admin controls', title: 'Unit 6: Assign admin roles with RBAC', blocks: [
+                    {t: 'card', h: 'RBAC concepts', x: [{t: 'ul', x: ['RBAC restricts access to authorised users by organisational role, using built-in and custom admin roles.', 'Built on <b>least privilege</b> and <b>separation of duties</b> (e.g. separate Global Administrator from Billing Administrator; helpdesk resets passwords but cannot manage compliance policies).', 'Example split: IT support manages users and devices; compliance manages audit logs and DLP; communications manages Teams and Exchange.']}]},
+                    {t: 'card', h: 'Predefined roles', x: [{t: 'ul', x: ['Most common delegation method; built-in roles cover users, passwords, Exchange, Teams, compliance.', 'Exchange Admin gets Exchange only; Teams Admin cannot see mailboxes or compliance; prevents <b>privilege creep</b>.', 'Assign in the Microsoft 365 admin center (search users or groups, review permissions) or PowerShell for bulk (e.g. Helpdesk Admin to a security group).']}]},
+                    {
+                        t: 'card', h: 'Custom roles', x: [{t: 'p', x: 'For finer control when built-in roles are too broad (e.g. contractor with read-only user profiles; healthcare role limited to authorised medical staff). Created in Microsoft Entra ID.'},
+                        {t: 'ul', x: ['<b>1. Define permissions:</b> pick exactly what is needed (e.g. "Read Audit Logs", no write permissions).', '<b>2. Assign scope:</b> limit to groups, departments or resources (Teams management scoped to the Marketing group).', '<b>3. Assign users or groups:</b> groups preferred; membership changes update access automatically (Project Admin role for a project group).']}]
+                    },
+                    {
+                        t: 'card', h: 'Secure delegation and auditing', x: [{t: 'ul', x: ['<b>Use groups</b> for role assignment (remove from IT Support group to revoke User Admin).', '<b>Review role assignments regularly</b> (e.g. remove contractor still holding SharePoint Admin).', '<b>Document</b> role definitions, assignments and rationale for audits.', 'Revoke temporary elevation as soon as the task is done.']},
+                        {t: 'h4', x: 'Monitor and audit'},
+                        {t: 'ul', x: ['<b>Microsoft Purview portal audit logs:</b> role changes and admin activity.', '<b>Entra admin center:</b> current assignments and patterns (e.g. Global Admin assigned out of hours).', '<b>Automated alerts</b> for changes to critical roles (Global Admin, Compliance Admin).']},
+                        {t: 'h4', x: 'Implementation best practices'},
+                        {t: 'ul', x: ['Pilot group first; use built-in role templates; train admins on least privilege; automate with Power Automate.']}]
+                    }
+                ]
+            },
+
+            /* MODULE 3 */
+            {
+                id: 'm3u2', group: 'Module 3: Protect and govern data', title: 'Unit 2: Microsoft Purview and data governance', blocks: [
+                    {t: 'p', x: '<b>Microsoft Purview</b> is the unified cloud platform for data governance, information protection and compliance across Microsoft 365 and beyond. It can discover sensitive data, classify it, apply labels and protection, and control the whole lifecycle. Features fall into three categories: <b>data security</b>, <b>data governance</b>, <b>risk and compliance</b>.'},
+                    {
+                        t: 'card', h: 'Key features', x: [{
+                            t: 'table', h: ['Feature', 'Purpose'], r: [
+                                ['Information Protection', 'Classify, label, encrypt; sensitivity labels travel with data'],
+                                ['Data Loss Prevention (DLP)', 'Scan for patterns (card numbers, IDs); block, notify, alert; policy tips educate users'],
+                                ['Insider Risk Management', 'Behavioural analytics for internal threats; works with IT, HR, legal'],
+                                ['Communication Compliance', 'Monitor email, Teams, Yammer for policy violations'],
+                                ['DSPM for AI', 'Visibility and control over sensitive data used by AI systems'],
+                                ['Data Lifecycle Management (DLM)', 'Automate retention, archiving, deletion via retention labels and policies']]
+                        },
+                        {t: 'p', x: 'Governance matters for GDPR, HIPAA, SOX, ISO 27001. Admin role: define policies aligned to business and legal needs, then implement and monitor in Purview.'}]
+                    },
+                    {
+                        t: 'card', h: 'Data discovery and classification', x: [
+                            {t: 'p', x: 'Discovery scans sources (SharePoint, Exchange, Teams) for sensitive content; classification assigns categories. Uses pattern recognition, machine learning and metadata. Classification happens <b>manually</b>, <b>automatically</b> by policy, or via a <b>trainable classifier</b>.'},
+                            {
+                                t: 'table', h: ['Type', 'How it works', 'Example'], r: [
+                                    ['Sensitive information types (SITs)', 'Predefined library using regex, checksums (Luhn), keyword evidence, confidence scoring', 'Credit card, SSN, Health Insurance Claim Number, passport numbers'],
+                                    ['Trainable classifiers', 'ML trained on examples; built-in (resumes, source code, healthcare templates); custom needs <b>at least 50 sample documents</b>', 'Classifier trained on 50 resumes finds resumes anywhere'],
+                                    ['Exact Data Match (EDM)', 'Matches exact values from a hashed secure list; schema, rule package, hash and upload, validate; usable in DLP, auto-labelling, eDiscovery', 'Upload employee ID CSV; trigger only when real IDs appear. More precise than regex, fewer false positives']]
+                            }]
+                    },
+                    {t: 'card', h: 'Sensitivity labels and information protection', x: [{t: 'ul', x: ['Labels classify and protect by sensitivity and <b>travel with the data</b> even if emailed externally.', 'Applied manually, automatically from content detection, or <b>recommended</b> to users; labelling can be mandatory.', 'Protection is embedded in file metadata; Office apps enforce it, including offline.', '<b>Encryption</b> via Azure Rights Management: restrict who can open and what they can do (read, edit, print, copy). Example: "Confidential - HR Only".', '<b>Content markings:</b> headers, footers, watermarks.', '<b>Access and sharing controls:</b> block external sharing, printing, unmanaged device access.', '<b>Label policies:</b> which labels for which users, optional vs mandatory, whether users can override automatic labels, justification required to downgrade (e.g. Legal: Public, Internal, Confidential, Legal Only).']}]},
+                    {
+                        t: 'card', h: 'Data lifecycle management', x: [{t: 'p', x: 'Keep information as long as needed and no longer: compliance (GDPR right to be forgotten), less risk, lower storage cost, simpler eDiscovery. Covers Exchange, SharePoint, OneDrive, Teams, Yammer.'},
+                        {
+                            t: 'table', h: ['Item', 'Description'], r: [
+                                ['Retention labels', 'Item-level: retain for a fixed period, delete after N days, or retain then delete. Example: "7-Year Legal Hold". Apply manually or automatically'],
+                                ['Retention policies', 'Broader and <b>location-based</b>; no per-item labels. Example: delete all Teams chats older than 90 days; good for legacy and baseline hygiene'],
+                                ['Auto-apply rules', 'Apply retention labels by keywords, SITs or trainable classifiers (e.g. 5-year label on files containing card numbers)']]
+                        }]
+                    }
+                ]
+            },
+
+            {
+                id: 'm3u3', group: 'Module 3: Protect and govern data', title: 'Unit 3: Identify and respond to data risks', blocks: [
+                    {t: 'p', x: 'Hybrid work, cloud storage and AI (Copilot) mean there is no secure perimeter; Purview supplies real-time, contextual visibility and control over how data is used, moved and shared.'},
+                    {t: 'card', h: 'Identifying governance risks (incl. Copilot)', x: [{t: 'ul', x: ['<b>Monitoring risk signals:</b> policy violations, suspicious behaviour, unauthorised movement; spike in blocked uploads to Dropbox or Google Drive may mean users are unaware or bypassing.', '<b>Data exfiltration attempts:</b> mass downloads from SharePoint or OneDrive, transfers to USB; e.g. hundreds of "Confidential" files in a short time.', '<b>Copilot policy violations:</b> DLP can stop Copilot from processing or displaying certain labelled documents; activity is logged and can warn or block.', '<b>Spikes in sensitive data access:</b> deviations from the user baseline, out-of-hours or unfamiliar device.']}]},
+                    {
+                        t: 'card', h: 'Insider Risk Management', x: [{t: 'p', x: 'Insiders have legitimate access, so it looks at <i>why</i> behaviour is suspicious: ML, activity data, thresholds, <b>HR signals</b>, baselines (working hours, travel, role changes, resignation notices). Alerts go to a reviewer dashboard: notify HR, restrict access, or investigate.'},
+                        {t: 'ul', x: ['<b>Mass file downloads:</b> e.g. more than 50 Confidential files in 24 hours triggers an alert with file names, locations, user.', '<b>Data to personal email:</b> gmail.com, yahoo.com etc.; notify, block or escalate; stronger with DLP and labels.', '<b>Abnormal behaviour:</b> 3 a.m. sign-ins or unusual locations against baseline and HR leave data.', '<b>Thresholds and HR integration:</b> resignation plus exporting customer lists raises the risk score.']}]
+                    },
+                    {t: 'card', h: 'Data loss prevention (DLP)', x: [{t: 'ul', x: ['Detect, block or audit movement of sensitive data (USB copy, email, cloud uploads, Copilot) using SITs, sensitivity labels, custom regex or dictionaries.', 'Enforced in Microsoft 365 apps (Outlook, Teams, SharePoint), <b>on devices via Defender for Endpoint</b> (Windows 10+, Windows 11, supported macOS: USB, printing, clipboard), and via Defender for Cloud Apps session controls.', 'Flexible actions: <b>allow with justification</b>, <b>block</b>, or <b>allow and log</b>; all recorded.', 'Alerts show who, when, where, what data and which rule; routed to Defender XDR, Sentinel or other SIEM; automated workflows through Logic Apps or Power Automate.', 'Three DLP processing pillars: know the context, understand the intent, integrate alert investigation.']}]},
+                    {t: 'card', h: 'Communication Compliance', x: [{t: 'ul', x: ['Monitors email, Teams, Yammer and Copilot chat prompts for harassment, abusive language, insider trading, data leaks.', 'Pattern-based (regex, keyword dictionaries) plus ML classifiers.', 'Policies customisable by user group, channel, keyword, language.', '<b>Reviewer dashboard:</b> dismiss, notify user, escalate to HR or legal, tag for training; human in the loop.', 'Industry-specific policies: FINRA for financial services, HIPAA for healthcare (e.g. material nonpublic information); tune thresholds to reduce alert fatigue.']}]},
+                    {t: 'card', h: 'Activity Explorer', x: [{t: 'ul', x: ['Centralised investigation and visualisation: forensic <b>timeline</b> of user actions with sensitive data.', 'Unlike alert dashboards it shows activity even when no policy fired.', 'Filter by date, user, file name, sensitivity label, activity type, policy match.', 'Linked sequences: labelled, then downloaded to USB, then emailed externally; includes timestamp, identity, device, label history, risk scores.']}]}
+                ]
+            },
+
+            {
+                id: 'm3u4', group: 'Module 3: Protect and govern data', title: 'Unit 4: Compliance, AI data discovery, eDiscovery', blocks: [
+                    {t: 'card', h: 'Compliance Manager', x: [{t: 'ul', x: ['Risk assessment and recommendation engine for GDPR, HIPAA, ISO 27001 and more.', '<b>Assessments:</b> regulation-based (e.g. GDPR: protection, breach notification, subject rights).', '<b>Controls:</b> <b>Microsoft-managed</b> (auto-monitored: encryption, service config) and <b>customer-managed</b> (manual: training, documentation); assign owners, upload evidence.', '<b>Improvement actions:</b> enable auditing, assign labels, update privacy notices.', '<b>Compliance Score:</b> percentage of controls satisfied; prioritise remediation and show progress.']}]},
+                    {t: 'card', h: 'Data Explorer', x: [{t: 'ul', x: ['Discover where sensitive data lives across SharePoint, Teams, OneDrive, Exchange.', 'Search sensitive info types (card numbers, SSNs, health data).', 'Visualise concentrations (e.g. health data mostly in one Teams channel).', 'Filter by location, sensitivity label, content type; see owner and sharing status (e.g. "Confidential - Finance" files shared externally).', 'Useful before rolling out new policies.']}]},
+                    {t: 'card', h: 'Data Security Posture Management (DSPM) for AI', x: [{t: 'ul', x: ['Unified view of how AI apps and agents (Copilot and non-Microsoft generative AI) access, process and generate content from organisational data.', '<b>Shadow AI:</b> unapproved AI tools used outside IT governance (like shadow IT); risks: leakage, compliance violations, no visibility.', 'Controls: restrict access to sensitive content (legal cases, HR), apply labels or encryption to AI-generated content, adjust access by data sensitivity.', 'Capabilities: discover AI-generated content and auto-label (e.g. Copilot summary of a financial report labelled Confidential); detect AI interactions with sensitive data; monitor access patterns and shadow AI.', 'Reporting: <b>Activity Explorer views</b> (prompts and responses with labels), <b>audit logs</b>, <b>oversharing assessments</b>, <b>data risk assessment reports</b>.']}]},
+                    {t: 'card', h: 'Content Search and eDiscovery', x: [{t: 'ul', x: ['<b>Content Search:</b> search mailboxes, SharePoint, OneDrive, Teams by keyword, sender, date, label; supports <b>KeyQL</b> or GUI filters; export results.', '<b>eDiscovery (Standard):</b> basic search, export, legal hold.', '<b>eDiscovery (Premium):</b> adds case management, review sets, analytics (near-duplicates, themes), redaction.', '<b>Legal hold:</b> prevents alteration or deletion; <b>review sets</b> organise collected content.', 'Example: hold a departing employee mailbox and OneDrive, review Teams conversations, export for legal.']}]}
+                ]
+            },
+
+            {
+                id: 'm3u5', group: 'Module 3: Protect and govern data', title: 'Unit 5: Oversharing and data access governance in SharePoint', blocks: [
+                    {
+                        t: 'card', h: 'What is oversharing?', x: [{t: 'p', x: 'Users grant broader access than appropriate or intended.'}, {t: 'ul', x: ['Sharing with <b>"Everyone"</b> or <b>"Anyone with the link"</b> (forwardable to vendors).', 'Giving <b>Edit</b> when <b>View-only</b> is enough (partners can alter content).', 'Allowing external guests <b>full site access</b> when they need one file (exposes e.g. HR records).']},
+                        {t: 'p', x: 'Risks: compliance, privacy and security exposure, especially for sensitive or regulated data.'}]
+                    },
+                    {t: 'card', h: 'Tools to identify and troubleshoot', x: [{t: 'ul', x: ['<b>Sharing reports</b> (Microsoft 365 / SharePoint admin center): who shared what, who has access, external sharing status; filter by site, folder, file.', '<b>PowerShell and Microsoft Graph API:</b> audit at scale, e.g. find "Confidential" files shared externally or "Anyone" links.', '<b>Automated audits and alerts:</b> scheduled scans and notifications.']}]},
+                    {t: 'card', h: 'Best practices to prevent oversharing', x: [{t: 'ul', x: ['<b>Sensitivity labels with encryption</b> so only authorised users open a file even if the link leaks.', '<b>Organisation-wide sharing limits</b> in the SharePoint admin center (disable anonymous links).', '<b>User education</b> (tooltips and prompts) and <b>automated alerts</b> for high-risk sharing.']}]},
+                    {t: 'card', h: 'Data Access Governance (DAG) reports', x: [{t: 'ul', x: ['Available in the SharePoint admin center; choose a report type (e.g. sites with external access and sensitivity labels).', 'Show: sites with sensitive content and excessive sharing; sites with <b>inactive owners</b>; sites <b>lacking sensitivity labels</b>.', 'Remediate: revoke guest access, apply stricter sharing, assign labels, assign new owners.']}]},
+                    {
+                        t: 'card', h: 'SharePoint Advanced Management (SAM)', x: [{t: 'p', x: 'Paid add-on for granular site access control, activity monitoring and Conditional Access integration. Four principles: monitor, detect, take action, automate.'},
+                        {t: 'ul', x: ['<b>Restricted site access:</b> only authorised users and compliant devices (e.g. Finance site from Intune-managed devices only).', '<b>Inactivity alerts:</b> flag or restrict unused sites (e.g. not used for six months).', '<b>Site access reviews:</b> owners periodically confirm permissions.', '<b>Conditional Access integration:</b> MFA, device compliance or location requirements.']}]
+                    }
+                ]
+            },
+
+            {
+                id: 'm3u6', group: 'Module 3: Protect and govern data', title: 'Unit 6: Data protection in Microsoft 365 Copilot', blocks: [
+                    {t: 'note', x: 'Myth: Copilot "sees everything" or leaks between users. Fact: <b>Copilot only sees what the signed-in user can already see.</b>'},
+                    {t: 'card', h: 'How Copilot accesses data', x: [{t: 'ul', x: ['Works within Purview compliance boundaries; data is not sent outside the tenant or to non-Microsoft services.', 'Accesses data only through <b>Microsoft Graph</b> using the user identity and permissions (OAuth token, on behalf of the user).', 'Cannot bypass file permissions: a Marketing user asking about a Finance-only report gets "not found".', 'Apps: Outlook (only accessible mail and calendar), Word / Excel / PowerPoint (files in OneDrive or SharePoint the user can open), Teams (only authorised channels and chats), OneDrive and SharePoint (permitted repositories).']}]},
+                    {t: 'card', h: 'Microsoft Graph and Copilot', x: [{t: 'ul', x: ['Graph is the centralised data access layer of Microsoft 365 and Copilot\'s <b>only</b> route to user data; enforces access checks on every query.', '<b>Semantic index:</b> content converted to vectors (embeddings) so meaning, not just keywords, drives retrieval ("project kickoff" finds "launch meetings").', 'Query context: user context tokens, search relevance and semantic understanding, temporal and contextual filters ("last week\'s meeting").', 'Ranking signals: file activity, sharing signals, content insights (titles, summaries, people).', 'Poorly organised Teams or SharePoint, or overly permissive sharing, makes Copilot surface irrelevant or excessive data; good structure and metadata improve results.']}]},
+                    {t: 'card', h: 'Security and permissions model', x: [{t: 'ul', x: ['Uses the same permission models as all Microsoft 365 services; honours <b>sensitivity labels, DLP, Information Protection and Conditional Access</b>.', '<b>Link-based sharing:</b> an active "Anyone with the link" the user can open is accessible to Copilot; when the link expires or is revoked, Copilot access ends. Audit link sharing for sensitive content.', 'Purview labels and DLP: content labelled "Confidential - Finance Only" is excluded unless the user is in Finance and the label permits.', 'Defender for Cloud Apps and Conditional Access: if a policy blocks a personal laptop, Copilot there cannot process that content.', 'Defender and Purview can track when Copilot was used, what data was queried, and policy violations.']}]},
+                    {
+                        t: 'card', h: 'Responsible AI principles', x: [{
+                            t: 'table', h: ['Principle', 'Meaning'], r: [
+                                ['Data minimisation', 'Fetch only the data needed (relevant time range, chats, calendar), not the whole mailbox'],
+                                ['Transparency', 'Responses link to source files so users can verify'],
+                                ['Content filtering', 'Block harmful, offensive or unverified content; warn on uncertainty'],
+                                ['Auditability', 'Every interaction logged (prompts, data accessed, responses) in Purview and Microsoft 365 audit logs']]
+                        },
+                        {t: 'p', x: 'Copilot does not invent missing data: asked for a Q4 forecast that does not exist, it reports that none was found.'}]
+                    }
+                ]
+            },
+
+            /* REVISION */
+            {
+                id: 'revision', group: 'Revise', title: 'Quick revision', blocks: [
+                    {
+                        t: 'card', h: 'Must-know definitions', x: [{
+                            t: 'table', h: ['Term', 'One-line recall'], r: [
+                                ['Zero Trust', 'Verify explicitly, least privilege, assume breach'],
+                                ['Six pillars', 'Identity, endpoints, applications, data, infrastructure, network'],
+                                ['Conditional Access', 'Entra policy engine using risk, device, location, app and session signals'],
+                                ['PIM', 'Just-in-time, approved, time-bound, audited admin roles'],
+                                ['PHS / PTA / Federation', 'Cloud hash validation / on-premises agent validation / external IdP token; PHS recommended'],
+                                ['Security group vs Microsoft 365 group', 'Permissions only vs collaboration bundle (mailbox, calendar, site, Planner, Teams)'],
+                                ['Dynamic group', 'Membership from attributes; no manual add'],
+                                ['Secure Score vs Compliance Score', 'Security posture vs regulatory control completion'],
+                                ['Defender XDR', 'Office 365, Endpoint, Identity, Cloud Apps; Purview works alongside, not inside'],
+                                ['ZAP', 'Retroactively purges malicious mail after delivery'],
+                                ['Safe Links', 'Rewrites URLs; scans at click time'],
+                                ['Threat Explorer', 'Real-time email investigation; Defender for Office 365 Plan 2'],
+                                ['SIT / EDM / trainable classifier', 'Built-in pattern / exact hashed values / ML with 50+ samples'],
+                                ['Retention label vs policy', 'Item-level vs location-based'],
+                                ['eDiscovery Standard vs Premium', 'Search, export, hold vs case management, review sets, analytics, redaction'],
+                                ['DAG reports', 'High-risk SharePoint sites: external access, inactive owners, no labels'],
+                                ['SAM', 'Paid add-on: restricted site access, inactivity alerts, access reviews'],
+                                ['Copilot access', 'Only what the user can access, via Microsoft Graph']]
+                        }]
+                    },
+                    {t: 'card', h: 'Numbers to remember', x: [{t: 'ul', x: ['Group-based licensing: max <b>20 groups</b> per assignment; no nested groups; user location required.', 'Trainable classifier: at least <b>50 samples</b>.', 'MSTIC: <b>65+ trillion</b> signals daily.', 'OneDrive: about <b>1 TB</b> per user by default.', 'Mailbox quota examples: <b>50 GB or 100 GB</b>.', 'Admin center: <code>admin.microsoft.com</code>.', 'Audit log roles: Audit Logs or View-Only Audit Logs.']}]},
+                    {
+                        t: 'card', h: 'Task to portal map', x: [{
+                            t: 'table', h: ['Task', 'Where'], r: [
+                                ['Users, licences, org settings, service health, Message Center', 'Microsoft 365 admin center'],
+                                ['Mailboxes, mail flow, retention, litigation hold', 'Exchange admin center'],
+                                ['Teams policies and apps', 'Teams admin center'],
+                                ['Sites, sharing, DAG reports, OneDrive settings', 'SharePoint admin center'],
+                                ['Conditional Access, sign-in logs, PIM, Identity Secure Score, What If', 'Microsoft Entra admin center'],
+                                ['DLP, labels, audit logs, eDiscovery, Compliance Manager, Insider Risk', 'Microsoft Purview portal'],
+                                ['Device compliance and app protection', 'Microsoft Intune']]
+                        }]
+                    },
+                    {t: 'card', h: 'Sources', x: [{t: 'ul', x: ['Microsoft Learn: <i>Explore Microsoft 365 administration</i> learning path and its three modules (Explore Microsoft 365 security foundations; Introduction to Microsoft 365 core services and admin controls; Protect and govern Microsoft 365 data), read December 2026.']}]}
+                ]
+            }
+        ];
+
+        /* Rendering */
+        function render(b) {
+            switch (b.t) {
+                case 'p': return '<p>' + b.x + '</p>';
+                case 'h4': return '<h4>' + b.x + '</h4>';
+                case 'ul': return '<ul>' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+                case 'note': return '<div class="note">' + b.x + '</div>';
+                case 'hero': return '<div class="hero">' + b.x + '</div>';
+                case 'image': return '<figure class="learn-figure"><img src="' + b.src + '" alt="' + b.alt + '" loading="lazy"><figcaption>' + b.caption + ' <a href="' + b.source + '" target="_blank" rel="noopener noreferrer">Source: Microsoft Learn</a></figcaption></figure>';
+                case 'table': return '<div class="tw"><table><thead><tr>' + b.h.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + b.r.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+                case 'card': return '<div class="card"><h3>' + b.h + '</h3>' + b.x.map(render).join('') + '</div>';
+            }
+            return '';
+        }
+        const content = document.getElementById('content');
+        const navlist = document.getElementById('navlist');
+        let lastGroup = '';
+        SESSIONS.forEach((s, i) => {
+            if (s.group !== lastGroup) {const g = document.createElement('div'); g.className = 'grp'; g.textContent = s.group; g.dataset.group = s.group; navlist.appendChild(g); lastGroup = s.group}
+            const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.title; a.dataset.id = s.id; a.dataset.group = s.group; navlist.appendChild(a);
+            const sec = document.createElement('section'); sec.className = 'session'; sec.id = 's-' + s.id;
+            const isHero = s.blocks[0] && s.blocks[0].t === 'hero';
+            sec.innerHTML = (isHero ? '' : '<h2>' + s.title + '</h2><div class="crumb">' + s.group + '</div>') + s.blocks.map(render).join('') +
+                '<div class="nav"><button ' + (i === 0 ? 'disabled style="visibility:hidden"' : '') + ' data-go="' + (i - 1) + '">&larr; Previous</button><button ' + (i === SESSIONS.length - 1 ? 'disabled style="visibility:hidden"' : '') + ' data-go="' + (i + 1) + '">Next &rarr;</button></div>';
+            content.appendChild(sec);
+        });
+        function closeMenu() {sb.classList.remove('open'); bd.classList.remove('open')}
+        function show(id) {
+            let idx = SESSIONS.findIndex(s => s.id === id); if (idx < 0) idx = 0;
+            document.querySelectorAll('.session').forEach(e => e.classList.remove('show'));
+            document.getElementById('s-' + SESSIONS[idx].id).classList.add('show');
+            navlist.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.id === SESSIONS[idx].id));
+            window.scrollTo(0, 0); closeMenu();
+        }
+        function route() {const id = location.hash.slice(1); show(id || SESSIONS[0].id)}
+        const sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
+        window.addEventListener('hashchange', route);
+        content.addEventListener('click', e => {const b = e.target.closest('button[data-go]'); if (b) {location.hash = SESSIONS[+b.dataset.go].id} });
+        document.getElementById('menuBtn').onclick = () => {sb.classList.add('open'); bd.classList.add('open')};
+        bd.onclick = closeMenu;
+        document.getElementById('filter').addEventListener('input', e => {
+            const q = e.target.value.toLowerCase().trim();
+            navlist.querySelectorAll('a').forEach(a => {a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none'});
+            navlist.querySelectorAll('.grp').forEach(g => {
+                const any = [...navlist.querySelectorAll('a')].some(a => a.dataset.group === g.dataset.group && a.style.display !== 'none');
+                g.style.display = any ? '' : 'none';
+            });
+        });
+        route();
+    </script>
+    <style>
+        :root {
+            --bg: #fff;
+            --panel: #fff;
+            --text: #171717;
+            --muted: #505050;
+            --line: #e0e0e0;
+            --accent: #0065b3;
+            --accent-soft: #eef6fd;
+            --code: #f2f2f2;
+            --note: #efe9fb;
+            --note-line: #8661c5;
+            --sb: #f7f7f8;
+            --sb-text: #262626;
+            --sb-hover: #e9e9ee;
+            --cp: linear-gradient(90deg, #1b7fe0, #22b8a7 33%, #8661c5 66%, #d9579b)
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --bg: #171717;
+                --panel: #202020;
+                --text: #f2f2f2;
+                --muted: #b0b0b0;
+                --line: #3a3a3a;
+                --accent: #6cb8f6;
+                --accent-soft: #14283a;
+                --code: #2b2b2b;
+                --note: #2a2338;
+                --note-line: #a98be0;
+                --sb: #1f1f1f;
+                --sb-text: #e6e6e6;
+                --sb-hover: #2e2e2e
+            }
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif
+        }
+
+        #top {
+            position: fixed;
+            inset: 0 0 auto;
+            height: 52px;
+            z-index: 35;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+            font-weight: 600
+        }
+
+        #top::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -3px;
+            height: 3px;
+            background: var(--cp)
+        }
+
+        #top progress {
+            width: 130px;
+            accent-color: #8661c5;
+            vertical-align: middle;
+            margin-right: 8px
+        }
+
+        #top small {
+            font-weight: 400;
+            color: var(--muted)
+        }
+
+        #sidebar {
+            top: 55px;
+            border-right: 1px solid var(--line)
+        }
+
+        #sidebar h1 {
+            color: var(--text)
+        }
+
+        #filter {
+            background: var(--panel);
+            color: var(--text);
+            border-color: var(--line);
+            border-radius: 4px
+        }
+
+        #sidebar a {
+            border-radius: 4px
+        }
+
+        #sidebar a.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            box-shadow: inset 3px 0 var(--accent);
+            font-weight: 600
+        }
+
+        main {
+            padding-top: 84px;
+            max-width: 1160px
+        }
+
+        .card {
+            border-radius: 8px;
+            box-shadow: 0 1px 4px #0000000f
+        }
+
+        .card h3 {
+            color: var(--text)
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(120deg, #0b4f9c, #5b3fa8 60%, #a83c7e);
+            border-radius: 16px
+        }
+
+        .tw {
+            border-radius: 6px
+        }
+
+        .nav button {
+            border-radius: 4px
+        }
+
+        .ask {
+            border: 2px solid transparent;
+            border-radius: 16px;
+            background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--cp) border-box
+        }
+
+        .ask summary {
+            cursor: pointer;
+            font-weight: 600;
+            margin: 6px 0
+        }
+
+        .done {
+            margin-top: 12px;
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            padding: 9px 16px;
+            cursor: pointer
+        }
+
+        @media (max-width: 900px) {
+            #menuBtn {
+                top: 9px
+            }
+
+            #top {
+                padding-left: 110px
+            }
+
+            #top span:first-child {
+                display: none
+            }
+        }
+
+        @media print {
+            #top,
+            .done {
+                display: none
+            }
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .flow span {
+            border: 1px solid var(--accent, #0065b3);
+            background: var(--accent-soft, #eef6fd);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px
+        }
+
+        .flow i {
+            font-style: normal;
+            font-weight: 700;
+            color: #8661c5
+        }
+
+        .alone {
+            max-width: 900px;
+            margin: auto;
+            padding: 80px 20px 20px;
+            font-family: "Segoe UI", system-ui, sans-serif
+        }
+    </style>
+    <script>
+        (() => {
+            const X = {
+                m1u2: [["A trusted office laptop asks for a file. What does Zero Trust do?", "Still verifies identity, device health and risk. Network location alone grants nothing."], ["Which principle do PIM and RBAC serve?", "Least privilege access."]],
+                m1u3: [["What comes first when implementing Zero Trust?", "Assess posture with Secure Score and Compliance Manager, then protect identity."], ["How does an app protection policy differ from a compliance policy?", "App protection secures data inside an app, even on unmanaged devices. Compliance checks the device itself."]],
+                m1u4: [["Malware is recognised after the email arrived. What removes it?", "Zero-hour Auto Purge (ZAP)."], ["A link turns malicious after delivery. What catches it?", "Safe Links, which checks at click time."]],
+                m1u5: [["Hashes may not be stored in the cloud and you don't want AD FS. Which method?", "Pass-through authentication."], ["Authentication or authorisation: checking a fingerprint?", "Authentication."]],
+                m1u6: [["You need permissions and a shared mailbox, calendar and site. Which group?", "Microsoft 365 group."], ["Can you add one person by hand to a dynamic group?", "No. Change the user attribute or the rule."]],
+                m1u7: [["How can you test a Conditional Access policy safely?", "Use What If, then a pilot group."], ["What does PIM require before activation?", "Depending on role settings: MFA, justification and approval."]],
+                m1u8: [["A user is blocked and you don't know why. Where first?", "Entra sign-in logs, then What If."], ["App registration or enterprise application: which is the instance in your tenant?", "Enterprise application (service principal)."]],
+                m2u2: [["What links data across services for Copilot?", "Microsoft Graph."], ["Where do files shared in a Teams channel live?", "In the team’s SharePoint site."]],
+                m2u3: [["Where do you check for an Exchange Online outage?", "Service Health in the Microsoft 365 admin center."], ["Where are OneDrive settings managed?", "SharePoint admin center."]],
+                m2u4: [["Which mailbox suits support@ for a team?", "Shared mailbox."], ["Legal needs deleted mail preserved. What do you apply?", "Litigation hold."]],
+                m2u5: [["Block downloads on unmanaged devices but allow viewing. How?", "Conditional Access session controls with Defender for Cloud Apps."]],
+                m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."]],
+                m3u2: [["Match only your real employee IDs. Which classifier?", "Exact Data Match."], ["Retention label or policy for a whole location?", "Retention policy."]],
+                m3u3: [["Which tool shows activity even when no policy fired?", "Activity Explorer."]],
+                m3u4: [["You need review sets and redaction. Which eDiscovery?", "Premium."], ["What is shadow AI?", "AI tools used without IT approval or oversight."]],
+                m3u5: [["Which report finds sites with inactive owners?", "Data Access Governance reports."]],
+                m3u6: [["Can Copilot show a file the user can’t open?", "No. It works within the user’s own permissions."], ["Why does oversharing matter more with Copilot?", "Anything a user can already reach may be surfaced."]]
+            };
+            const ids = Object.keys(X), done = new Set();
+            const top = document.createElement('header');
+            top.id = 'top';
+            top.innerHTML = '<span>Learn notes <small>Microsoft 365 administration</small></span><span><progress max="' + ids.length + '" value="0"></progress><small>0 of ' + ids.length + ' units</small></span>';
+            document.body.prepend(top);
+            ids.forEach(id => {
+                const s = document.getElementById('s-' + id);
+                if (!s) return;
+                const c = document.createElement('div');
+                c.className = 'card ask';
+                c.innerHTML = '<h3>Check your understanding</h3>' + X[id].map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('');
+                if (id === 'm1u7') c.innerHTML += '<p><b>Update:</b> Microsoft announced the retirement of Entra Permissions Management in 2025.</p>';
+                const b = document.createElement('button');
+                b.className = 'done';
+                b.textContent = 'Mark as complete';
+                b.onclick = () => {
+                    done.has(id) ? done.delete(id) : done.add(id);
+                    b.textContent = done.has(id) ? '✓ Completed' : 'Mark as complete';
+                    top.querySelector('progress').value = done.size;
+                    top.querySelectorAll('small')[1].textContent = done.size + ' of ' + ids.length + ' units';
+                };
+                const nav = s.querySelector('.nav');
+                s.insertBefore(c, nav);
+                s.insertBefore(b, nav);
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            const D = [
+                ['m1u2', 'Zero Trust access check', ['Access request>Verify identity, device, location, risk>Grant least privilege>Keep monitoring (assume breach)']],
+                ['m1u3', 'Six implementation phases', ['1 Assess>2 Identity>3 Endpoints>4 Data>5 Monitor and respond>6 Educate']],
+                ['m1u4', 'Attack chain and response', ['Phishing email>Compromised account>Malicious file>Sentinel correlates>Playbook contains it']],
+                ['m1u4', 'Email protection', ['Email arrives>Spam, malware, phishing filters>Delivered>Safe Links checks on click>ZAP removes later threats']],
+                ['m1u5', 'Hybrid sign-in options', ['PHS>Entra ID checks synced hash>Access', 'PTA>Agent checks on-premises AD>Access', 'Federation>AD FS signs user in>Token trusted by Entra ID']],
+                ['m1u6', 'From sign-in to resource', ['Authenticate>Conditional Access>Role or group permission>Resource']],
+                ['m1u7', 'Conditional Access decision', ['Signals: user, device, location, app, risk>Policy>Allow, require MFA, or block']],
+                ['m1u7', 'PIM activation', ['Eligible>Request with MFA and reason>Approval>Time-limited role>Auto revoke and audit']],
+                ['m1u8', 'Sign-in troubleshooting', ['Sign-in fails>Check sign-in logs>Run What If>Check device in Intune>Fix and retest']],
+                ['m2u2', 'Ecosystem layers', ['Identity>Services>Data (Graph)>Intelligence (Copilot)', 'Security and compliance applies across all layers']],
+                ['m2u3', 'New user onboarding', ['Create user>Set location>Assign licence>Enable MFA>Add to groups']],
+                ['m2u4', 'Mail flow', ['Sender>Exchange Online filtering>Transport rules>Mailbox']],
+                ['m2u5', 'Device-based access', ['Intune checks device>Compliant?>Conditional Access>Allow or block']],
+                ['m2u6', 'Custom role', ['Define permissions>Set scope>Assign group>Review and audit']],
+                ['m3u2', 'Protecting data', ['Discover>Classify>Label>Protect>Retain or delete']],
+                ['m3u3', 'Responding to a data risk', ['Activity>DLP or insider risk policy>Alert>Investigate in Activity Explorer>Act']],
+                ['m3u4', 'eDiscovery case', ['Open case>Legal hold>Search>Review set>Export']],
+                ['m3u5', 'Fixing oversharing', ['Run DAG report>Find risky site>Restrict sharing and label>Owner access review']],
+                ['m3u6', 'How Copilot answers', ['Prompt>Microsoft Graph permission check>Permitted data only>Labels and DLP applied>Response, logged']]
+            ];
+            let alone;
+            D.forEach(([id, title, flows]) => {
+                const c = document.createElement('div');
+                c.className = 'card';
+                c.innerHTML = '<h3>' + title + '</h3>' + flows.map(f => '<div class="flow">' + f.split('>').map(x => '<span>' + x + '</span>').join('<i>→</i>') + '</div>').join('');
+                const s = document.getElementById('s-' + id);
+                if (s) {
+                    s.insertBefore(c, s.querySelector('.card'));
+                    return;
+                }
+                if (!alone) {
+                    alone = document.createElement('div');
+                    alone.className = 'alone';
+                    alone.innerHTML = '<h2>Microsoft 365 administration: workflows</h2>';
+                    document.body.append(alone);
+                }
+                alone.append(c);
+            });
+        })();
+    </script>
+</body>
+
+</html>
