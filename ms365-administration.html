@@ -5,6 +5,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Explore Microsoft 365 Administration: Notes</title>
+    <script>
+        (() => {
+            let savedTheme;
+            try {
+                savedTheme = localStorage.getItem('m365-learning-theme');
+            } catch (error) {
+                console.warn('Unable to read the saved theme preference.', error);
+            }
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme;
+        })();
+    </script>
     <style>
         :root {
             --bg: #f6f7fb;
@@ -417,6 +429,49 @@
                                 ['Infrastructure', 'Defender for Cloud, Azure Policy', 'Posture assessment incl. AWS and Google Cloud; ISO 27001 and NIST; governance (VM sizes, tagging, encryption)', 'VM without endpoint protection flagged'],
                                 ['Network', 'Azure Firewall, VPN Gateway, Defender for Identity', 'Segmentation; limit outbound traffic; secure remote access; detect lateral movement', 'Firewall restricts outbound to safe destinations']]
                             }
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'How the three principles work in practice', x: [
+                            {t: 'h4', x: 'Verify explicitly'},
+                            {t: 'p', x: 'Evaluate each request using the evidence available at that moment rather than treating a successful password check or a familiar network as permanent proof of trust. Useful signals include the user or workload identity, the device state, the application being accessed, the sign-in location, and detected risk. Microsoft Entra Conditional Access can combine these signals into a decision: allow, request stronger proof such as MFA, restrict the session, or block it.'},
+                            {t: 'p', x: 'Controls can match the sensitivity of the activity. A familiar user on a healthy managed device might continue without interruption, while a risky sign-in can be challenged or denied. For a contractor using a device that is not managed by the organization, session controls can limit what happens after access is granted, such as allowing browser viewing while preventing downloads. Test policy changes with tools such as What If and a pilot group before applying them broadly.'},
+                            {t: 'h4', x: 'Use least privilege'},
+                            {t: 'p', x: 'Give people, applications, and automated workloads only the permissions needed for their current responsibilities. Separate ordinary work from administration, choose a narrow role instead of a tenant-wide administrator role, and scope permissions to the resources that person supports. This limits both accidental changes and the damage an attacker could cause with a compromised account.'},
+                            {t: 'p', x: 'Role-based access control (RBAC) provides defined permission sets. Privileged Identity Management (PIM) reduces standing administrative access: an eligible administrator activates a role for a limited task and period, with requirements such as MFA, a reason, or approval configured by the organization. Expiration, audit records, and regular access reviews help ensure temporary access does not quietly become permanent.'},
+                            {t: 'h4', x: 'Assume breach and contain it'},
+                            {t: 'p', x: 'Plan as though a prevention control may eventually fail. Reduce how far an intruder can move by separating sensitive resources, continuously collecting security signals, and preparing response actions. The aim is not only to detect an incident, but also to contain it quickly and understand what was affected.'},
+                            {t: 'p', x: 'For example, Defender for Endpoint can investigate suspicious device behavior and isolate a device; identity detections can reveal unusual account activity; Microsoft Sentinel can correlate events from email, identity, endpoints, and cloud services. A response workflow can then guide analysts through actions such as disabling an account, revoking sessions, containing a device, and checking for related activity.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'What each pillar protects', x: [
+                            {t: 'h4', x: 'Identity'},
+                            {t: 'p', x: 'Identity represents the people and workloads requesting access. Microsoft Entra ID provides sign-in and identity controls; Conditional Access evaluates context around a request. Strong authentication, passwordless methods, lifecycle management, and carefully scoped roles help establish who or what is acting and what it may do.'},
+                            {t: 'h4', x: 'Endpoints'},
+                            {t: 'p', x: 'Endpoints include laptops, phones, tablets, and other devices that connect to organizational resources. Intune compliance policies can check conditions such as encryption, operating-system level, and security configuration. App protection policies address a different need: they protect organizational data inside supported apps, including some bring-your-own-device scenarios where the whole device is not enrolled. Access policies can use the resulting device or app state.'},
+                            {t: 'h4', x: 'Applications'},
+                            {t: 'p', x: 'Applications include cloud services and internal business apps. Defender for Cloud Apps can help identify unsanctioned services and apply session controls to supported apps. Microsoft Entra application proxy can publish selected on-premises apps without making them directly accessible from the public internet. The goal is to know which apps are in use and apply consistent identity and data rules to them.'},
+                            {t: 'h4', x: 'Data'},
+                            {t: 'p', x: 'Protect information according to its sensitivity, wherever it is stored or shared. Microsoft Purview sensitivity labels can classify content and, when configured, apply protection such as encryption or usage restrictions. Data loss prevention (DLP) policies can detect sensitive information in supported services and take actions such as warning, blocking, or allowing an action with justification. Labels and DLP complement permissions; neither is a reason to grant broad access.'},
+                            {t: 'h4', x: 'Infrastructure'},
+                            {t: 'p', x: 'Infrastructure covers the cloud and on-premises resources that run services and store data. Microsoft Defender for Cloud can surface posture recommendations across supported cloud environments. Azure Policy can apply governance rules, such as requiring tags or encryption, and can audit or deny configurations according to policy effects. These controls help identify and reduce configuration drift.'},
+                            {t: 'h4', x: 'Network'},
+                            {t: 'p', x: 'Networks still matter, but being connected to a corporate network is not sufficient proof that a request is safe. Segmentation limits unnecessary paths between systems; firewalls restrict traffic; secure remote access protects connections. Network signals can inform access decisions, while identity, device health, and resource permissions remain part of the decision.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Worked example: opening a sensitive SharePoint file', x: [
+                            {t: 'p', x: 'A project member opens a confidential document while travelling and using a personal laptop. Zero Trust evaluates the request in layers:'},
+                            {t: 'ul', x: [
+                                '<b>Verify the request:</b> Entra checks the sign-in and its context. An unfamiliar or risky sign-in may require MFA or be blocked.',
+                                '<b>Check the endpoint and session:</b> Conditional Access evaluates whether the device meets policy. If it is unmanaged, the organization may allow limited browser access but block downloads.',
+                                '<b>Apply least privilege:</b> SharePoint checks whether this person has permission to this site and file; being signed in does not grant access to unrelated project data.',
+                                '<b>Protect the information:</b> the sensitivity label and DLP rules continue to govern permitted actions, such as sharing or copying.',
+                                '<b>Monitor and respond:</b> security signals can be reviewed for unusual activity. If the account or device appears compromised, responders can revoke sessions, remove access, or isolate the endpoint.'
+                            ]},
+                            {t: 'p', x: 'The exact outcome depends on the organization’s configured policies and licenses. The important idea is that identity, device, session, resource permissions, data protection, and monitoring work together; no single signal grants unconditional trust.'},
+                            {t: 'note', x: 'For the official lesson and its original wording, see <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/2-analyze-zero-trust-security-model" target="_blank" rel="noopener noreferrer">Analyze the Zero Trust security model on Microsoft Learn</a>.'}
                         ]
                     }
                 ]
@@ -906,6 +961,7 @@
     </script>
     <style>
         :root {
+            color-scheme: light;
             --bg: #fff;
             --panel: #fff;
             --text: #171717;
@@ -922,23 +978,21 @@
             --cp: linear-gradient(90deg, #1b7fe0, #22b8a7 33%, #8661c5 66%, #d9579b)
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-                --bg: #171717;
-                --panel: #202020;
-                --text: #f2f2f2;
-                --muted: #b0b0b0;
-                --line: #3a3a3a;
-                --accent: #6cb8f6;
-                --accent-soft: #14283a;
-                --code: #2b2b2b;
-                --note: #2a2338;
-                --note-line: #a98be0;
-                --sb: #1f1f1f;
-                --sb-text: #e6e6e6;
-                --sb-hover: #2e2e2e
-            }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #171717;
+            --panel: #202020;
+            --text: #f2f2f2;
+            --muted: #b0b0b0;
+            --line: #3a3a3a;
+            --accent: #6cb8f6;
+            --accent-soft: #14283a;
+            --code: #2b2b2b;
+            --note: #2a2338;
+            --note-line: #a98be0;
+            --sb: #1f1f1f;
+            --sb-text: #e6e6e6;
+            --sb-hover: #2e2e2e
         }
 
         body {
@@ -968,15 +1022,46 @@
         }
 
         #top progress {
-            width: 130px;
+            width: clamp(55px, 12vw, 130px);
             accent-color: #8661c5;
             vertical-align: middle;
-            margin-right: 8px
+            margin-right: 6px
         }
 
         #top small {
             font-weight: 400;
-            color: var(--muted)
+            color: var(--muted);
+            white-space: nowrap
+        }
+
+        #top .top-actions,
+        #top .top-progress {
+            display: flex;
+            align-items: center
+        }
+
+        #top .top-actions {
+            gap: 10px;
+            margin-left: auto
+        }
+
+        #top .theme-toggle {
+            display: grid;
+            width: 40px;
+            height: 38px;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            color: var(--text);
+            font-size: 19px;
+            cursor: pointer
+        }
+
+        #top .theme-toggle:hover,
+        #top .theme-toggle:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent)
         }
 
         #sidebar {
@@ -1008,7 +1093,7 @@
 
         main {
             padding-top: 84px;
-            max-width: 1160px
+            max-width: none
         }
 
         .card {
@@ -1065,8 +1150,35 @@
                 padding-left: 110px
             }
 
-            #top span:first-child {
+            #top .top-brand {
                 display: none
+            }
+        }
+
+        @media (max-width: 900px) {
+            main {
+                padding-top: 76px
+            }
+        }
+
+        @media (max-width: 420px) {
+            #top {
+                gap: 6px;
+                padding-right: 10px;
+                padding-left: 100px
+            }
+
+            #top progress {
+                width: 48px
+            }
+
+            #top .top-actions {
+                gap: 6px
+            }
+
+            #top .theme-toggle {
+                width: 36px;
+                height: 36px
             }
         }
 
@@ -1130,8 +1242,27 @@
             const ids = Object.keys(X), done = new Set();
             const top = document.createElement('header');
             top.id = 'top';
-            top.innerHTML = '<span>Learn notes <small>Microsoft 365 administration</small></span><span><progress max="' + ids.length + '" value="0"></progress><small>0 of ' + ids.length + ' units</small></span>';
+            top.innerHTML = '<span class="top-brand">Learn notes <small>Microsoft 365 administration</small></span><span class="top-actions"><span class="top-progress"><progress max="' + ids.length + '" value="0"></progress><small id="progressLabel">0 of ' + ids.length + ' units</small></span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button></span>';
             document.body.prepend(top);
+            const themeToggle = top.querySelector('#themeToggle');
+            const themeIcon = top.querySelector('#themeIcon');
+            function updateTheme(theme) {
+                const dark = theme === 'dark';
+                themeIcon.textContent = dark ? '☀' : '☾';
+                themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+                themeToggle.setAttribute('aria-pressed', String(dark));
+            }
+            updateTheme(document.documentElement.dataset.theme);
+            themeToggle.addEventListener('click', () => {
+                const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = theme;
+                updateTheme(theme);
+                try {
+                    localStorage.setItem('m365-learning-theme', theme);
+                } catch (error) {
+                    console.warn('Unable to save the theme preference.', error);
+                }
+            });
             ids.forEach(id => {
                 const s = document.getElementById('s-' + id);
                 if (!s) return;
@@ -1146,7 +1277,7 @@
                     done.has(id) ? done.delete(id) : done.add(id);
                     b.textContent = done.has(id) ? '✓ Completed' : 'Mark as complete';
                     top.querySelector('progress').value = done.size;
-                    top.querySelectorAll('small')[1].textContent = done.size + ' of ' + ids.length + ' units';
+                    top.querySelector('#progressLabel').textContent = done.size + ' of ' + ids.length + ' units';
                 };
                 const nav = s.querySelector('.nav');
                 s.insertBefore(c, nav);
