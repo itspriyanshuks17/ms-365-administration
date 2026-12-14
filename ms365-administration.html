@@ -366,7 +366,11 @@
     <button id="menuBtn" aria-label="Open menu">&#9776; Menu</button>
     <div id="backdrop"></div>
     <nav id="sidebar">
-        <h1>Explore Microsoft 365 administration</h1>
+        <a class="sidebar-brand" href="index.html" aria-label="Microsoft 365 Administration Learning Hub home">
+            <span class="sidebar-brand-mark" aria-hidden="true">M</span>
+            <span><strong>Microsoft 365</strong><small>ADMIN LEARNING HUB</small></span>
+        </a>
+        <h1>Study notes</h1>
         <a class="home-nav" href="index.html"><span aria-hidden="true">←</span> Learning Hub home</a>
         <input id="filter" type="search" placeholder="Filter sections...">
         <div id="navlist"></div>
@@ -1305,7 +1309,7 @@
             const ids = Object.keys(X), done = new Set();
             const top = document.createElement('header');
             top.id = 'top';
-            top.innerHTML = '<a class="top-brand" href="index.html">Learn notes <small>Microsoft 365 administration</small></a><span class="top-actions"><a class="home-link" href="index.html" aria-label="Back to learning hub" title="Back to learning hub"><span aria-hidden="true">⌂</span><span class="home-label">Home</span></a><span class="top-progress"><progress max="' + ids.length + '" value="0"></progress><small id="progressLabel">0 of ' + ids.length + ' units</small></span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button></span>';
+            top.innerHTML = '<a class="top-brand" href="index.html">Learning library <small>/ Study notes</small></a><span class="top-actions"><a class="home-link" href="index.html" aria-label="Back to learning hub" title="Back to learning hub"><span aria-hidden="true">⌂</span><span class="home-label">Home</span></a><span class="top-progress"><progress max="' + ids.length + '" value="0"></progress><small id="progressLabel">0 of ' + ids.length + ' units</small></span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button></span>';
             document.body.prepend(top);
             const themeToggle = top.querySelector('#themeToggle');
             const themeIcon = top.querySelector('#themeIcon');
@@ -1635,6 +1639,135 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: .01ms !important;
                 scroll-behavior: auto !important
+            }
+        }
+    </style>
+    <style>
+        #top {
+            left: 252px;
+            width: calc(100% - 252px);
+            height: 72px;
+            padding: 0 clamp(18px, 3vw, 42px)
+        }
+
+        #top .top-brand {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        #top .top-brand small {
+            font-size: 12px
+        }
+
+        #sidebar {
+            top: 0;
+            width: 252px;
+            padding: 26px 16px 32px
+        }
+
+        #sidebar .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 4px;
+            color: var(--sb-text);
+            line-height: 1.2;
+            text-decoration: none
+        }
+
+        #sidebar .sidebar-brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: none;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #24a6e8, #6558d9);
+            box-shadow: 0 6px 16px rgb(34 123 210 / 28%);
+            color: #fff;
+            font-weight: 800
+        }
+
+        #sidebar .sidebar-brand strong,
+        #sidebar .sidebar-brand small {
+            display: block
+        }
+
+        #sidebar .sidebar-brand strong {
+            font-size: 13px;
+            letter-spacing: -.02em
+        }
+
+        #sidebar .sidebar-brand small {
+            margin-top: 4px;
+            color: #9badc8;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .12em
+        }
+
+        #sidebar h1 {
+            margin: 34px 8px 8px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        #filter {
+            border-color: rgb(192 216 246 / 18%)
+        }
+
+        main {
+            width: auto;
+            max-width: none;
+            margin-left: 252px;
+            padding: 100px clamp(22px, 3vw, 48px) 72px
+        }
+
+        @media (max-width: 900px) {
+            #top {
+                left: 0;
+                width: 100%;
+                height: 68px;
+                padding-left: 110px
+            }
+
+            #top .top-brand {
+                display: none
+            }
+
+            #sidebar {
+                width: min(280px, 88vw);
+                top: 0;
+                padding-top: 22px
+            }
+
+            main {
+                width: auto;
+                margin-left: 0;
+                padding: 90px clamp(18px, 4vw, 32px) 56px
+            }
+        }
+
+        @media (max-width: 620px) {
+            main {
+                padding: 88px 14px 44px
+            }
+        }
+
+        @media (max-width: 420px) {
+            #top {
+                padding-right: 10px;
+                padding-left: 100px
+            }
+
+            #sidebar {
+                width: min(280px, 88vw)
             }
         }
     </style>

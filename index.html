@@ -32,6 +32,10 @@
             --accent-soft: #e8f2fc;
             --hero-start: #0b315e;
             --hero-end: #145da3;
+            --sidebar-bg: #101826;
+            --sidebar-text: #d9e3f2;
+            --sidebar-muted: #9aabc4;
+            --sidebar-hover: #1b2740;
             --shadow: 0 16px 38px #12355b12
         }
 
@@ -48,6 +52,10 @@
             --accent-soft: #1b3049;
             --hero-start: #102b4d;
             --hero-end: #174e83;
+            --sidebar-bg: #081222;
+            --sidebar-text: #e1edff;
+            --sidebar-muted: #9badc8;
+            --sidebar-hover: #142642;
             --shadow: 0 16px 38px #00000030
         }
 
@@ -1100,18 +1108,297 @@
             }
         }
     </style>
+    <style>
+        .app-shell {
+            display: grid;
+            grid-template-columns: 252px minmax(0, 1fr);
+            min-height: 100vh
+        }
+
+        .app-sidebar {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            display: flex;
+            height: 100vh;
+            height: 100dvh;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 28px 16px;
+            border-right: 1px solid rgb(255 255 255 / 8%);
+            background: linear-gradient(180deg, var(--sidebar-bg), #142b4b);
+            color: var(--sidebar-text)
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: inherit;
+            line-height: 1.2;
+            text-decoration: none
+        }
+
+        .sidebar-brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            flex: none;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #24a6e8, #6558d9);
+            box-shadow: 0 6px 16px rgb(34 123 210 / 28%);
+            color: #fff;
+            font-weight: 800
+        }
+
+        .sidebar-brand strong,
+        .sidebar-brand small {
+            display: block
+        }
+
+        .sidebar-brand strong {
+            font-size: 13px;
+            letter-spacing: -.02em
+        }
+
+        .sidebar-brand small {
+            margin-top: 4px;
+            color: var(--sidebar-muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .12em
+        }
+
+        .sidebar-label {
+            margin: 45px 10px 10px;
+            color: var(--sidebar-muted);
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        .sidebar-nav {
+            display: grid;
+            gap: 4px
+        }
+
+        .sidebar-link {
+            display: flex;
+            min-height: 42px;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 11px;
+            border-radius: 9px;
+            color: var(--sidebar-text);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .18s ease, color .18s ease, transform .18s ease
+        }
+
+        .sidebar-link:hover {
+            transform: translateX(2px);
+            background: var(--sidebar-hover);
+            color: #fff
+        }
+
+        .sidebar-link.active {
+            background: rgb(120 186 255 / 14%);
+            box-shadow: inset 3px 0 #78baff;
+            color: #fff
+        }
+
+        .sidebar-glyph {
+            width: 18px;
+            color: #8bc7ff;
+            font-size: 16px;
+            text-align: center
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 15px;
+            border: 1px solid rgb(192 216 246 / 18%);
+            border-radius: 12px;
+            background: rgb(255 255 255 / 5%);
+            color: var(--sidebar-muted);
+            font-size: 11px
+        }
+
+        .sidebar-bottom strong,
+        .sidebar-bottom span {
+            display: block
+        }
+
+        .sidebar-bottom strong {
+            margin-bottom: 4px;
+            color: #f2f7ff;
+            font-size: 12px
+        }
+
+        .main-column {
+            min-width: 0
+        }
+
+        .site-header {
+            z-index: 20
+        }
+
+        .header-inner {
+            width: min(1240px, calc(100% - 48px));
+            min-height: 72px
+        }
+
+        .topbar-title {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .topbar-title span {
+            margin: 0 8px;
+            color: var(--muted);
+            font-weight: 400
+        }
+
+        .page,
+        .footer-inner {
+            width: min(1240px, calc(100% - clamp(32px, 5vw, 88px)))
+        }
+
+        .app-sidebar,
+        .site-header,
+        .module-card,
+        .quick-start,
+        .collection {
+            box-shadow: var(--shadow)
+        }
+
+        .module-card,
+        .quick-start {
+            border-radius: 16px
+        }
+
+        .collection {
+            border-radius: 20px
+        }
+
+        @media (max-width: 1000px) {
+            .app-shell {
+                grid-template-columns: 220px minmax(0, 1fr)
+            }
+        }
+
+        @media (max-width: 700px) {
+            .app-shell {
+                display: block
+            }
+
+            .app-sidebar {
+                position: static;
+                height: auto;
+                overflow: visible;
+                padding: 14px 5%;
+                border-right: 0;
+                border-bottom: 1px solid rgb(255 255 255 / 12%)
+            }
+
+            .sidebar-label,
+            .sidebar-bottom {
+                display: none
+            }
+
+            .sidebar-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+                margin-top: 12px
+            }
+
+            .sidebar-link {
+                min-height: 40px;
+                padding: 7px 9px;
+                font-size: 12px
+            }
+
+            .header-inner {
+                width: min(100% - 24px, 1240px);
+                min-height: 60px;
+                gap: 8px
+            }
+
+            .page,
+            .footer-inner {
+                width: min(100% - 28px, 1240px)
+            }
+
+            .topbar-title {
+                font-size: 12px
+            }
+
+            .topbar-title span {
+                margin: 0 4px
+            }
+
+            .site-nav {
+                gap: 6px
+            }
+
+            .site-nav .nav-cta {
+                padding: 6px 7px;
+                font-size: 11px
+            }
+
+            .theme-toggle {
+                width: 36px;
+                min-width: 36px;
+                min-height: 36px;
+                padding: 6px
+            }
+
+            .site-nav a:first-child {
+                display: none
+            }
+        }
+
+        @media (max-width: 360px) {
+            .topbar-title {
+                font-size: 11px
+            }
+
+            .site-nav .nav-cta {
+                padding: 5px 6px;
+                font-size: 10px;
+                white-space: nowrap
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <div class="app-shell">
+        <aside class="app-sidebar">
+            <a class="sidebar-brand" href="#home" aria-label="Microsoft 365 Administration Learning Hub home">
+                <span class="sidebar-brand-mark" aria-hidden="true">M</span>
+                <span><strong>Microsoft 365</strong><small>ADMIN LEARNING HUB</small></span>
+            </a>
+            <p class="sidebar-label">Workspace</p>
+            <nav class="sidebar-nav" aria-label="Learning hub navigation">
+                <a class="sidebar-link active" href="#home" aria-current="page"><span class="sidebar-glyph" aria-hidden="true">⌂</span>Overview</a>
+                <a class="sidebar-link" href="#modules"><span class="sidebar-glyph" aria-hidden="true">▤</span>Learning modules</a>
+                <a class="sidebar-link" href="ms365-administration.html#revision"><span class="sidebar-glyph" aria-hidden="true">↻</span>Quick revision</a>
+                <a class="sidebar-link" href="#collection"><span class="sidebar-glyph" aria-hidden="true">✳</span>Growing collection</a>
+            </nav>
+            <div class="sidebar-bottom"><strong>Learning, one note at a time</strong><span>Microsoft Learn study notes</span></div>
+        </aside>
+        <div class="main-column">
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="#home" aria-label="Microsoft 365 Administration Learning Hub home">
-                <span class="brand-mark" aria-hidden="true">M</span>
-                <span>Microsoft 365 Administration</span>
-            </a>
+            <div class="topbar-title">Learning hub <span>/</span> Home</div>
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="#modules">Learning modules</a>
-                <a href="ms365-administration.html#revision">Quick revision</a>
+                <a href="https://learn.microsoft.com/training/paths/explore-microsoft-365-administration" target="_blank" rel="noopener noreferrer">Microsoft Learn <span aria-hidden="true">↗</span></a>
                 <a class="nav-cta" href="ms365-administration.html">Open study notes <span aria-hidden="true">→</span></a>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span id="themeIcon" aria-hidden="true">☾</span>
@@ -1218,7 +1505,7 @@
             </div>
         </section>
 
-        <section class="quick-start" aria-labelledby="quick-title">
+        <section class="quick-start" id="quick-start" aria-labelledby="quick-title">
             <div>
                 <h2 id="quick-title">Ready to review?</h2>
                 <p>Open the complete notes for workflow diagrams, understanding checks, completion tracking, and a quick revision section.</p>
@@ -1230,7 +1517,7 @@
             </div>
         </section>
 
-        <section class="collection" aria-labelledby="collection-title">
+        <section class="collection" id="collection" aria-labelledby="collection-title">
             <div>
                 <p class="collection-kicker">A growing collection</p>
                 <h2 id="collection-title">More Microsoft Learn notes, coming together.</h2>
@@ -1257,6 +1544,8 @@
             <p class="footer-disclaimer">Created for educational purposes, personal understanding, and saving notes. These personal study notes are independent of Microsoft. Microsoft Learn course content © Microsoft; this site is unofficial and not affiliated with or endorsed by Microsoft.</p>
         </div>
     </footer>
+        </div>
+    </div>
     <script>
         (() => {
             const root = document.documentElement;
