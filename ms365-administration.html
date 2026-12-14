@@ -947,6 +947,92 @@
                 ]
             },
 
+            {
+                id: 'm1u9', group: 'Module 1: Security foundations', title: 'Unit 9: Module assessment - Security foundations', blocks: [
+                    {t: 'p', x: 'Review the security-foundations module with this ten-question, single-choice practice assessment. Select one answer for every question, then check your score. Explanations appear with the results; reset the form to try again.'},
+                    {
+                        t: 'card', h: 'Knowledge check', x: [
+                            {t: 'assessment', id: 'module1-security-assessment', questions: [
+                                {
+                                    prompt: 'What is the key function of a Conditional Access policy?',
+                                    options: ['Use sign-in context to allow access, require controls, or block a request.', 'Create user mailboxes for new employees.', 'Assign Microsoft 365 licenses to devices.'],
+                                    answer: 0,
+                                    explanation: 'Conditional Access evaluates identity, device, application, location, and risk signals to apply an access outcome.'
+                                },
+                                {
+                                    prompt: 'Which Entra capability supports short, controlled activation of privileged roles?',
+                                    options: ['Identity Secure Score', 'Privileged Identity Management (PIM)', 'Microsoft Defender for Endpoint'],
+                                    answer: 1,
+                                    explanation: 'PIM lets eligible administrators activate privileged roles for a limited time, with requirements such as MFA or approval when configured.'
+                                },
+                                {
+                                    prompt: 'An administrator applies least privilege. What does that mean?',
+                                    options: ['Give every user tenant-wide administrator rights.', 'Grant only the permissions needed for a person’s current responsibilities.', 'Keep elevated access assigned after the task is complete.'],
+                                    answer: 1,
+                                    explanation: 'Least privilege limits access to what is needed and reduces the impact of mistakes or account compromise.'
+                                },
+                                {
+                                    prompt: 'Which Defender service focuses on detecting and responding to threats on user devices?',
+                                    options: ['Microsoft Defender for Endpoint', 'Microsoft Entra ID Governance', 'Exchange Online Protection'],
+                                    answer: 0,
+                                    explanation: 'Defender for Endpoint provides endpoint protection and detection, investigation, and response capabilities.'
+                                },
+                                {
+                                    prompt: 'Which sign-in method is designed to resist credential phishing using public-key cryptography?',
+                                    options: ['Password-only sign-in', 'A FIDO2 security key', 'A legacy POP or IMAP password'],
+                                    answer: 1,
+                                    explanation: 'FIDO2 security keys use a registered cryptographic credential and are phishing-resistant when configured and used in a supported sign-in flow.'
+                                },
+                                {
+                                    prompt: 'What is the purpose of a Microsoft 365 Data Loss Prevention policy?',
+                                    options: ['Detect sensitive information and apply rules to limit unauthorized sharing.', 'Make sensitive files available to every user.', 'Remove protection from documents automatically.'],
+                                    answer: 0,
+                                    explanation: 'DLP can detect sensitive content and take configured actions such as blocking, warning, or allowing an action with justification.'
+                                },
+                                {
+                                    prompt: 'Which service commonly provides identity, authentication, and single sign-on for Microsoft 365 apps?',
+                                    options: ['Microsoft Entra ID', 'Microsoft Excel', 'Microsoft Defender for Identity'],
+                                    answer: 0,
+                                    explanation: 'Entra ID is the identity provider used for Microsoft 365 authentication and SSO.'
+                                },
+                                {
+                                    prompt: 'What can a Microsoft Purview sensitivity label do?',
+                                    options: ['Classify content and apply protection such as encryption or usage restrictions.', 'Delete every file as soon as it is opened.', 'Grant all users administrator permissions.'],
+                                    answer: 0,
+                                    explanation: 'Sensitivity labels classify information and can apply configured protection that governs how supported content is used.'
+                                },
+                                {
+                                    prompt: 'What does Microsoft Intune primarily help administrators manage?',
+                                    options: ['User passwords only', 'Device configuration, compliance, and app protection', 'Email spam filtering'],
+                                    answer: 1,
+                                    explanation: 'Intune manages devices and app-protection settings and reports compliance state for use in access decisions.'
+                                },
+                                {
+                                    prompt: 'How does a dynamic group keep its membership current?',
+                                    options: ['A rule evaluates directory attributes and updates membership automatically.', 'An administrator must manually add every member.', 'Any group member can grant tenant-wide administrator access.'],
+                                    answer: 0,
+                                    explanation: 'Dynamic membership follows its configured user or device attribute rule; individual members are not manually added to that dynamic group.'
+                                }
+                            ]}
+                        ]
+                    },
+                    {t: 'note', x: 'These are paraphrased practice questions based on the module topics, not a reproduction of the official scored assessment. See the <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/9-knowledge-check" target="_blank" rel="noopener noreferrer">Microsoft Learn module assessment</a> for the official knowledge check.'}
+                ]
+            },
+            {
+                id: 'm1u10', group: 'Module 1: Security foundations', title: 'Unit 10: Summary', blocks: [
+                    {t: 'p', x: 'This module brought together the Zero Trust model, Microsoft 365 security controls, identity and access management, data protection, and operational monitoring. The common goal is to verify each request, limit access, and detect and contain threats quickly.'},
+                    {t: 'card', h: 'Zero Trust essentials', x: [{t: 'ul', x: [
+                        '<b>Verify explicitly:</b> evaluate identity, device health, application, location, and risk instead of trusting a request because it comes from the internal network.',
+                        '<b>Use least privilege:</b> grant only the access needed, and use role-based access control (RBAC) and Privileged Identity Management (PIM) to manage elevated permissions.',
+                        '<b>Assume breach:</b> design controls to limit an attacker’s ability to move through the environment and to support a fast response.'
+                    ]}]},
+                    {t: 'card', h: 'Protect every layer', x: [{t: 'p', x: 'Apply defense in depth across the six Zero Trust pillars: identity, endpoints, data, applications, infrastructure, and network. Conditional Access and multifactor authentication help enforce access decisions; endpoint compliance, data classification, and user education strengthen protection beyond sign-in.'}]},
+                    {t: 'card', h: 'Monitor and respond continuously', x: [{t: 'p', x: 'Use Microsoft Defender XDR and Microsoft Sentinel to bring security signals together, investigate activity, and coordinate incident response. Review sign-in and audit logs, troubleshoot access issues, and refine controls as risks and the environment change.'}]},
+                    {t: 'note', x: 'For the official module wrap-up, see the <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/10-summary" target="_blank" rel="noopener noreferrer">Microsoft Learn summary</a>.'}
+                ]
+            },
+
             /* MODULE 2 */
             {
                 id: 'm2u2', group: 'Module 2: Core services and admin controls', title: 'Unit 2: Microsoft 365 ecosystem and core services', blocks: [
@@ -1240,6 +1326,15 @@
                 case 'h4': return '<h4>' + b.x + '</h4>';
                 case 'ul': return '<ul>' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ul>';
                 case 'ol': return '<ol>' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ol>';
+                case 'assessment': return '<form class="assessment" data-assessment id="' + b.id + '">' + b.questions.map((q, index) =>
+                    '<fieldset class="assessment-question" data-answer="' + q.answer + '">' +
+                    '<legend>Question ' + (index + 1) + '. ' + q.prompt + '</legend>' +
+                    '<div class="assessment-options">' + q.options.map((option, optionIndex) =>
+                        '<label><input type="radio" name="' + b.id + '-q' + index + '" value="' + optionIndex + '"><span>' + option + '</span></label>'
+                    ).join('') + '</div>' +
+                    '<p class="assessment-feedback" aria-live="polite" hidden><strong class="assessment-verdict"></strong> <span class="assessment-answer"><b>Correct answer:</b> ' + q.options[q.answer] + '<br><b>Explanation:</b> ' + q.explanation + '</span></p>' +
+                    '</fieldset>'
+                ).join('') + '<div class="assessment-actions"><button class="assessment-submit" type="submit">Check answers</button><button class="assessment-reset" type="reset">Reset</button></div><p class="assessment-result" aria-live="polite"></p></form>';
                 case 'note': return '<div class="note">' + b.x + '</div>';
                 case 'hero': return '<div class="hero">' + b.x + '</div>';
                 case 'image': return '<figure class="learn-figure"><img src="' + b.src + '" alt="' + b.alt + '" loading="lazy"><figcaption>' + b.caption + ' <a href="' + b.source + '" target="_blank" rel="noopener noreferrer">Source: Microsoft Learn</a></figcaption></figure>';
@@ -1272,6 +1367,41 @@
         const sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
         window.addEventListener('hashchange', route);
         content.addEventListener('click', e => {const b = e.target.closest('button[data-go]'); if (b) {location.hash = SESSIONS[+b.dataset.go].id} });
+        content.addEventListener('submit', event => {
+            const form = event.target.closest('form[data-assessment]');
+            if (!form) return;
+            event.preventDefault();
+            const questions = Array.from(form.querySelectorAll('.assessment-question'));
+            const unanswered = questions.find(question => !question.querySelector('input:checked'));
+            const result = form.querySelector('.assessment-result');
+            if (unanswered) {
+                result.textContent = 'Select one answer for every question before checking your score.';
+                unanswered.querySelector('input').focus();
+                return;
+            }
+            let score = 0;
+            questions.forEach(question => {
+                const isCorrect = Number(question.querySelector('input:checked').value) === Number(question.dataset.answer);
+                if (isCorrect) score++;
+                question.classList.toggle('is-correct', isCorrect);
+                question.classList.toggle('is-incorrect', !isCorrect);
+                question.querySelector('.assessment-verdict').textContent = isCorrect ? 'Correct.' : 'Not quite.';
+                question.querySelector('.assessment-feedback').hidden = false;
+            });
+            result.textContent = 'Score: ' + score + ' of ' + questions.length + '. ' + (score === questions.length ? 'Excellent work!' : 'Review the highlighted answers and try again.');
+        });
+        content.addEventListener('reset', event => {
+            const form = event.target.closest('form[data-assessment]');
+            if (!form) return;
+            window.setTimeout(() => {
+                form.querySelectorAll('.assessment-question').forEach(question => {
+                    question.classList.remove('is-correct', 'is-incorrect');
+                    question.querySelector('.assessment-verdict').textContent = '';
+                    question.querySelector('.assessment-feedback').hidden = true;
+                });
+                form.querySelector('.assessment-result').textContent = '';
+            }, 0);
+        });
         document.getElementById('menuBtn').onclick = () => {sb.classList.add('open'); bd.classList.add('open')};
         bd.onclick = closeMenu;
         document.getElementById('filter').addEventListener('input', e => {
@@ -1604,6 +1734,118 @@
             padding: 80px 20px 20px;
             font-family: "Segoe UI", system-ui, sans-serif
         }
+
+        .assessment {
+            display: grid;
+            gap: 14px
+        }
+
+        .assessment-question {
+            min-width: 0;
+            margin: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--panel)
+        }
+
+        .assessment-question legend {
+            padding: 0 6px;
+            font-weight: 700;
+            line-height: 1.45
+        }
+
+        .assessment-options {
+            display: grid;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .assessment-options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .assessment-options label:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft)
+        }
+
+        .assessment-options input {
+            flex: none;
+            margin-top: 5px;
+            accent-color: var(--accent)
+        }
+
+        .assessment-question.is-correct {
+            border-color: #288253
+        }
+
+        .assessment-question.is-incorrect {
+            border-color: #bb3d4c
+        }
+
+        .assessment-feedback {
+            margin: 10px 0 0;
+            color: var(--text);
+            font-size: .95em
+        }
+
+        .assessment-verdict {
+            color: #287747
+        }
+
+        .assessment-question.is-incorrect .assessment-verdict {
+            color: #b13645
+        }
+
+        .assessment-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .assessment-actions button {
+            min-height: 42px;
+            padding: 9px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        .assessment-submit {
+            background: var(--accent);
+            color: var(--bg)
+        }
+
+        .assessment-reset {
+            background: var(--panel);
+            color: var(--text)
+        }
+
+        .assessment-actions button:focus-visible,
+        .assessment-options input:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
+        }
+
+        .assessment-result {
+            min-height: 1.6em;
+            margin: 0;
+            font-weight: 700
+        }
+
+        @media (max-width: 620px) {
+            .assessment-question {
+                padding: 12px
+            }
+        }
     </style>
     <script>
         (() => {
@@ -1615,6 +1857,8 @@
                 m1u6: [["You need permissions and a shared mailbox, calendar and site. Which group?", "Microsoft 365 group."], ["Can you add one person by hand to a dynamic group?", "No. Change the user attribute or the rule."]],
                 m1u7: [["How can you test a Conditional Access policy safely?", "Use What If, then a pilot group."], ["What does PIM require before activation?", "Depending on role settings: MFA, justification and approval."]],
                 m1u8: [["A user is blocked and you don't know why. Where first?", "Entra sign-in logs, then What If."], ["App registration or enterprise application: which is the instance in your tenant?", "Enterprise application (service principal)."]],
+                m1u9: [],
+                m1u10: [],
                 m2u2: [["What links data across services for Copilot?", "Microsoft Graph."], ["Where do files shared in a Teams channel live?", "In the team’s SharePoint site."]],
                 m2u3: [["Where do you check for an Exchange Online outage?", "Service Health in the Microsoft 365 admin center."], ["Where are OneDrive settings managed?", "SharePoint admin center."]],
                 m2u4: [["Which mailbox suits support@ for a team?", "Shared mailbox."], ["Legal needs deleted mail preserved. What do you apply?", "Litigation hold."]],
@@ -1653,10 +1897,13 @@
             ids.forEach(id => {
                 const s = document.getElementById('s-' + id);
                 if (!s) return;
-                const c = document.createElement('div');
-                c.className = 'card ask';
-                c.innerHTML = '<h3>Check your understanding</h3>' + X[id].map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('');
-                if (id === 'm1u7') c.innerHTML += '<p><b>Update:</b> Microsoft announced the retirement of Entra Permissions Management in 2025.</p>';
+                if (X[id].length) {
+                    const c = document.createElement('div');
+                    c.className = 'card ask';
+                    c.innerHTML = '<h3>Check your understanding</h3>' + X[id].map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('');
+                    if (id === 'm1u7') c.innerHTML += '<p><b>Update:</b> Microsoft announced the retirement of Entra Permissions Management in 2025.</p>';
+                    s.insertBefore(c, s.querySelector('.nav'));
+                }
                 const b = document.createElement('button');
                 b.className = 'done';
                 b.textContent = 'Mark as complete';
@@ -1667,7 +1914,6 @@
                     top.querySelector('#progressLabel').textContent = done.size + ' of ' + ids.length + ' units';
                 };
                 const nav = s.querySelector('.nav');
-                s.insertBefore(c, nav);
                 s.insertBefore(b, nav);
             });
         })();
