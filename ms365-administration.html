@@ -1517,40 +1517,88 @@
 
             /* MODULE 3 */
             {
+                id: 'm3u1', group: 'Module 3: Protect and govern data', title: 'Unit 1: Introduction', blocks: [
+                    {t: 'p', x: 'This module examines data protection and governance in Microsoft 365, providing a foundational understanding of the key concepts, technologies, and terminology that shape how organizations manage and safeguard their information in today’s digital landscape.'},
+                    {t: 'card', h: 'What you will learn in this module', x: [
+                        {t: 'ul', x: [
+                            '<b>Data management challenges and risks:</b> The challenges and risks associated with managing large volumes of organizational data, including compliance requirements and the potential for data leaks or misuse.',
+                            '<b>Role of Microsoft Purview:</b> How Microsoft Purview serves as a unified solution for data governance, information protection, and compliance management across Microsoft 365 and beyond.',
+                            '<b>Core concepts:</b> Data discovery and classification, sensitivity labels, information protection, data lifecycle management, insider risk management, and communications compliance.',
+                            '<b>Service integration:</b> How Microsoft Purview integrates with other Microsoft 365 services to support secure collaboration, regulatory compliance, and responsible data stewardship.',
+                            '<b>Importance of data governance:</b> Maintaining accuracy, consistency, and security throughout the lifecycle of organizational data.'
+                        ]},
+                        {t: 'p', x: 'Throughout this module, you explore what these concepts mean, why they matter, and how they fit together within the Microsoft 365 ecosystem—building a solid foundation for effective data protection and governance.'}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/1-introduction" target="_blank" rel="noopener noreferrer">Introduction</a> on Microsoft Learn.'}
+                ]
+            },
+
+            {
                 id: 'm3u2', group: 'Module 3: Protect and govern data', title: 'Unit 2: Microsoft Purview and data governance', blocks: [
-                    {t: 'p', x: '<b>Microsoft Purview</b> is the unified cloud platform for data governance, information protection and compliance across Microsoft 365 and beyond. It can discover sensitive data, classify it, apply labels and protection, and control the whole lifecycle. Features fall into three categories: <b>data security</b>, <b>data governance</b>, <b>risk and compliance</b>.'},
-                    {
-                        t: 'card', h: 'Key features', x: [{
-                            t: 'table', h: ['Feature', 'Purpose'], r: [
-                                ['Information Protection', 'Classify, label, encrypt; sensitivity labels travel with data'],
-                                ['Data Loss Prevention (DLP)', 'Scan for patterns (card numbers, IDs); block, notify, alert; policy tips educate users'],
-                                ['Insider Risk Management', 'Behavioural analytics for internal threats; works with IT, HR, legal'],
-                                ['Communication Compliance', 'Monitor email, Teams, Yammer for policy violations'],
-                                ['DSPM for AI', 'Visibility and control over sensitive data used by AI systems'],
-                                ['Data Lifecycle Management (DLM)', 'Automate retention, archiving, deletion via retention labels and policies']]
-                        },
-                        {t: 'p', x: 'Governance matters for GDPR, HIPAA, SOX, ISO 27001. Admin role: define policies aligned to business and legal needs, then implement and monitor in Purview.'}]
-                    },
-                    {
-                        t: 'card', h: 'Data discovery and classification', x: [
-                            {t: 'p', x: 'Discovery scans sources (SharePoint, Exchange, Teams) for sensitive content; classification assigns categories. Uses pattern recognition, machine learning and metadata. Classification happens <b>manually</b>, <b>automatically</b> by policy, or via a <b>trainable classifier</b>.'},
-                            {
-                                t: 'table', h: ['Type', 'How it works', 'Example'], r: [
-                                    ['Sensitive information types (SITs)', 'Predefined library using regex, checksums (Luhn), keyword evidence, confidence scoring', 'Credit card, SSN, Health Insurance Claim Number, passport numbers'],
-                                    ['Trainable classifiers', 'ML trained on examples; built-in (resumes, source code, healthcare templates); custom needs <b>at least 50 sample documents</b>', 'Classifier trained on 50 resumes finds resumes anywhere'],
-                                    ['Exact Data Match (EDM)', 'Matches exact values from a hashed secure list; schema, rule package, hash and upload, validate; usable in DLP, auto-labelling, eDiscovery', 'Upload employee ID CSV; trigger only when real IDs appear. More precise than regex, fewer false positives']]
-                            }]
-                    },
-                    {t: 'card', h: 'Sensitivity labels and information protection', x: [{t: 'ul', x: ['Labels classify and protect by sensitivity and <b>travel with the data</b> even if emailed externally.', 'Applied manually, automatically from content detection, or <b>recommended</b> to users; labelling can be mandatory.', 'Protection is embedded in file metadata; Office apps enforce it, including offline.', '<b>Encryption</b> via Azure Rights Management: restrict who can open and what they can do (read, edit, print, copy). Example: "Confidential - HR Only".', '<b>Content markings:</b> headers, footers, watermarks.', '<b>Access and sharing controls:</b> block external sharing, printing, unmanaged device access.', '<b>Label policies:</b> which labels for which users, optional vs mandatory, whether users can override automatic labels, justification required to downgrade (e.g. Legal: Public, Internal, Confidential, Legal Only).']}]},
-                    {
-                        t: 'card', h: 'Data lifecycle management', x: [{t: 'p', x: 'Keep information as long as needed and no longer: compliance (GDPR right to be forgotten), less risk, lower storage cost, simpler eDiscovery. Covers Exchange, SharePoint, OneDrive, Teams, Yammer.'},
-                        {
-                            t: 'table', h: ['Item', 'Description'], r: [
-                                ['Retention labels', 'Item-level: retain for a fixed period, delete after N days, or retain then delete. Example: "7-Year Legal Hold". Apply manually or automatically'],
-                                ['Retention policies', 'Broader and <b>location-based</b>; no per-item labels. Example: delete all Teams chats older than 90 days; good for legacy and baseline hygiene'],
-                                ['Auto-apply rules', 'Apply retention labels by keywords, SITs or trainable classifiers (e.g. 5-year label on files containing card numbers)']]
-                        }]
-                    }
+                    {t: 'p', x: 'Organizations face exploding data volume, velocity, and variety across emails, documents, chats, logs, customer data, and employee records flowing through local networks, cloud services, and non-Microsoft apps. <b>Microsoft Purview</b> is Microsoft’s unified, cloud-based solution for data governance, information protection, and compliance management across Microsoft 365 and hybrid/cloud environments. It enables admins to automatically <b>discover sensitive data</b>, <b>classify it</b> by risk or compliance needs, <b>apply labels and protection</b>, and <b>control the entire data lifecycle</b> from creation to deletion.'},
+                    {t: 'card', h: 'What is Microsoft Purview? (Categories and key features)', x: [
+                        {t: 'p', x: 'Purview unifies previously fragmented compliance and governance tools into a single integrated portal organized into three primary categories:'},
+                        {t: 'image', src: 'images/purview-three-categories.png', alt: 'Microsoft Purview diagram showing three primary categories: Data Security (for information and cybersecurity teams), Data Governance (for data consumers, data engineers, and data officers), and Risk & Compliance (for risk, compliance, and legal teams).', caption: 'Microsoft Purview organizes its capabilities into Data Security, Data Governance, and Risk & Compliance.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/2-introduction-microsoft-purview'},
+                        {t: 'table', h: ['Purview category', 'Primary audience'], r: [
+                            ['Data Security', 'Information and cybersecurity teams'],
+                            ['Data Governance', 'Data consumers, data engineers, data officers'],
+                            ['Risk &amp; Compliance', 'Risk, compliance, and legal teams']
+                        ]},
+                        {t: 'h4', x: 'Key Microsoft Purview capabilities'},
+                        {t: 'table', h: ['Feature', 'Capabilities and governance value'], r: [
+                            ['Information Protection', 'Classify, label, and encrypt sensitive data across emails, documents, and collaboration platforms. Sensitivity labels (manual or automatic) travel with the data, enforce encryption, restrict access, and apply visual markings. Integrates with Office for seamless enforcement, monitoring, and compliance audits.'],
+                            ['Data Loss Prevention (DLP)', 'Scans content for predefined patterns (credit card numbers, personal identifiers) to prevent accidental or intentional sharing. Blocks risky actions, notifies users with policy tips, alerts admins, and provides incident reporting and analytics.'],
+                            ['Insider Risk Management', 'Uses behavioral analytics to monitor user activities and detect/mitigate internal threats (data leaks, policy violations). Supports IT, HR, and legal collaboration with privacy compliance, risk indicators, automated workflows, audit trails, and case management.'],
+                            ['Communications Compliance', 'Monitors email, Teams, and Yammer for inappropriate language, sensitive topics, or policy violations. Flags content for review and supports custom policies, automated escalation workflows, and trend reports.'],
+                            ['DSPM for AI (Data Security Posture Management)', 'Provides visibility and control over sensitive data used by AI systems—discovering, classifying, and securing AI data flows, assessing risks, enforcing policies, and auditing AI data usage over time.'],
+                            ['Data Lifecycle Management (DLM)', 'Automates retention, archiving, and deletion via retention labels and policies so data is kept only as long as needed—reducing risk, saving storage costs, and supporting compliance and eDiscovery.']
+                        ]},
+                        {t: 'p', x: 'Data governance combines technical tools and organizational policies so data remains accurate, consistent, secure, and properly managed for regulations like <b>GDPR, HIPAA, SOX, and ISO 27001</b>. Admins define policies aligned to business and legal needs, then implement and monitor them in Purview.'}
+                    ]},
+                    {t: 'card', h: 'Data discovery and classification', x: [
+                        {t: 'p', x: 'Data governance and compliance begin with <b>data classification</b>; without understanding what data exists, where it resides, and how sensitive it is, risk is introduced into your security and compliance strategy. A strong <b>Data Classification Foundation</b> underpins <b>Data Loss Prevention</b>, <b>Sensitivity Labeling</b>, <b>Insider Risk Management</b>, <b>Communication Compliance</b>, <b>Microsoft 365 Copilot</b>, <b>eDiscovery</b>, <b>Retention Policies</b>, <b>Retention Labels</b>, and <b>Information Barriers</b>.'},
+                        {t: 'image', src: 'images/purview-data-classification.jpg', alt: 'Data classification diagram showing Data Classification Foundation supporting Data Loss Prevention, Sensitivity Labeling, Insider Risk Mgt, Comm Compliance, Microsoft 365 Copilot, eDiscovery, Retention Policies, Retention Labels, and Info Barriers.', caption: 'Data governance and compliance begin with a solid Data Classification Foundation.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/2-introduction-microsoft-purview'},
+                        {t: 'p', x: 'Purview scans SharePoint, Exchange, Teams, and other sources using pattern recognition, AI/ML, and metadata inspection. Classification occurs <b>manually</b> (user selection), <b>automatically</b> (policy rules), or via a <b>trainable classifier</b>.'},
+                        {t: 'table', h: ['Classification type', 'How it works', 'Example and key details'], r: [
+                            ['Sensitive Information Types (SITs)', 'Large predefined library using <b>regex patterns, checksums (Luhn), keyword evidence, and confidence scoring</b>.', 'Detects credit card numbers, SSNs, Health Insurance Claim Numbers, and U.S./international passport numbers. Example: an OneDrive spreadsheet with an <code>"SSN"</code> column and <code>123-45-6789</code> triggers the <b>U.S. Social Security Number</b> SIT tag.'],
+                            ['Trainable classifiers', 'Machine learning models trained on document examples. Built-in classifiers include <b>resumes, source code, and healthcare templates</b>.', 'Custom classifiers require <b>at least 50 sample documents</b>. Example: HR trains a classifier on 50 resumes, and Purview identifies resumes across SharePoint and Outlook even without the word “resume”.'],
+                            ['Exact Data Match (EDM)', 'Matches content against exact entries in a secure, hashed list provided by your organization (used in DLP, auto-labeling, eDiscovery). Workflow: <b>define schema → create rule package → hash &amp; upload source data → validate classifier</b> (via Purview portal or PowerShell).', 'Example: HR uploads a CSV of employee IDs so policies trigger only on real IDs. Far more precise than regex like <code>\\d{3}-\\d{2}-\\d{4}</code>, which only checks format and can flag random matching numbers as false positives.']
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Sensitivity labels and Information Protection', x: [
+                        {t: 'p', x: 'Sensitivity labels classify and protect data based on sensitivity and <b>travel with the data</b>—remaining enforced even if a file is downloaded and emailed externally. Labels can be applied <b>manually</b>, <b>automatically</b> (e.g., typing a credit card number in Excel), <b>recommended</b> via policy tips, or enforced through <b>mandatory labeling</b>. Settings are embedded in file metadata and enforced by Word, Excel, and Outlook—even <b>offline</b>.'},
+                        {t: 'ul', x: [
+                            '<b>Encryption settings (Azure Rights Management):</b> Restricts who can open a file and what they can do (read, edit, print, copy). <b>Example:</b> a <b>“Confidential – HR Only”</b> label encrypts documents so only the HR security group can open them—even if copied to a USB drive and opened on a home PC.',
+                            '<b>Content markings:</b> Adds visual headers, footers, and watermarks to alert users. <b>Example:</b> a <b>“Top Secret”</b> document displays a red header (<code>CONFIDENTIAL – INTERNAL USE ONLY</code>) and a diagonal watermark on every page.',
+                            '<b>Access restrictions and sharing controls:</b> Controls external sharing, copying/printing, and unmanaged device access. <b>Example:</b> a financial report label blocks external OneDrive sharing and prevents printing at home.',
+                            '<b>Label policies:</b> Deploy labels to users and control which labels are available to which groups, optional vs. mandatory labeling, whether users can override automatic labels, and whether justification is required to change labels. <b>Example:</b> a Legal policy with four labels (<b>Public, Internal, Confidential, Legal Only</b>) enforces mandatory labeling and requires justification to downgrade to a less restrictive label.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Data lifecycle management (DLM)', x: [
+                        {t: 'p', x: 'DLM controls how long data is retained, how it is stored, and when it is deleted or archived—ensuring information is kept as long as needed and no longer. This supports compliance (such as GDPR’s <b>“right to be forgotten”</b>), reduces data risk, lowers storage costs, and simplifies eDiscovery across Exchange, SharePoint, OneDrive, Teams, Yammer, and more.'},
+                        {t: 'table', h: ['DLM mechanism', 'Scope and behavior', 'Example'], r: [
+                            ['Retention labels', '<b>Item-level</b> control: retain for a fixed period, delete after N days, or retain then delete. Applied manually (Outlook/SharePoint ribbon) or automatically by content type, keywords/SITs, or metadata (e.g., <code>Document Type = Contract</code>). Supports full auditing.', 'A <b>“7-Year Legal Hold”</b> label preserves content in the background for 7 years even if a user tries to delete it, then auto-deletes unless under legal hold.'],
+                            ['Retention policies', '<b>Location-based</b> rules applied uniformly across target services (Exchange, SharePoint, etc.) without per-item labels or user interaction. Ideal for uniform rules, legacy/unlabeled content, and baseline data hygiene.', 'Delete all Microsoft Teams chat messages older than <b>90 days</b> across the organization.'],
+                            ['Auto-apply rules', 'Automatically apply retention labels using keywords/phrases (<code>"contract"</code>, <code>"termination"</code>), SITs (SSNs, credit cards), or trainable classifiers (resumes, NDAs)—removing reliance on manual user labeling.', 'Apply a <b>5-year retention label</b> to any document containing credit card numbers so financial data is deleted once no longer legally required.']
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Generative AI and Copilot governance context', x: [
+                        {t: 'h4', x: 'Top security and governance concerns about generative AI'},
+                        {t: 'image', src: 'images/purview-generative-ai-concerns.jpg', alt: 'Top security and governance concerns about generative AI: 80% Data oversharing and data leaks, 41% Identification of risky AI use, and 84% AI governance and risk visibility.', caption: 'Key generative AI security and governance concerns: data leaks (80%), risky AI use (41%), and AI governance visibility (84%).', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/2-introduction-microsoft-purview'},
+                        {t: 'ul', x: [
+                            '<b>80% — Data oversharing and data leaks:</b> Leaders cited leakage of sensitive data as their main concern.',
+                            '<b>41% — Identification of risky AI use:</b> Security leaders cited identifying risky users based on AI queries as a top control to implement.',
+                            '<b>84% — AI governance and risk visibility:</b> Leaders want greater confidence managing and discovering data input into AI apps and tools.'
+                        ]},
+                        {t: 'h4', x: 'Tools to secure and govern Copilot use'},
+                        {t: 'image', src: 'images/purview-copilot-tools.jpg', alt: 'Tools to secure and govern your Copilot use: Secure (Address oversharing concerns, Protect against data loss and insider risks) and Govern (Govern AI use to meet regulations & policies).', caption: 'Securing and governing Copilot use spans oversharing remediation, DLP/insider risk protection, and AI regulatory governance.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/2-introduction-microsoft-purview'},
+                        {t: 'table', h: ['Pillar', 'Focus area', 'Key actions'], r: [
+                            ['Secure', 'Address oversharing concerns', 'Gain visibility into overshared content; remediate excessive permissions; prevent Copilot from processing sensitive files.'],
+                            ['Secure', 'Protect against data loss and insider risks', 'Get alerts and reports of risky behavior and AI use; protect sensitive files and Copilot interactions; dynamically apply security policies based on risky actions.'],
+                            ['Govern', 'Govern AI use to meet regulations &amp; policies', 'Inspect interaction content and audit logs; investigate for compliance and ethical violations; enforce lifecycle policies and legal holds.']
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/2-introduction-microsoft-purview" target="_blank" rel="noopener noreferrer">Introduction to Microsoft Purview and data governance</a> on Microsoft Learn.'}
                 ]
             },
 
@@ -2203,6 +2251,7 @@
                 m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."], ["What are the three steps to create a custom role in Microsoft Entra ID?", "1. Define permissions, 2. Assign scope, 3. Assign users or groups."], ["Why assign admin roles to security groups instead of individual users?", "Membership changes automatically update role assignments—removing a user from the group immediately revokes their admin rights."]],
                 m2u7: [],
                 m2u8: [],
+                m3u1: [],
                 m3u2: [["Match only your real employee IDs. Which classifier?", "Exact Data Match."], ["Retention label or policy for a whole location?", "Retention policy."]],
                 m3u3: [["Which tool shows activity even when no policy fired?", "Activity Explorer."]],
                 m3u4: [["You need review sets and redaction. Which eDiscovery?", "Premium."], ["What is shadow AI?", "AI tools used without IT approval or oversight."]],
