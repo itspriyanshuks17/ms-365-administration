@@ -485,13 +485,97 @@
 
             {
                 id: 'm1u3', group: 'Module 1: Security foundations', title: 'Unit 3: Implement Zero Trust in Microsoft 365', blocks: [
-                    {t: 'p', x: 'Implementation is a <b>continuous process</b>, not a single product or one-time configuration: assess, apply layered controls, refine. It needs cross-team coordination and continuous monitoring, tailored to risk profile and regulations. Six phases:'},
-                    {t: 'card', h: 'Phase 1: Assess current security posture', x: [{t: 'ul', x: ['Identify critical resources, who accesses them and under what conditions.', '<b>Microsoft Secure Score:</b> quantitative posture measure; finds gaps like missing MFA, outdated DLP, excessive admin privileges. Example: score 45/100 suggests no MFA and unlabelled data. Recommends enabling MFA for all, Conditional Access, sensitivity labels; prioritise by impact and feasibility.', '<b>Microsoft Purview Compliance Manager:</b> maps configuration to standards such as HIPAA and ISO 27001 with improvement actions.']}]},
-                    {t: 'card', h: 'Phase 2: Enable identity protection', x: [{t: 'p', x: 'Identity is the first and most critical control plane. Securing it means continuously evaluating trust, not just authenticating.'}, {t: 'ul', x: ['<b>Conditional Access policies:</b> rules on user, device, location, risk; enforced in real time using Microsoft threat intelligence; risky sign-ins can force password reset or block. Example: Teams only for compliant device, trusted location, low risk.', '<b>Risk-based authentication:</b> ML detects impossible travel (two locations within minutes), unfamiliar properties, leaked credentials.', '<b>Identity governance:</b> access reviews and entitlement management; temporary project members get time-limited access with automatic expiry; reduces privilege creep.']}]},
-                    {t: 'card', h: 'Phase 3: Enforce endpoint compliance', x: [{t: 'ul', x: ['<b>Endpoint compliance policies (Intune):</b> encryption, antivirus, OS version; failing devices blocked or quarantined. Example: BitLocker and latest patches required for OneDrive.', '<b>App protection policies:</b> app-level encryption and isolation, ideal for BYOD. Example: Outlook on iOS blocks copy-paste, needs PIN, encrypts data on unmanaged devices; Teams read-only on personal devices.', '<b>Endpoint Analytics:</b> device performance, crashes, outdated drivers, insecure settings; prioritise remediation. Combined with Conditional Access so compliance is a dynamic access factor.']}]},
-                    {t: 'card', h: 'Phase 4: Classify and protect data', x: [{t: 'p', x: 'Data is the target of most attacks. Use Purview Information Protection and DLP.'}, {t: 'ul', x: ['<b>Sensitivity labels:</b> classify by content and context; manual or automatic; enforce encryption and access limits; persist across Exchange, SharePoint, OneDrive, Teams. "Highly Confidential" email can be limited to internal recipients with MFA.', '<b>DLP policies:</b> across Exchange, SharePoint, OneDrive, Teams. Example: spreadsheet with SSNs is blocked, warned, or needs justification; tailor by department, data type, risk.', '<b>Policy tuning and incident response:</b> monitor violations, reduce false positives, use Purview dashboards.']}]},
-                    {t: 'card', h: 'Phase 5: Monitor and respond to threats', x: [{t: 'ul', x: ['<b>Defender for Endpoint:</b> behavioural analytics and threat intelligence; example: device talking to a known command-and-control server is auto-isolated; integrates with Intune for remediation (reset device, revoke access).', '<b>Microsoft Sentinel:</b> cloud-native <b>SIEM</b>; ML correlates multi-stage attacks; automated playbooks; dashboards (failed sign-ins, malware, policy violations); hunting queries.', '<b>Defender for Identity:</b> monitors <b>on-premises Active Directory domain controller</b> traffic and Windows events for credential theft, reconnaissance, lateral movement; works with Entra ID Protection inside Defender XDR for a unified hybrid view.']}]},
-                    {t: 'card', h: 'Phase 6: Educate users', x: [{t: 'p', x: 'Users are often the weakest link.'}, {t: 'ul', x: ['<b>Attack simulation training</b> (Defender for Office 365): realistic phishing simulations (credential harvesting, BEC); clickers get training; reports on susceptibility.', '<b>Security awareness campaigns</b> via Viva Learning, Teams, email: password hygiene, data handling, incident reporting.', '<b>Role-specific training:</b> finance (invoice fraud), developers (secure coding), executives (strategic risk).']}]}
+                    {t: 'p', x: 'Implementing Zero Trust is an <b>ongoing operating model</b>, not a one-time product deployment. Start with a clear picture of risk, apply controls across identity, devices, apps, data, infrastructure, and networks, then use telemetry and feedback to improve them. Security, IT, compliance, and business owners need to coordinate so protections fit real workflows.'},
+                    {
+                        t: 'card', h: 'The six phases at a glance', x: [
+                            {t: 'table', h: ['Phase', 'Admin focus', 'Typical capabilities'], r: [
+                                ['1. Assess', 'Establish a baseline and prioritize gaps', 'Microsoft Secure Score; Purview Compliance Manager'],
+                                ['2. Identity', 'Verify every access request and govern privileges', 'Microsoft Entra ID; Conditional Access; risk protection; identity governance'],
+                                ['3. Endpoints', 'Check device health and protect app data', 'Microsoft Intune; compliance and app protection policies; Endpoint Analytics'],
+                                ['4. Data', 'Classify information and control its use', 'Microsoft Purview Information Protection; sensitivity labels; DLP'],
+                                ['5. Monitor', 'Detect, investigate, contain, and recover', 'Microsoft Defender; Microsoft Sentinel; incident response'],
+                                ['6. Educate', 'Build secure habits and role-aware readiness', 'Attack simulation; awareness campaigns; targeted training']
+                            ]},
+                            {t: 'note', x: 'Treat the phases as a <b>repeatable cycle</b>. New services, threats, regulations, and user workflows can change the risk picture, so revisit the assessment and tune controls after rollout.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 1: Assess the current security posture', x: [
+                            {t: 'p', x: 'Create a baseline before changing access. Inventory important users, devices, applications, data, and workflows; identify who needs each resource and under what conditions. This helps focus effort on high-impact risks without disrupting routine work.'},
+                            {t: 'ul', x: [
+                                '<b>Microsoft Secure Score</b> reviews security configurations and recommends improvements, such as strengthening MFA coverage, reducing excessive administrator access, or improving data protection. Use it to prioritize and track actions; a score is a posture indicator, not a guarantee that an environment is secure.',
+                                '<b>Microsoft Purview Compliance Manager</b> helps compare controls with applicable requirements, such as ISO 27001 or HIPAA, and organize improvement actions and evidence. Compliance requirements should inform the plan, alongside operational risk and business needs.',
+                                'Record an owner, priority, and measurable outcome for each selected improvement. Where the impact is uncertain, test in a pilot group before broad deployment.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 2: Enable identity protection', x: [
+                            {t: 'p', x: 'Identity is a central control point because users, devices, and applications use it to request access to Microsoft 365 resources. Authentication confirms who or what is requesting access; authorization and Conditional Access decide whether the request meets policy. Re-evaluate the context for each request instead of treating a previous sign-in or a trusted network as permanent proof.'},
+                            {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/conditional-access-central-policy-engine-zero-trust.png', alt: 'Zero Trust policy enforcement connects identities, endpoints, applications, data, infrastructure, and networks through continuous risk assessment and automation.', caption: 'Conditional Access is part of a broader Zero Trust system: decisions use signals from multiple pillars.', source: 'https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/3-implement-zero-trust-microsoft-365'},
+                            {t: 'ul', x: [
+                                '<b>Conditional Access</b> evaluates signals such as user or workload identity, target application, device compliance, location, and sign-in risk. Policies can allow access, require a control such as MFA or a compliant device, or block the request. Depending on the app and configuration, session controls can also restrict actions such as downloading files.',
+                                '<b>Risk-based authentication</b> uses identity risk signals and threat intelligence to identify suspicious sign-ins, for example impossible travel, unfamiliar sign-in properties, or credentials known to be compromised. Depending on policy, the response might be an MFA challenge, a block, or a request to remediate the account.',
+                                '<b>Identity governance</b> keeps access appropriate over time. Access reviews can remove access that is no longer needed; entitlement management can package and time-limit access for projects. Use just-in-time privileged access where appropriate to reduce standing administrator rights.'
+                            ]},
+                            {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/conditional-access-overview.png', alt: 'Conditional Access evaluates user and location, device, application, and real-time risk signals, then allows access, requires MFA, or blocks access to apps and data.', caption: 'A simplified policy flow: gather signals, evaluate them against policy, and apply an access outcome.', source: 'https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/3-implement-zero-trust-microsoft-365'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 3: Enforce endpoint compliance', x: [
+                            {t: 'p', x: 'A valid user can still be signing in from an unsafe device. Use Microsoft Intune to assess device state and connect that state to access decisions.'},
+                            {t: 'ul', x: [
+                                '<b>Compliance policies</b> check requirements such as encryption, antivirus, supported operating-system versions, and security updates. Conditional Access can require a compliant device for selected resources. For example, a Windows device might need BitLocker and current security updates before it can open company files.',
+                                '<b>App protection policies</b> protect organizational data inside supported apps, including on some unenrolled personal devices. Depending on policy, an organization can require a PIN, encrypt app data, limit copy and paste, or remove organizational data without wiping a person’s entire device. These app-level controls are distinct from device compliance checks.',
+                                '<b>Endpoint Analytics</b> provides insight into device health and user experience, such as startup or application problems. Use it to identify operational issues and prioritize fixes; it complements, but does not replace, security compliance or threat detection.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 4: Classify and protect data', x: [
+                            {t: 'p', x: 'Protect information wherever it is stored or shared. Microsoft Purview capabilities help classify data, apply handling rules, and detect risky sharing across Microsoft 365 workloads.'},
+                            {t: 'ul', x: [
+                                '<b>Sensitivity labels</b> describe how information should be handled. They can be applied manually or, where configured, automatically based on content. A label may apply encryption, markings, or access restrictions that persist as a file moves between SharePoint, OneDrive, Teams, and Exchange.',
+                                '<b>Data Loss Prevention (DLP)</b> detects sensitive information in supported locations and applies actions such as block, warn, or allow with justification. For example, a policy might warn before a user shares a document containing regulated identifiers externally.',
+                                'Monitor policy matches and user overrides. Tune conditions and exceptions to reduce false positives while preserving required protection, and route significant incidents for investigation.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 5: Monitor and respond to threats', x: [
+                            {t: 'p', x: 'Prevention cannot stop every attack. Continuous monitoring helps connect signals from identity, devices, email, and cloud activity so responders can contain an incident before it spreads.'},
+                            {t: 'ul', x: [
+                                '<b>Microsoft Defender for Endpoint</b> uses endpoint telemetry and behavioral detections to investigate suspicious activity. A response may isolate a device, investigate its timeline, and coordinate remediation with Intune.',
+                                '<b>Microsoft Sentinel</b> is a cloud SIEM platform that can collect and correlate alerts from Microsoft and other sources. Analysts can investigate incidents, run hunting queries, and automate approved response steps with playbooks.',
+                                '<b>Microsoft Defender for Identity</b> monitors signals from on-premises Active Directory for identity attacks such as credential theft and lateral movement. In hybrid environments, its findings can contribute to a broader investigation alongside Entra and Defender XDR signals.',
+                                'Define who triages alerts, how high-risk accounts or devices are contained, how evidence is preserved, and how access is safely restored after remediation.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Phase 6: Educate users', x: [
+                            {t: 'p', x: 'People need practical guidance that matches their responsibilities. Training supports technical controls by helping users recognize suspicious requests, handle information correctly, and report incidents quickly.'},
+                            {t: 'ul', x: [
+                                '<b>Attack simulation training</b> in Defender for Office 365 can run controlled phishing simulations and provide learning to participants. Review aggregate results to identify where more guidance is useful; do not treat a single click as the only measure of security awareness.',
+                                '<b>Awareness campaigns</b> can reinforce MFA use, safe file sharing, data handling, and incident reporting through established communication channels.',
+                                '<b>Role-specific learning</b> makes examples relevant: finance teams can practice spotting invoice fraud, developers can focus on secure development, and administrators can rehearse privileged-access procedures.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Putting the phases together: a SharePoint access request', x: [
+                            {t: 'p', x: 'A project member requests a sensitive SharePoint file from an unfamiliar location on a personal device. The result depends on the organization’s configured policies, but the decision can involve several independent checks:'},
+                            {t: 'ol', x: [
+                                '<b>Identity and risk:</b> Entra evaluates the account, sign-in context, and risk signals. A policy may require MFA or block a high-risk request.',
+                                '<b>Device and session:</b> Intune reports whether the device meets compliance requirements. If it does not, Conditional Access may deny access or, where supported and configured, limit the browser session or downloads.',
+                                '<b>Resource authorization:</b> SharePoint checks whether the user has permission to that site and file. Passing authentication does not grant access to data the user is not authorized to open.',
+                                '<b>Data protection:</b> sensitivity labels and DLP continue to govern sharing and handling of the file.',
+                                '<b>Monitoring and learning:</b> relevant activity is available to security teams for investigation, policy tuning, and follow-up training.'
+                            ]},
+                            {t: 'note', x: 'The six phases are connected, but their tools are not interchangeable: Conditional Access evaluates access policy, Intune reports device state, SharePoint authorizes the resource, and Purview applies data-governance controls.'}
+                        ]
+                    },
+                    {t: 'note', x: 'Source: <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/3-implement-zero-trust-microsoft-365" target="_blank" rel="noopener noreferrer">Implement Zero Trust in Microsoft 365</a> on Microsoft Learn. Diagrams above are linked to their original Microsoft Learn media.'}
                 ]
             },
 
@@ -921,6 +1005,7 @@
                 case 'p': return '<p>' + b.x + '</p>';
                 case 'h4': return '<h4>' + b.x + '</h4>';
                 case 'ul': return '<ul>' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+                case 'ol': return '<ol>' + b.x.map(i => '<li>' + i + '</li>').join('') + '</ol>';
                 case 'note': return '<div class="note">' + b.x + '</div>';
                 case 'hero': return '<div class="hero">' + b.x + '</div>';
                 case 'image': return '<figure class="learn-figure"><img src="' + b.src + '" alt="' + b.alt + '" loading="lazy"><figcaption>' + b.caption + ' <a href="' + b.source + '" target="_blank" rel="noopener noreferrer">Source: Microsoft Learn</a></figcaption></figure>';
