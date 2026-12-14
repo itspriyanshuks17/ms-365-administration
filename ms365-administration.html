@@ -1604,59 +1604,331 @@
 
             {
                 id: 'm3u3', group: 'Module 3: Protect and govern data', title: 'Unit 3: Identify and respond to data risks', blocks: [
-                    {t: 'p', x: 'Hybrid work, cloud storage and AI (Copilot) mean there is no secure perimeter; Purview supplies real-time, contextual visibility and control over how data is used, moved and shared.'},
-                    {t: 'card', h: 'Identifying governance risks (incl. Copilot)', x: [{t: 'ul', x: ['<b>Monitoring risk signals:</b> policy violations, suspicious behaviour, unauthorised movement; spike in blocked uploads to Dropbox or Google Drive may mean users are unaware or bypassing.', '<b>Data exfiltration attempts:</b> mass downloads from SharePoint or OneDrive, transfers to USB; e.g. hundreds of "Confidential" files in a short time.', '<b>Copilot policy violations:</b> DLP can stop Copilot from processing or displaying certain labelled documents; activity is logged and can warn or block.', '<b>Spikes in sensitive data access:</b> deviations from the user baseline, out-of-hours or unfamiliar device.']}]},
-                    {
-                        t: 'card', h: 'Insider Risk Management', x: [{t: 'p', x: 'Insiders have legitimate access, so it looks at <i>why</i> behaviour is suspicious: ML, activity data, thresholds, <b>HR signals</b>, baselines (working hours, travel, role changes, resignation notices). Alerts go to a reviewer dashboard: notify HR, restrict access, or investigate.'},
-                        {t: 'ul', x: ['<b>Mass file downloads:</b> e.g. more than 50 Confidential files in 24 hours triggers an alert with file names, locations, user.', '<b>Data to personal email:</b> gmail.com, yahoo.com etc.; notify, block or escalate; stronger with DLP and labels.', '<b>Abnormal behaviour:</b> 3 a.m. sign-ins or unusual locations against baseline and HR leave data.', '<b>Thresholds and HR integration:</b> resignation plus exporting customer lists raises the risk score.']}]
-                    },
-                    {t: 'card', h: 'Data loss prevention (DLP)', x: [{t: 'ul', x: ['Detect, block or audit movement of sensitive data (USB copy, email, cloud uploads, Copilot) using SITs, sensitivity labels, custom regex or dictionaries.', 'Enforced in Microsoft 365 apps (Outlook, Teams, SharePoint), <b>on devices via Defender for Endpoint</b> (Windows 10+, Windows 11, supported macOS: USB, printing, clipboard), and via Defender for Cloud Apps session controls.', 'Flexible actions: <b>allow with justification</b>, <b>block</b>, or <b>allow and log</b>; all recorded.', 'Alerts show who, when, where, what data and which rule; routed to Defender XDR, Sentinel or other SIEM; automated workflows through Logic Apps or Power Automate.', 'Three DLP processing pillars: know the context, understand the intent, integrate alert investigation.']}]},
-                    {t: 'card', h: 'Communication Compliance', x: [{t: 'ul', x: ['Monitors email, Teams, Yammer and Copilot chat prompts for harassment, abusive language, insider trading, data leaks.', 'Pattern-based (regex, keyword dictionaries) plus ML classifiers.', 'Policies customisable by user group, channel, keyword, language.', '<b>Reviewer dashboard:</b> dismiss, notify user, escalate to HR or legal, tag for training; human in the loop.', 'Industry-specific policies: FINRA for financial services, HIPAA for healthcare (e.g. material nonpublic information); tune thresholds to reduce alert fatigue.']}]},
-                    {t: 'card', h: 'Activity Explorer', x: [{t: 'ul', x: ['Centralised investigation and visualisation: forensic <b>timeline</b> of user actions with sensitive data.', 'Unlike alert dashboards it shows activity even when no policy fired.', 'Filter by date, user, file name, sensitivity label, activity type, policy match.', 'Linked sequences: labelled, then downloaded to USB, then emailed externally; includes timestamp, identity, device, label history, risk scores.']}]}
+                    {t: 'p', x: 'Hybrid and remote work, cloud storage, and AI tools like <b>Microsoft 365 Copilot</b> make sensitive data more fluid than ever—flowing across managed/unmanaged devices, internal systems, external partners, AI-generated content, and automation tools. Traditional firewalls, static access policies, and manual reactive audits are no longer sufficient. <b>Microsoft Purview</b> delivers real-time, contextual visibility and control across workloads, endpoints, and AI via <b>Insider Risk Management</b>, <b>Data Loss Prevention (DLP)</b>, <b>Communication Compliance</b>, and <b>Activity Explorer</b>.'},
+                    {t: 'card', h: 'Identify governance risks in Microsoft 365 and Copilot', x: [
+                        {t: 'p', x: 'Governance risks arise when sensitive data is accessed, shared, or used against company policy or regulations. Purview analyzes signals across SharePoint, OneDrive, Teams, and Copilot in a centralized dashboard—surfacing policy alerts, anomaly detection, and real-time telemetry.'},
+                        {t: 'image', src: 'images/purview-copilot-secure-govern.jpg', alt: 'Microsoft 365 Copilot and Microsoft Purview diagram showing Secure (honors existing permissions, supports lifecycle policies and audit requirements, assesses oversharing risks and applies recommended corrections) and Govern (supports lifecycle policies and audit requirements, detects and investigates non-compliant and unethical usage, guided assistance to remain compliant with AI regulations).', caption: 'Microsoft Purview pairs with Microsoft 365 Copilot to secure permissions/oversharing and govern AI lifecycle, audit, and regulatory compliance.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/3-identify-respond-data-risks'},
+                        {t: 'ul', x: [
+                            '<b>Monitoring risk signals:</b> Gathers signals on policy violations, suspicious user behavior, and unauthorized data access/movement. <b>Example:</b> a sudden spike in blocked uploads to unmanaged storage (Dropbox, Google Drive) indicates users are unaware of restrictions or attempting to bypass them.',
+                            '<b>Identifying potential data exfiltration attempts:</b> Behavioral analytics detect mass downloads from SharePoint/OneDrive or transfers to personal USB drives. <b>Example:</b> downloading hundreds of <b>“Confidential”</b> files in a short timeframe triggers high-risk anomaly flags so security teams can intervene early.',
+                            '<b>Spotting policy violations by Copilot:</b> If users prompt Copilot to access or summarize <b>“Highly Confidential”</b> content, Purview DLP policies can restrict Copilot from processing or displaying those labeled documents—logging the activity and issuing warnings or blocks.',
+                            '<b>Detecting sudden spikes in sensitive data access:</b> Monitors baseline user behavior and flags deviations (e.g., a user who normally opens a few confidential files per week suddenly opens dozens in one day, especially outside working hours or from an unfamiliar device), correlated with geographic location, device ID, and access type.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Insider Risk Management & Adaptive Protection', x: [
+                        {t: 'p', x: 'Insider threats are difficult to detect because insiders already have legitimate access. Insider Risk Management combines machine learning, user activity data, thresholds, behavioral baselines, and <b>HR signals</b> to evaluate <i>why</i> behavior is suspicious. Alerts appear in a reviewer dashboard to notify HR, restrict access, or launch an investigation.'},
+                        {t: 'image', src: 'images/purview-adaptive-protection.jpg', alt: 'Adaptive Protection in Microsoft Purview diagram showing Context-aware detection, Dynamic controls, and Automated mitigation: Insider Risk Management assigns Elevated risk (DLP Policy 1: Block), Moderate risk (DLP Policy 2: Block with override), and Minor risk (DLP Policy 3: Policy tips).', caption: 'Adaptive Protection links Insider Risk Management risk levels directly to dynamic DLP controls (Block, Block with override, or Policy tips).', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/3-identify-respond-data-risks'},
+                        {t: 'ul', x: [
+                            '<b>Detecting mass file downloads:</b> Define thresholds such as downloading <b>more than 50 “Confidential” files in 24 hours</b>—automatically generating an alert with file names, locations, and user details for review in context (offboarding, role change, or misuse).',
+                            '<b>Flagging data shared to personal email:</b> Detects sensitive content sent to unmanaged domains like <code>gmail.com</code> or <code>yahoo.com</code>; automatically notifies the user, blocks the message, or escalates to compliance teams (enriched by DLP and Information Protection labels).',
+                            '<b>Identifying abnormal behavior (working hours &amp; travel context):</b> Baselines normal access time, location, and volume to flag anomalies like <b>3 a.m. sign-ins</b> or access from unexpected IPs—cross-referenced with HR leave or approved travel schedules to reduce false positives.',
+                            '<b>Applying thresholds and HR integrations:</b> Integrates HR signals (resignation notices, role changes, disciplinary actions) with behavioral thresholds. <b>Example:</b> an employee submits a resignation and suddenly exports customer lists to a personal device, elevating the risk score for investigation.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Data Loss Prevention (DLP)', x: [
+                        {t: 'p', x: 'DLP detects, blocks, or audits the movement of sensitive data (USB copy, email, cloud uploads, Copilot interactions) using classification rules, sensitivity labels, built-in SITs (credit cards, SSNs, government-regulated data), and custom regex or dictionaries. Supports flexible actions—<b>allow with user justification</b>, <b>block entirely</b>, or <b>allow and log</b>.'},
+                        {t: 'image', src: 'images/purview-dlp-rich-signals.jpg', alt: 'Enrich policy and investigation with rich signals: Know the context (classification and labeling from Information Protection), Understand the intent (Insider Risk Management levels mapped to DLP Policy 1 Block, Policy 2 Block with override, Policy 3 Policy tips), and Integrate alert investigation (DLP alerts integrated with Microsoft Defender XDR and Sentinel).', caption: 'Purview DLP enriches policy enforcement and investigation across three pillars: context, intent, and integrated SIEM/XDR alerts.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/3-identify-respond-data-risks'},
+                        {t: 'ul', x: [
+                            '<b>DLP policies (just-in-time decisions):</b> Block uploading “Confidential” documents to Dropbox or Google Drive, or allow users to proceed after entering a business justification (e.g., <b>“vendor collaboration”</b>), which is logged for audit.',
+                            '<b>Device-level enforcement in Defender for Endpoint:</b> Onboarded <b>Windows 10+, Windows 11, and supported macOS</b> devices block or log local actions—copying to USB drives, printing sensitive docs, or pasting confidential content into an unauthorized web form via clipboard.',
+                            '<b>Alerts trigger automated or manual investigations:</b> Alerts capture who, when, where, what data, and which rule; appear in Purview and route to <b>Microsoft Defender XDR</b>, <b>Microsoft Sentinel</b>, or other SIEMs, or trigger automated workflows via <b>Logic Apps</b> or <b>Power Automate</b>.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Communication Compliance', x: [
+                        {t: 'p', x: 'Monitors emails, Teams messages, Yammer posts, and <b>Copilot chat prompts</b> for harassment, abusive language, insider trading, data leaks, and policy violations—customizable by user group, channel, keyword, and language.'},
+                        {t: 'ul', x: [
+                            '<b>Pattern-based &amp; ML classifiers:</b> Combines regex/keyword dictionaries with trained ML classifiers to catch context-sensitive violations (e.g., an email chain discussing <i>“delaying the announcement until after earnings”</i> as potential market manipulation).',
+                            '<b>Reviewer dashboard (human-in-the-loop):</b> Compliance analysts see sender, recipients, content snippets, and policy matches—and can dismiss, notify the user (e.g., feedback on borderline language without formal action), escalate to HR or legal, or tag for policy training.',
+                            '<b>Industry-specific custom policies:</b> Align with regulations like <b>FINRA</b> (financial services) or <b>HIPAA</b> (healthcare)—detecting <b>material nonpublic information (MNPI)</b>, drug-related language, or prohibited political statements, with tuned risk/confidence thresholds to reduce alert fatigue.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Activity Explorer', x: [
+                        {t: 'p', x: 'A centralized investigation and visualization tool acting as a <b>forensic timeline</b> of user actions with sensitive data across emails, file shares, downloads, labeling, and policy violations. Unlike alert-only dashboards, Activity Explorer shows activity <b>even when no policy violation was triggered</b>.'},
+                        {t: 'ul', x: [
+                            '<b>Dashboard for labels, sharing, and DLP matches:</b> Chronological visualization with file names, users, activity types, and device details (e.g., spotting a file labeled <b>“Highly Confidential”</b> and immediately shared externally).',
+                            '<b>Filtering by user, policy, date, or file type:</b> Drill into specific subsets such as <i>“external file shares by user X in the last seven days”</i>, file type, policy ID, or classification label.',
+                            '<b>Drill-down into sequences and timelines:</b> Connects linked actions—e.g., <b>document labeled → downloaded to USB → emailed externally</b>—with timestamp, user identity, device info, label history, and risk scores to determine if an incident was deliberate, accidental, or compromised credentials.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/3-identify-respond-data-risks" target="_blank" rel="noopener noreferrer">Identify and respond to data risks with Microsoft Purview</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm3u4', group: 'Module 3: Protect and govern data', title: 'Unit 4: Compliance, AI data discovery, eDiscovery', blocks: [
-                    {t: 'card', h: 'Compliance Manager', x: [{t: 'ul', x: ['Risk assessment and recommendation engine for GDPR, HIPAA, ISO 27001 and more.', '<b>Assessments:</b> regulation-based (e.g. GDPR: protection, breach notification, subject rights).', '<b>Controls:</b> <b>Microsoft-managed</b> (auto-monitored: encryption, service config) and <b>customer-managed</b> (manual: training, documentation); assign owners, upload evidence.', '<b>Improvement actions:</b> enable auditing, assign labels, update privacy notices.', '<b>Compliance Score:</b> percentage of controls satisfied; prioritise remediation and show progress.']}]},
-                    {t: 'card', h: 'Data Explorer', x: [{t: 'ul', x: ['Discover where sensitive data lives across SharePoint, Teams, OneDrive, Exchange.', 'Search sensitive info types (card numbers, SSNs, health data).', 'Visualise concentrations (e.g. health data mostly in one Teams channel).', 'Filter by location, sensitivity label, content type; see owner and sharing status (e.g. "Confidential - Finance" files shared externally).', 'Useful before rolling out new policies.']}]},
-                    {t: 'card', h: 'Data Security Posture Management (DSPM) for AI', x: [{t: 'ul', x: ['Unified view of how AI apps and agents (Copilot and non-Microsoft generative AI) access, process and generate content from organisational data.', '<b>Shadow AI:</b> unapproved AI tools used outside IT governance (like shadow IT); risks: leakage, compliance violations, no visibility.', 'Controls: restrict access to sensitive content (legal cases, HR), apply labels or encryption to AI-generated content, adjust access by data sensitivity.', 'Capabilities: discover AI-generated content and auto-label (e.g. Copilot summary of a financial report labelled Confidential); detect AI interactions with sensitive data; monitor access patterns and shadow AI.', 'Reporting: <b>Activity Explorer views</b> (prompts and responses with labels), <b>audit logs</b>, <b>oversharing assessments</b>, <b>data risk assessment reports</b>.']}]},
-                    {t: 'card', h: 'Content Search and eDiscovery', x: [{t: 'ul', x: ['<b>Content Search:</b> search mailboxes, SharePoint, OneDrive, Teams by keyword, sender, date, label; supports <b>KeyQL</b> or GUI filters; export results.', '<b>eDiscovery (Standard):</b> basic search, export, legal hold.', '<b>eDiscovery (Premium):</b> adds case management, review sets, analytics (near-duplicates, themes), redaction.', '<b>Legal hold:</b> prevents alteration or deletion; <b>review sets</b> organise collected content.', 'Example: hold a departing employee mailbox and OneDrive, review Teams conversations, export for legal.']}]}
+                    {t: 'p', x: 'Organizations face growing pressure to safeguard sensitive information, comply with regulations, and manage risks from AI-driven workflows. <b>Microsoft Purview</b> provides a unified platform—accessed through the <b>Purview Portal</b>—where <b>Compliance Manager</b>, <b>Data Explorer</b>, <b>DSPM for AI</b>, and <b>Content Search &amp; eDiscovery</b> help admins assess compliance posture, locate sensitive and AI-impacted data, and execute legal holds and investigations.'},
+                    {t: 'card', h: 'Microsoft Purview Portal', x: [
+                        {t: 'p', x: 'The Purview Portal is the entry point to all compliance, data security, and data governance solutions across Microsoft 365, Microsoft Azure, Microsoft Fabric, and other cloud platforms.'},
+                        {t: 'image', src: 'images/purview-portal.jpg', alt: 'Purview Portal overview showing the Welcome to Microsoft Purview home page with solution cards (Data Catalog, Information Protection, Data Loss Prevention, Audit, Compliance Manager, View all solutions), Pick up where you left off (Discover your data / Open Data Catalog), and notes explaining that visible solutions, home page cards, and features depend on permissions and subscription.', caption: 'The Microsoft Purview Portal is role- and license-aware: solution cards (Data Catalog, Information Protection, DLP, Audit, Compliance Manager) appear based on your permissions and subscription.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/4-examine-compliance-ai-data-discovery'},
+                        {t: 'ul', x: [
+                            '<b>Role- and subscription-aware:</b> Depending on your permissions and subscription, you see different solutions, home page cards, and features.',
+                            '<b>Missing cards:</b> If you do not have permissions or a supported subscription, those solution cards do not appear on the home page.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Compliance Manager', x: [
+                        {t: 'p', x: 'Compliance Manager is the cornerstone of Purview’s compliance capabilities—a risk assessment and recommendations engine for regulations such as <b>GDPR, HIPAA, and ISO 27001</b>. It turns compliance from a static checklist into a collaborative project with assigned owners, tracked actions, and a quantified <b>Compliance Score</b>. For example, for government regulations it may recommend enabling audit logging, deploying DLP for personal data, and classifying Exchange content.'},
+                        {t: 'ul', x: [
+                            '<b>Assessments based on regulations:</b> Prebuilt assessments for major regulations (e.g., a <b>GDPR assessment</b> covering data protection, breach notification, and subject rights) flag unmet requirements—such as disabled audit logging—with remediation guidance.',
+                            '<b>Controls (Microsoft-managed and customer-managed):</b> <b>Microsoft-managed controls</b> are automatically monitored (e.g., encryption settings, service configurations). <b>Customer-managed controls</b> require manual verification (e.g., staff training, documenting data processing activities), where admins assign owners, track progress, and upload compliance evidence.',
+                            '<b>Improvement actions and Compliance Score:</b> Improvement actions (enabling auditing, assigning sensitivity labels, updating privacy notices) close gaps. The <b>Compliance Score</b> reflects the percentage of satisfied controls—increasing as actions like personal-data DLP are implemented—to prioritize remediation and demonstrate progress to stakeholders.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Microsoft Purview Data Explorer', x: [
+                        {t: 'p', x: 'Data Explorer helps admins discover where sensitive data resides across emails, documents, chats, and cloud storage (SharePoint, Teams, OneDrive)—especially valuable <b>before implementing new security policies</b> to understand exposure and inform decisions.'},
+                        {t: 'ul', x: [
+                            '<b>Discover where sensitive data is stored:</b> Scans digital assets to locate sensitive info types (credit card numbers, SSNs, health data). <b>Example:</b> identify all SharePoint documents containing credit card numbers and flag those accessible to external users.',
+                            '<b>Visualize sensitive information types:</b> Categorizes data by info type to reveal volume and concentration. <b>Example:</b> discover that health data is concentrated in one specific Teams channel, prompting a review of access controls and sharing policies.',
+                            '<b>Filter by location, sensitivity label, and content type:</b> Narrow results (e.g., all <b>“Confidential – Finance”</b> documents) to inspect file owners, sharing status, and external exposure risk.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Discover and manage AI activity using DSPM for AI', x: [
+                        {t: 'p', x: '<b>Microsoft Purview Data Security Posture Management (DSPM)</b> extends data security visibility into AI-driven workflows across <b>Microsoft 365 Copilot</b> and <b>non-Microsoft generative AI</b> applications—helping organizations adopt AI while maintaining security, compliance, and governance.'},
+                        {t: 'h4', x: 'Understand AI activity, exposure risks, and shadow AI'},
+                        {t: 'ul', x: [
+                            'Tracks where AI-generated content is stored, how it is labeled, and who can access it (e.g., Copilot summarizing legal contracts or generating reports from regulated data), surfacing oversharing, inappropriate access, and unintended exposure.',
+                            '<b>Shadow AI:</b> Unauthorized use of unapproved AI tools (generative AI apps, ML tools, browser extensions) outside IT governance. Like shadow IT, it introduces data leakage, compliance violations, and lack of visibility; DSPM helps admins restrict access, apply policies, and guide users to approved tools.'
+                        ]},
+                        {t: 'h4', x: 'Controls and built-in DSPM capabilities for AI'},
+                        {t: 'ul', x: [
+                            '<b>Protective controls:</b> Restrict AI access to sensitive content (legal case files, HR records), apply encryption or sensitivity labels to AI-generated content, adjust access based on underlying data sensitivity, and follow DSPM recommendations when AI interacts with regulated data.',
+                            '<b>Discover AI-generated content and apply labels:</b> Automatically identifies AI-created files/messages and protects them (e.g., auto-labeling a Copilot summary of a financial report as <b>“Confidential”</b>).',
+                            '<b>Detect AI interactions with sensitive data:</b> Surfaces when AI tools analyze regulated content and recommends restricting access or adding protections.',
+                            '<b>Monitor data access patterns and identify shadow AI:</b> Tracks Microsoft and non-Microsoft AI apps/services and flags unauthorized apps attempting to access sensitive data.'
+                        ]},
+                        {t: 'h4', x: 'Integrated DSPM reporting and analytics'},
+                        {t: 'table', h: ['Reporting feature', 'What it provides'], r: [
+                            ['Activity Explorer views', 'Visibility into AI interactions, including prompts and responses, with associated sensitivity labels and policy matches.'],
+                            ['Audit logs', 'Detailed records of user and AI activity supporting investigation and compliance.'],
+                            ['Oversharing assessments', 'Identify where sensitive data may be overexposed and guide remediation.'],
+                            ['Data risk assessment reports', 'Summarize patterns of sensitive data usage and user behavior across the org, including AI interactions.']
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Content Search and eDiscovery in Microsoft Purview', x: [
+                        {t: 'p', x: 'Provides locating, reviewing, and preserving capabilities for legal requests, audits, and internal investigations.'},
+                        {t: 'ul', x: [
+                            '<b>Content Search across Microsoft 365:</b> Search mailboxes, SharePoint sites, OneDrive, and Teams by keywords, sender/recipient details, dates, and sensitivity labels. Supports both <b>Keyword Query Language (KeyQL)</b> and <b>GUI filters</b>, with export for review or archiving (e.g., locating all communications for a specific project).',
+                            '<b>eDiscovery (Standard):</b> Essential search, export, and <b>legal hold</b> features to prevent data deletion.',
+                            '<b>eDiscovery (Premium):</b> Adds <b>case management</b>, <b>review sets</b> (to organize and analyze collected evidence), <b>analytics</b> (identifying near-duplicate documents and common themes), and <b>redaction</b> features.',
+                            '<b>Legal hold &amp; review sets in practice:</b> Legal hold prevents data from being altered or deleted during an investigation. <b>Example:</b> a compliance officer uses eDiscovery Premium to place a hold on a departing employee’s mailbox and OneDrive, review Teams conversations, and export findings for legal review.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/4-examine-compliance-ai-data-discovery" target="_blank" rel="noopener noreferrer">Examine compliance, AI data discovery, and eDiscovery</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm3u5', group: 'Module 3: Protect and govern data', title: 'Unit 5: Oversharing and data access governance in SharePoint', blocks: [
-                    {
-                        t: 'card', h: 'What is oversharing?', x: [{t: 'p', x: 'Users grant broader access than appropriate or intended.'}, {t: 'ul', x: ['Sharing with <b>"Everyone"</b> or <b>"Anyone with the link"</b> (forwardable to vendors).', 'Giving <b>Edit</b> when <b>View-only</b> is enough (partners can alter content).', 'Allowing external guests <b>full site access</b> when they need one file (exposes e.g. HR records).']},
-                        {t: 'p', x: 'Risks: compliance, privacy and security exposure, especially for sensitive or regulated data.'}]
-                    },
-                    {t: 'card', h: 'Tools to identify and troubleshoot', x: [{t: 'ul', x: ['<b>Sharing reports</b> (Microsoft 365 / SharePoint admin center): who shared what, who has access, external sharing status; filter by site, folder, file.', '<b>PowerShell and Microsoft Graph API:</b> audit at scale, e.g. find "Confidential" files shared externally or "Anyone" links.', '<b>Automated audits and alerts:</b> scheduled scans and notifications.']}]},
-                    {t: 'card', h: 'Best practices to prevent oversharing', x: [{t: 'ul', x: ['<b>Sensitivity labels with encryption</b> so only authorised users open a file even if the link leaks.', '<b>Organisation-wide sharing limits</b> in the SharePoint admin center (disable anonymous links).', '<b>User education</b> (tooltips and prompts) and <b>automated alerts</b> for high-risk sharing.']}]},
-                    {t: 'card', h: 'Data Access Governance (DAG) reports', x: [{t: 'ul', x: ['Available in the SharePoint admin center; choose a report type (e.g. sites with external access and sensitivity labels).', 'Show: sites with sensitive content and excessive sharing; sites with <b>inactive owners</b>; sites <b>lacking sensitivity labels</b>.', 'Remediate: revoke guest access, apply stricter sharing, assign labels, assign new owners.']}]},
-                    {
-                        t: 'card', h: 'SharePoint Advanced Management (SAM)', x: [{t: 'p', x: 'Paid add-on for granular site access control, activity monitoring and Conditional Access integration. Four principles: monitor, detect, take action, automate.'},
-                        {t: 'ul', x: ['<b>Restricted site access:</b> only authorised users and compliant devices (e.g. Finance site from Intune-managed devices only).', '<b>Inactivity alerts:</b> flag or restrict unused sites (e.g. not used for six months).', '<b>Site access reviews:</b> owners periodically confirm permissions.', '<b>Conditional Access integration:</b> MFA, device compliance or location requirements.']}]
-                    }
+                    {t: 'p', x: 'Oversharing in SharePoint Online is a growing challenge for distributed teams: modern sharing features make it easy to share documents, folders, or entire sites in a few clicks—opening the door to accidental data leaks, unauthorized access, and compliance violations. Admins must balance open collaboration with safeguarding sensitive data by identifying oversharing, using built-in and advanced governance tools, and enforcing preventive policies.'},
+                    {t: 'card', h: 'What is oversharing?', x: [
+                        {t: 'p', x: 'Oversharing occurs when users grant broader access to SharePoint content than appropriate or intended—creating compliance, privacy, and security threats, especially when users don’t realize external partners or anonymous users can reach confidential files (e.g., a confidential financial report).'},
+                        {t: 'image', src: 'images/sharepoint-oversharing-copilot-risks.png', alt: 'Oversharing information diagram: Microsoft 365 Copilot ability to leverage information available to employees raises concerns about overshared permissions. Unaddressed oversharing risks lead to: Access to information beyond what the user needs for their role, Inappropriate sharing of content, and Out of date or irrelevant responses.', caption: 'Unaddressed oversharing—especially with Microsoft 365 Copilot—exposes data beyond role needs, enables inappropriate sharing, and produces out-of-date or irrelevant responses.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/5-explore-data-access-governance'},
+                        {t: 'ul', x: [
+                            '<b>Sharing with “Everyone” or “Anyone with the link”:</b> Anyone inside or outside the organization who obtains the link can access the file. <b>Example:</b> a project plan meant for internal review is forwarded to external vendors, disclosing proprietary information.',
+                            '<b>Providing Edit access instead of View-only:</b> Recipients can modify content, introducing errors or unauthorized changes. <b>Example:</b> a marketing brochure shared with Edit rights is altered by external partners, causing inconsistent messaging or branding.',
+                            '<b>Allowing external guest users full site access:</b> Exposes all site content when a guest only needed one file. <b>Example:</b> a guest invited to collaborate on a single document inadvertently gains access to HR records stored elsewhere on the site.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Tools for identifying and troubleshooting oversharing', x: [
+                        {t: 'image', src: 'images/sharepoint-oversharing-visibility.jpg', alt: 'Gain visibility into overshared content: Identify potentially overshared sites and files (Sites and files with sensitive data, Data shared broadly, Frequently accessed data) and Prioritize highest impact risks (High Risk, Medium Risk, Low Risk). Example: A site contains documents with credit card numbers + Everyone in the organization can access the site content + 575 unique users accessed the site content last week = High Risk: Prioritize remediation.', caption: 'Prioritize oversharing remediation by combining sensitive data presence, broad sharing scope, and high access volume.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/5-explore-data-access-governance'},
+                        {t: 'ul', x: [
+                            '<b>Sharing reports (Microsoft 365 &amp; SharePoint Admin Center):</b> Show <b>who shared what</b>, <b>who has access</b>, and <b>external sharing status</b>, filterable by site, folder, or file. <b>Example:</b> discover a sensitive contract or financial spreadsheet shared with external auditors so you can revoke access or verify policy compliance.',
+                            '<b>PowerShell and Microsoft Graph API:</b> Audit access at scale with automated scripts—e.g., finding all documents labeled <b>“Confidential”</b> shared externally or shared with <b>“Anyone with the link”</b> for targeted remediation.',
+                            '<b>Automated audits and alerts:</b> Schedule regular scans and configure alerts for high-risk sharing—e.g., an automated workflow scanning for anonymous links on sensitive content and notifying admins immediately.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Best practices to prevent oversharing', x: [
+                        {t: 'image', src: 'images/sharepoint-remediate-oversharing.jpg', alt: 'Remediate Excessive Permissions and Apply Oversharing Protections across two phases: Prepare (Fix existing oversharing risks: restrict user/Copilot access to risky sites, act on policy suggestions, prevent Copilot from processing certain sensitive files, remove organization-wide site access) and Operate (Monitor for new oversharing risks: get notifications with remediation options, secure sensitive data via file-level controls and DLP, improve Copilot responses by archiving or deleting unneeded content).', caption: 'Preventing and remediating oversharing spans Prepare (fixing existing excessive permissions) and Operate (continuous monitoring and DLP/lifecycle controls).', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/5-explore-data-access-governance'},
+                        {t: 'ul', x: [
+                            '<b>Sensitivity labels and encryption:</b> Ensure only authorized users can open or download sensitive files even if a link leaks. <b>Example:</b> an encrypted confidential HR report can only be opened by the HR team, even if shared externally.',
+                            '<b>Organization-wide sharing limits:</b> Configure sharing limits in the SharePoint Admin Center to disable anonymous links and enforce stricter policies—ensuring only authenticated users can access shared documents.',
+                            '<b>User education and automated alerts:</b> Use SharePoint prompts and tooltips to remind users to check permissions before sharing, paired with automated alerts when sensitive content is shared externally.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Data Access Governance (DAG) reports in SharePoint', x: [
+                        {t: 'p', x: 'Accessed in the <b>SharePoint Admin Center</b> (choose a report type such as <b>“Sites with external access and sensitivity labels”</b> and download findings), DAG reports act as a roadmap for prioritizing remediation on the highest-risk sites.'},
+                        {t: 'ul', x: [
+                            '<b>Identifying high-risk sites:</b> Highlights sites with sensitive content that are shared excessively or lack sensitivity labels. <b>Example:</b> a legal team’s site holding confidential contracts accessible to external users.',
+                            '<b>Inactive site owners:</b> Flags sites without active owners (where no one is responsible for managing access) so admins can assign new owners or restrict access until oversight is restored.',
+                            '<b>Remediation steps:</b> Take targeted actions—<b>revoke guest access</b>, <b>apply stricter sharing settings</b>, <b>assign sensitivity labels</b>, or <b>disable external sharing</b> (e.g., revoking guest access and labeling all documents on a product development site).'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'SharePoint Advanced Management (SAM)', x: [
+                        {t: 'p', x: 'SAM is a <b>paid add-on</b> administered by SharePoint administrators in the SharePoint admin center (with some features usable by site owners) for organizations needing granular site access control, activity monitoring, and Conditional Access integration. It follows four principles: <b>Monitor → Detect → Take action → Automate</b>.'},
+                        {t: 'image', src: 'images/sharepoint-sam-principles.jpg', alt: 'SharePoint Advanced Management (SAM) Principles cycle: Monitor (Recent actions insights, Change history, Collaboration Insights), Detect (Data Access Governance Reports, RAC Policy for OneDrives), Take action (GCAP: Granular Conditional Access Policies, Restricted access control Policy for Sites), Automate (Site lifecycle management policy framework, Site lifecycle inactive sites policy).', caption: 'SAM operationalizes governance in a continuous Monitor → Detect → Take action → Automate cycle.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/5-explore-data-access-governance'},
+                        {t: 'ul', x: [
+                            '<b>Restricted site access (RAC):</b> Restricts sensitive sites (e.g., Finance or HR) so only authorized users and compliant devices can connect—such as allowing Finance site access only from <b>Intune-managed devices</b>.',
+                            '<b>Inactivity alerts &amp; site lifecycle management (SLM):</b> Flags or automatically restricts unused sites after a defined period to prevent abandoned sites from becoming security liabilities (e.g., a project site unused for <b>six months</b> triggers an alert to archive or secure it).',
+                            '<b>Site access reviews &amp; Conditional Access integration (GCAP):</b> Prompts site owners to periodically review and confirm permissions, while Granular Conditional Access Policies enforce <b>MFA</b>, device compliance, or location requirements on sensitive sites.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/5-explore-data-access-governance" target="_blank" rel="noopener noreferrer">Explore oversharing and data access governance in SharePoint</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm3u6', group: 'Module 3: Protect and govern data', title: 'Unit 6: Data protection in Microsoft 365 Copilot', blocks: [
-                    {t: 'note', x: 'Myth: Copilot "sees everything" or leaks between users. Fact: <b>Copilot only sees what the signed-in user can already see.</b>'},
-                    {t: 'card', h: 'How Copilot accesses data', x: [{t: 'ul', x: ['Works within Purview compliance boundaries; data is not sent outside the tenant or to non-Microsoft services.', 'Accesses data only through <b>Microsoft Graph</b> using the user identity and permissions (OAuth token, on behalf of the user).', 'Cannot bypass file permissions: a Marketing user asking about a Finance-only report gets "not found".', 'Apps: Outlook (only accessible mail and calendar), Word / Excel / PowerPoint (files in OneDrive or SharePoint the user can open), Teams (only authorised channels and chats), OneDrive and SharePoint (permitted repositories).']}]},
-                    {t: 'card', h: 'Microsoft Graph and Copilot', x: [{t: 'ul', x: ['Graph is the centralised data access layer of Microsoft 365 and Copilot\'s <b>only</b> route to user data; enforces access checks on every query.', '<b>Semantic index:</b> content converted to vectors (embeddings) so meaning, not just keywords, drives retrieval ("project kickoff" finds "launch meetings").', 'Query context: user context tokens, search relevance and semantic understanding, temporal and contextual filters ("last week\'s meeting").', 'Ranking signals: file activity, sharing signals, content insights (titles, summaries, people).', 'Poorly organised Teams or SharePoint, or overly permissive sharing, makes Copilot surface irrelevant or excessive data; good structure and metadata improve results.']}]},
-                    {t: 'card', h: 'Security and permissions model', x: [{t: 'ul', x: ['Uses the same permission models as all Microsoft 365 services; honours <b>sensitivity labels, DLP, Information Protection and Conditional Access</b>.', '<b>Link-based sharing:</b> an active "Anyone with the link" the user can open is accessible to Copilot; when the link expires or is revoked, Copilot access ends. Audit link sharing for sensitive content.', 'Purview labels and DLP: content labelled "Confidential - Finance Only" is excluded unless the user is in Finance and the label permits.', 'Defender for Cloud Apps and Conditional Access: if a policy blocks a personal laptop, Copilot there cannot process that content.', 'Defender and Purview can track when Copilot was used, what data was queried, and policy violations.']}]},
+                    {t: 'p', x: 'Microsoft 365 Copilot brings generative AI to Word, Excel, Outlook, Teams, SharePoint, and OneDrive. A common misconception is that Copilot “sees everything” or leaks data between users. In reality, Copilot inherits the exact access controls and restrictions of the authenticated user—operating through <b>Microsoft Graph</b>, <b>Microsoft Purview</b>, and <b>Microsoft Defender for Cloud Apps</b> to ensure safe, permissioned, and auditable data access.'},
+                    {t: 'note', x: '<b>Core principle:</b> Copilot is only allowed to see what the signed-in user is already allowed to see. It cannot reach into sensitive HR files, executive folders, or private Teams channels unless the user has permission.'},
+                    {t: 'card', h: 'How Microsoft 365 Copilot accesses data', x: [
+                        {t: 'p', x: 'Copilot operates entirely within <b>Microsoft Purview compliance boundaries</b>—it does not transmit data outside your tenant or to non-Microsoft services. It uses existing SharePoint security groups, OneDrive sharing settings, and Purview governance policies rather than introducing a separate security model.'},
+                        {t: 'image', src: 'images/copilot-purview-solution.jpg', alt: 'Microsoft 365 Copilot + Microsoft Purview: A complete solution to secure and govern Copilot. Secure (Honors your existing permissions, Protects against data loss and insider risk, Assess oversharing risks and apply recommended corrections) and Govern (Supports your lifecycle policies and audit requirements, Detect and investigation non-compliant and unethical usage, Guided assistance to remain compliant with AI regulations).', caption: 'Microsoft 365 Copilot and Microsoft Purview work together across Secure and Govern pillars.', source: 'https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/6-explore-data-protection-copilot'},
+                        {t: 'table', h: ['Service', 'What Copilot can access'], r: [
+                            ['Outlook', 'Summarizes long email threads, drafts responses, and helps schedule meetings—referencing only emails and calendar events the user can access directly.'],
+                            ['Word, Excel, PowerPoint', 'Generates content, summarizes documents, or analyzes data based on files in OneDrive or SharePoint that the user has permission to open.'],
+                            ['Microsoft Teams', 'Summarizes meetings, surfaces chat history, or generates recaps—only from Teams channels or messages the user is authorized to view.'],
+                            ['OneDrive &amp; SharePoint', 'Searches and retrieves content from personal files and shared organizational libraries the user has permission to access.']
+                        ]},
+                        {t: 'p', x: '<b>Permission enforcement example:</b> if a Marketing team member asks Copilot, <i>“Summarize last quarter’s finance report”</i> and that file sits in a Finance-only SharePoint folder, Copilot reports that no such file can be found because the user’s Graph context has no access to it.'}
+                    ]},
+                    {t: 'card', h: 'Microsoft Graph and its influence on Copilot', x: [
+                        {t: 'p', x: '<b>Microsoft Graph</b> is the centralized data access layer (the “nervous system”) of Microsoft 365 and Copilot’s <b>only</b> route to user data. Every query (e.g., <i>“Summarize all recent project updates”</i>) runs through Graph using the user’s <b>OAuth token</b>, enforcing authentication and authorization on every request.'},
+                        {t: 'h4', x: 'Semantic index and vector embeddings'},
+                        {t: 'ul', x: [
+                            'Graph builds a <b>semantic index</b> across Word, Outlook, Teams, and SharePoint, converting content into mathematical <b>vectors (embeddings)</b> that capture meaning and relationships.',
+                            'Enables Copilot to recognize similar ideas phrased differently, understand organizational jargon/natural language, and retrieve by intent rather than literal syntax (e.g., searching <b>“project kickoff”</b> finds <b>“launch meetings”</b> or <b>“initial planning”</b>).'
+                        ]},
+                        {t: 'h4', x: 'Query context and ranking signals (e.g., “Summarize my last meeting with the Engineering team”)'},
+                        {t: 'ul', x: [
+                            '<b>User context tokens:</b> OAuth tokens ensure Copilot acts strictly “on behalf of” the user within their authorization scope.',
+                            '<b>Search relevance &amp; semantic understanding:</b> Analyzes Teams memberships, recent chat activity, and calendar invites to interpret references like “engineering team.”',
+                            '<b>Temporal &amp; contextual filters:</b> Resolves time windows such as “last week’s meeting” across calendar entries, recordings, notes, and chat threads.',
+                            '<b>Activity &amp; ranking signals:</b> Prioritizes <b>file activity</b> (recently accessed/edited files), <b>sharing signals</b> (files shared directly or widely), and <b>content insights</b> (titles, autogenerated summaries, referenced people/topics).',
+                            '<b>Governance takeaway:</b> Poorly organized Teams/SharePoint or overly permissive sharing causes Copilot to surface excessive or irrelevant data; clean structure and deliberate metadata improve speed, relevance, and security.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Copilot security and permissions model', x: [
+                        {t: 'p', x: 'Copilot obeys the exact same permission models as all other Microsoft 365 services—supporting <b>Sensitivity Labels</b>, <b>Data Loss Prevention (DLP)</b>, <b>Information Protection</b>, and <b>Conditional Access</b>.'},
+                        {t: 'ul', x: [
+                            '<b>Shared file &amp; link-based sharing behavior:</b> If a user can access a file via an active <code>“Anyone with the link”</code> link, Copilot can use that file’s contents; once the link expires or access is revoked, Copilot access ends immediately. Audit link-based sharing regularly for sensitive/regulated content.',
+                            '<b>Purview sensitivity labels and DLP:</b> Copilot honors labels and DLP rules—e.g., content labeled <b>“Highly Confidential”</b> or <b>“Confidential – Finance Only”</b> is excluded from analysis unless the user is in Finance and the label permits access, and DLP prevents extracting protected customer data.',
+                            '<b>Microsoft Defender for Cloud Apps &amp; Conditional Access:</b> Enforces device/IP conditions—if a Conditional Access policy blocks SharePoint access from a personal laptop, Copilot on that device cannot process that content either.',
+                            '<b>Auditing &amp; monitoring:</b> Defender and Purview track when Copilot was used, what data was queried, and whether any policy violations occurred.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'AI safety and Responsible AI principles', x: [
+                        {t: 'p', x: 'Microsoft enforces a Responsible AI framework both at the infrastructure level and within Copilot so it acts as a transparent, manageable system rather than a black box:'},
+                        {t: 'table', h: ['Principle', 'How Copilot enforces it'], r: [
+                            ['Data minimization', 'Fetches only the data needed for the specific request (e.g., relevant time range, Teams chats, and calendar items for last week’s meetings—not the entire mailbox or document library).'],
+                            ['Transparency', 'Includes links to source files and content (such as exact Excel files or Teams chats) so users can verify answers.'],
+                            ['Content filtering', 'Blocks harmful, offensive, or unverified content; excludes policy-flagged files and warns users on high uncertainty.'],
+                            ['Auditability', 'Logs every interaction—including prompt history, data accessed, and AI responses—in Microsoft Purview and Microsoft 365 audit logs.']
+                        ]},
+                        {t: 'p', x: '<b>No fabricated data:</b> if a user asks <i>“What is our Q4 forecast?”</i> and no accessible document contains one, Copilot does not invent a forecast—it responds that no forecast data was found in the user’s documents.'}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/6-explore-data-protection-copilot" target="_blank" rel="noopener noreferrer">Explore data protection in Microsoft 365 Copilot</a> on Microsoft Learn.'}
+                ]
+            },
+
+            {
+                id: 'm3u7', group: 'Module 3: Protect and govern data', title: 'Unit 7: Module assessment - Protect and govern Microsoft 365 data', blocks: [
+                    {t: 'p', x: 'Test your knowledge of Module 3 (Microsoft Purview, data classification, sensitivity labels, DLM, Insider Risk Management, DLP, Communication Compliance, Activity Explorer, Compliance Manager, Data Explorer, DSPM for AI, eDiscovery, SharePoint oversharing/SAM, and Copilot data protection) with this ten-question knowledge check.'},
                     {
-                        t: 'card', h: 'Responsible AI principles', x: [{
-                            t: 'table', h: ['Principle', 'Meaning'], r: [
-                                ['Data minimisation', 'Fetch only the data needed (relevant time range, chats, calendar), not the whole mailbox'],
-                                ['Transparency', 'Responses link to source files so users can verify'],
-                                ['Content filtering', 'Block harmful, offensive or unverified content; warn on uncertainty'],
-                                ['Auditability', 'Every interaction logged (prompts, data accessed, responses) in Purview and Microsoft 365 audit logs']]
-                        },
-                        {t: 'p', x: 'Copilot does not invent missing data: asked for a Q4 forecast that does not exist, it reports that none was found.'}]
-                    }
+                        t: 'card', h: 'Check your knowledge', x: [
+                            {t: 'assessment', id: 'module3-purview-assessment', questions: [
+                                {
+                                    prompt: 'What is the primary purpose of Microsoft Purview in Microsoft 365?',
+                                    options: [
+                                        'To deliver a centralized solution for managing user authentication, password policies, and multifactor access controls throughout Microsoft 365 and integrated cloud services.',
+                                        'To offer a comprehensive platform for optimizing network performance, monitoring bandwidth usage, and troubleshooting connectivity issues within Microsoft 365 and hybrid infrastructures.',
+                                        'To provide unified data governance, protection, and compliance management across Microsoft 365 and other environments.'
+                                    ],
+                                    answer: 2,
+                                    explanation: 'Microsoft Purview is Microsoft’s unified solution for data governance, information protection, and compliance management across Microsoft 365 and hybrid/cloud environments.'
+                                },
+                                {
+                                    prompt: 'You’re an IT administrator at a healthcare organization. An employee accidentally sends a spreadsheet containing patient Social Security numbers to an external partner through email. Which Microsoft Purview feature would best help prevent this type of incident in the future?',
+                                    options: ['Data Loss Prevention (DLP)', 'Activity Explorer', 'Retention labels'],
+                                    answer: 0,
+                                    explanation: 'DLP scans content for sensitive information types (such as SSNs) and can block, warn, or alert when sensitive data is shared externally.'
+                                },
+                                {
+                                    prompt: 'What does a sensitivity label in Microsoft Purview do?',
+                                    options: [
+                                        'Automatically deletes outdated files and manages document retention schedules to optimize storage and support regulatory requirements.',
+                                        'Encrypts, restricts access, and marks sensitive data to ensure protection and compliance across emails, documents, and collaboration platforms.',
+                                        'Monitors network traffic patterns and analyzes bandwidth usage to identify potential security threats and improve overall system performance.'
+                                    ],
+                                    answer: 1,
+                                    explanation: 'Sensitivity labels classify and protect data by applying encryption, access restrictions, and visual markings (headers, footers, watermarks) that travel with the data.'
+                                },
+                                {
+                                    prompt: 'An employee is leaving the company and suddenly downloads dozens of confidential files from OneDrive late at night. Which Purview feature would help detect and respond to this potentially risky behavior?',
+                                    options: ['Data Access Governance (DAG) report', 'Insider Risk Management', 'Compliance Manager'],
+                                    answer: 1,
+                                    explanation: 'Insider Risk Management combines behavioral baselines, thresholds (like mass file downloads), and HR signals (like resignation notices) to detect and respond to internal threats.'
+                                },
+                                {
+                                    prompt: 'What is the main function of Data Lifecycle Management (DLM) in Purview?',
+                                    options: [
+                                        'Automating retention, archiving, and deletion of data based on business, legal, or regulatory requirements to ensure information is managed efficiently throughout its lifecycle.',
+                                        'Applying encryption and access restrictions to all documents and emails in order to prevent unauthorized viewing and sharing across Microsoft 365 environments.',
+                                        'Generating detailed reports on user activity and data access patterns to help administrators monitor compliance and investigate potential security incidents.'
+                                    ],
+                                    answer: 0,
+                                    explanation: 'DLM uses retention labels and policies to automate how long data is kept, archived, or deleted based on business, legal, or regulatory requirements.'
+                                },
+                                {
+                                    prompt: 'Your organization uses Microsoft 365 Copilot to help users summarize documents. A user is concerned that Copilot might access confidential HR files they don’t have permission to view. What security principle ensures Copilot can’t access these files?',
+                                    options: [
+                                        'Copilot encrypts all files before accessing them, regardless of user permissions.',
+                                        'Copilot bypasses security controls to provide comprehensive search results for all users.',
+                                        'Copilot only accesses data the user is permitted to see, respecting existing permissions and access controls.'
+                                    ],
+                                    answer: 2,
+                                    explanation: 'Copilot accesses data via Microsoft Graph on behalf of the signed-in user and can only see what that user already has permission to access.'
+                                },
+                                {
+                                    prompt: 'Which tool provides a consolidated view of user actions and policy matches in Purview?',
+                                    options: ['Activity Explorer', 'Data Access Governance (DAG) report', 'Communication Compliance'],
+                                    answer: 0,
+                                    explanation: 'Activity Explorer provides a centralized chronological view of user actions with sensitive data, labels, sharing, and DLP policy matches.'
+                                },
+                                {
+                                    prompt: 'A project manager shares a confidential financial report in SharePoint with “Anyone with the link.” Later, the report is accessed by external users. What is this situation an example of?',
+                                    options: ['Insider Risk Management', 'SharePoint Advanced Management', 'Oversharing'],
+                                    answer: 2,
+                                    explanation: 'Granting broader access than intended—such as sharing sensitive files with “Anyone with the link”—is oversharing.'
+                                },
+                                {
+                                    prompt: 'Which of the following items is a key security principle for Microsoft 365 Copilot?',
+                                    options: [
+                                        'Copilot can bypass all security controls',
+                                        'Copilot only accesses data the user is permitted to see',
+                                        'Copilot automatically encrypts all user data'
+                                    ],
+                                    answer: 1,
+                                    explanation: 'Copilot inherits the signed-in user’s permissions through Microsoft Graph and never bypasses access controls.'
+                                },
+                                {
+                                    prompt: 'What does Data Security Posture Management (DSPM) for AI in Purview do?',
+                                    options: [
+                                        'Monitors and controls sensitive data used by AI systems, helping organizations discover, classify, and secure data flows in AI workloads to ensure compliance and responsible AI development.',
+                                        'Automatically deletes all AI-generated content from Microsoft 365 environments, removing documents, emails, and chat messages created by artificial intelligence to prevent data accumulation and reduce storage costs.',
+                                        'Blocks every instance of AI activity across Microsoft 365, preventing users from accessing, creating, or interacting with any AI-powered features or tools to eliminate potential security risks.'
+                                    ],
+                                    answer: 0,
+                                    explanation: 'DSPM for AI provides visibility and control over sensitive data used by AI apps and agents, helping detect shadow AI, oversharing, and compliance risks.'
+                                }
+                            ]}
+                        ]
+                    },
+                    {t: 'note', x: 'See the <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/7-knowledge-check" target="_blank" rel="noopener noreferrer">Module assessment</a> on Microsoft Learn.'}
+                ]
+            },
+
+            {
+                id: 'm3u8', group: 'Module 3: Protect and govern data', title: 'Unit 8: Summary', blocks: [
+                    {t: 'p', x: 'Throughout this module, you built a foundational understanding of how organizations protect and govern their data within Microsoft 365—preparing you for more advanced learning, including practical applications and hands-on management of data security and compliance.'},
+                    {t: 'card', h: 'Key takeaways from Module 3', x: [
+                        {t: 'ul', x: [
+                            '<b>The importance of Data Governance:</b> Explored why managing data securely and responsibly is essential, including the risks of data leaks, regulatory noncompliance, and internal misuse.',
+                            '<b>Microsoft Purview overview:</b> Learned about Microsoft Purview as a unified platform for data governance, information protection, and compliance management across Microsoft 365 and other environments.',
+                            '<b>Core concepts and terminology:</b> Covered key features including data discovery and classification, sensitivity labels, information protection, data lifecycle management, insider risk management, and communications compliance.',
+                            '<b>Integration across Microsoft 365:</b> Discovered how Purview’s features work together with other Microsoft 365 services to support secure collaboration and regulatory compliance.',
+                            '<b>The role of data governance in Security and Compliance:</b> Gained insight into how effective governance helps organizations maintain data accuracy, consistency, and security throughout its lifecycle.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official module wrap-up, see the <a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/8-summary" target="_blank" rel="noopener noreferrer">Microsoft Learn summary</a>.'}
                 ]
             },
 
@@ -2256,7 +2528,9 @@
                 m3u3: [["Which tool shows activity even when no policy fired?", "Activity Explorer."]],
                 m3u4: [["You need review sets and redaction. Which eDiscovery?", "Premium."], ["What is shadow AI?", "AI tools used without IT approval or oversight."]],
                 m3u5: [["Which report finds sites with inactive owners?", "Data Access Governance reports."]],
-                m3u6: [["Can Copilot show a file the user can’t open?", "No. It works within the user’s own permissions."], ["Why does oversharing matter more with Copilot?", "Anything a user can already reach may be surfaced."]]
+                m3u6: [["Can Copilot show a file the user can’t open?", "No. It works within the user’s own permissions."], ["Why does oversharing matter more with Copilot?", "Anything a user can already reach may be surfaced."]],
+                m3u7: [],
+                m3u8: []
             };
             const ids = Object.keys(X), done = new Set();
             const top = document.createElement('header');
