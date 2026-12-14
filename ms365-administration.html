@@ -1492,6 +1492,29 @@
                 ]
             },
 
+            {
+                id: 'm2u8', group: 'Module 2: Core services and admin controls', title: 'Unit 8: Summary', blocks: [
+                    {t: 'p', x: 'This module provided a thorough exploration of the Microsoft 365 ecosystem, equipping you with the foundational knowledge and practical skills needed to deploy, configure, and manage Microsoft 365’s core services in a secure and compliant manner—serving as a foundation for further learning and specialization in Microsoft 365 administration and governance.'},
+                    {t: 'card', h: 'Layered architecture and identity foundations', x: [
+                        {t: 'p', x: 'You examined the layered architecture of Microsoft 365, learning how the <b>identity, service, data, intelligence, and security</b> layers work together to create a unified, cloud-connected platform. Special emphasis was placed on <b>Microsoft Entra ID</b> for identity and access management, and how <b>Conditional Access</b>, <b>multifactor authentication (MFA)</b>, and <b>Zero Trust</b> principles underpin secure access across all services.'}
+                    ]},
+                    {t: 'card', h: 'Core services, Microsoft Graph, and admin tools', x: [
+                        {t: 'ul', x: [
+                            '<b>Core service components:</b> Explored <b>Exchange Online</b>, <b>SharePoint Online</b>, <b>OneDrive</b>, <b>Microsoft Teams</b>, and <b>Copilot</b>, highlighting how each supports communication, collaboration, and content management.',
+                            '<b>Integration &amp; intelligence:</b> Saw how these deeply integrated services utilize <b>Microsoft Graph</b> and <b>AI-powered agents</b> to deliver seamless user experiences, workflow automation, and contextual assistance.',
+                            '<b>Administration &amp; monitoring:</b> Focused on the <b>Microsoft 365 admin center</b> and specialized admin tools—managing users, licenses, and configurations, and monitoring service health and usage.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Security, compliance, and RBAC delegation', x: [
+                        {t: 'ul', x: [
+                            '<b>Device, access, and content protection:</b> Implemented device access policies, Conditional Access, and content protection using tools such as <b>Microsoft Purview</b>, <b>Microsoft Defender XDR</b>, and <b>Microsoft Intune</b>, emphasizing best practices for deploying and monitoring policies, using built-in templates, and educating users to foster a culture of security and compliance.',
+                            '<b>Role-Based Access Control (RBAC):</b> Explored principles and practicalities of RBAC—delegating administrative responsibilities securely, minimizing privilege risks, and maintaining operational transparency through regular audits and documentation.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official module wrap-up, see the <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/8-summary" target="_blank" rel="noopener noreferrer">Microsoft Learn summary</a>.'}
+                ]
+            },
+
             /* MODULE 3 */
             {
                 id: 'm3u2', group: 'Module 3: Protect and govern data', title: 'Unit 2: Microsoft Purview and data governance', blocks: [
@@ -2179,6 +2202,7 @@
                 m2u5: [["Block downloads on unmanaged devices but allow viewing. How?", "Conditional Access session controls with Defender for Cloud Apps."], ["What is the difference between a rooted device and a jailbroken device?", "Rooted (typically Android) gains root access to bypass carrier/manufacturer limits; jailbroken (typically iOS) removes manufacturer restrictions to gain root access and bypass OS security controls."], ["Which tool lets you protect corporate data in Outlook/Teams on BYOD without full device enrollment?", "Intune App Protection Policies."]],
                 m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."], ["What are the three steps to create a custom role in Microsoft Entra ID?", "1. Define permissions, 2. Assign scope, 3. Assign users or groups."], ["Why assign admin roles to security groups instead of individual users?", "Membership changes automatically update role assignments—removing a user from the group immediately revokes their admin rights."]],
                 m2u7: [],
+                m2u8: [],
                 m3u2: [["Match only your real employee IDs. Which classifier?", "Exact Data Match."], ["Retention label or policy for a whole location?", "Retention policy."]],
                 m3u3: [["Which tool shows activity even when no policy fired?", "Activity Explorer."]],
                 m3u4: [["You need review sets and redaction. Which eDiscovery?", "Premium."], ["What is shadow AI?", "AI tools used without IT approval or oversight."]],
