@@ -220,13 +220,17 @@
         }
 
         .learn-figure {
-            margin: 12px 0 4px
+            width: 100%;
+            max-width: 720px;
+            margin: 12px auto 4px
         }
 
         .learn-figure img {
             display: block;
             width: 100%;
             height: auto;
+            max-height: 400px;
+            object-fit: contain;
             border: 1px solid var(--line);
             border-radius: 8px
         }
@@ -581,117 +585,347 @@
 
             {
                 id: 'm1u4', group: 'Module 1: Security foundations', title: 'Unit 4: Threat protection and intelligence', blocks: [
+                    {t: 'p', x: 'Microsoft 365 protection combines controls that prevent attacks with tools that investigate and respond when something gets through. The advantage of an integrated approach is context: a suspicious email, a sign-in anomaly, and endpoint activity can be examined as related parts of an incident rather than as unrelated alerts.'},
+                    {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/threat-intelligence-landscape.png', alt: 'Microsoft Threat Intelligence draws on information about identity and endpoint threats, fraud, cloud threats, threat hunting, honeypots, state-sponsored adversaries, IoT and operational technology, vulnerabilities, botnets, supply chains, ransomware, social engineering, and incident response.', caption: 'Threat intelligence draws on many domains; this landscape is broader than any single product or alert.', source: 'https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/4-examine-threat-protection-intelligence'},
+                    {t: 'note', x: 'The diagram represents areas that can inform threat intelligence. It is not a list of tenant-specific alerts or a promise that every signal is exposed directly to an administrator.'},
                     {
-                        t: 'card', h: 'Microsoft Defender XDR', x: [
-                            {t: 'p', x: 'Coordinates detection, prevention, investigation and response across Microsoft 365, covering <b>pre-breach</b> (block before it reaches users) and <b>post-breach</b> (investigate, contain, remediate). Uses trillions of daily signals; a campaign found in one region can be blocked worldwide in minutes.'},
+                        t: 'card', h: 'Microsoft Defender XDR: connect detection to response', x: [
+                            {t: 'p', x: '<b>Extended Detection and Response (XDR)</b> brings security signals from supported Microsoft services into a connected investigation and response experience. Before a breach, policies and detections can block known malicious activity. If an attacker gets through, correlated incidents help analysts investigate, contain, and remediate across affected workloads.'},
+                            {t: 'p', x: 'Microsoft security products use large-scale cloud, identity, email, and endpoint telemetry together with threat intelligence. This shared context can help identify patterns that a single product view might miss; the available signals and actions depend on product configuration and licensing.'},
                             {
-                                t: 'table', h: ['Component', 'Protects against', 'Example'], r: [
-                                    ['Defender for Office 365', 'Phishing, business email compromise (BEC), malware in email and collaboration tools', 'Blocks link to fake sign-in page'],
-                                    ['Defender for Endpoint', 'EDR, antivirus, attack surface reduction, automated investigation and response', 'Quarantines laptop with ransomware'],
-                                    ['Defender for Identity', 'Identity threats from on-premises Active Directory: lateral movement, pass-the-hash, Kerberos ticket abuse', 'Alert when stolen credentials move laterally'],
-                                    ['Defender for Cloud Apps', 'Shadow IT, app governance, data exfiltration', 'Flags upload to personal Dropbox']]
+                                t: 'table', h: ['Component', 'Primary visibility or protection', 'Example investigation'], r: [
+                                    ['Defender for Office 365', 'Email and collaboration threats, including phishing, malicious links, attachments, and business email compromise (BEC)', 'Trace a message campaign and identify users who received or selected its link'],
+                                    ['Defender for Endpoint', 'Endpoint protection and EDR: device behavior, attack surface reduction, investigation, and response', 'Investigate suspicious processes and isolate a device if it is compromised'],
+                                    ['Defender for Identity', 'Identity threats involving on-premises Active Directory signals, such as credential abuse and lateral movement', 'Correlate suspicious directory activity with a compromised account'],
+                                    ['Defender for Cloud Apps', 'Cloud app discovery, app governance, and activity that may indicate risky use or data exfiltration', 'Review an upload to an unsanctioned cloud storage service']]
                             },
-                            {t: 'note', x: '<b>Purview is not part of Defender XDR</b> but integrates with it for data security investigations and insider risk management. Purview services are licensed within Microsoft 365 suites and are not freestanding like Defender services.'}]
+                            {t: 'ul', x: [
+                                '<b>Pre-breach:</b> use prevention policies, reputation and threat signals, and attack-surface controls to make common attack paths harder.',
+                                '<b>Post-breach:</b> connect related alerts into an incident, identify impacted users and devices, contain the threat, and track remediation.',
+                                'A security incident may span several products. Correlation is valuable, but analysts should validate the evidence and scope before taking disruptive response actions.'
+                            ]},
+                            {t: 'note', x: '<b>Microsoft Purview is not a Defender XDR component.</b> Purview provides data governance, compliance, and information-protection capabilities that can complement security investigations and insider-risk workflows. Product integration and licensing vary by solution.'}
+                        ]
                     },
                     {
-                        t: 'card', h: 'Core threat protection features', x: [
+                        t: 'card', h: 'Core threat protection for email and collaboration', x: [
+                            {t: 'p', x: 'Email and shared content are common paths for phishing and malware. Layered controls inspect sender reputation, message content, links, and attachments; administrators can also define mail-flow handling for organization-specific requirements.'},
                             {t: 'h4', x: 'Anti-phishing'},
-                            {t: 'ul', x: ['<b>Spoof intelligence:</b> sender impersonating your domain (hr@yourcompany.com from an unauthorised IP).', '<b>Impersonation protection:</b> mimics of users or executives (ceo@yourcompany.net) and lookalike domains.', '<b>Safe Links:</b> rewrites URLs and scans at time of click, so a document later swapped with malware is still caught.']},
+                            {t: 'ul', x: [
+                                '<b>Spoof intelligence</b> helps identify messages that claim to come from a trusted domain but fail sender-authentication or reputation checks.',
+                                '<b>Impersonation protection</b> looks for attempts to mimic selected people, domains, or familiar display names. For example, an attacker may use a lookalike domain to imitate an executive.',
+                                '<b>Safe Links</b> checks protected URLs when a user selects them. A link that was benign at delivery but later becomes malicious can therefore be evaluated again at click time.'
+                            ]},
                             {t: 'h4', x: 'Anti-malware'},
-                            {t: 'ul', x: ['Multiple scanning engines across Exchange Online, SharePoint, OneDrive, Teams.', '<b>Zero-hour Auto Purge (ZAP):</b> retroactively removes malicious messages after new threats are identified.', '<b>Common attachment filter:</b> block .exe, .js, .vbs (invoice.js is quarantined).']},
+                            {t: 'ul', x: [
+                                'Malware scanning and file protections help inspect supported Exchange Online, SharePoint, OneDrive, and Teams content.',
+                                '<b>Zero-hour Auto Purge (ZAP)</b> can move or remove delivered email after later analysis determines that it is malicious or spam, according to the configured protection and quarantine behavior.',
+                                'Attachment filtering can block risky file types, such as scripts or executables, when that matches the organization’s policy. A file-type rule is one layer; it does not replace malware scanning or user reporting.'
+                            ]},
                             {t: 'h4', x: 'Anti-spam and transport rules'},
-                            {t: 'ul', x: ['Heuristics, machine learning, reputation; learns from users marking Junk or Not junk.', '<b>Transport (mail flow) rules:</b> custom logic, e.g. block external mail with "wire transfer" in the subject, force encryption, redirect attachments to a review mailbox.', 'Connection filtering (known bad IPs), outbound spam protection (compromised accounts), quarantine policies (release false positives, trust sender).']}]
+                            {t: 'ul', x: [
+                                'Spam filtering uses signals such as sender and connection reputation, message characteristics, and user feedback to classify unwanted mail.',
+                                '<b>Mail flow (transport) rules</b> apply administrator-defined conditions and actions, for example routing a message with a sensitive attachment for review or applying an encryption requirement. Keep rules narrowly scoped and test them to avoid disrupting legitimate mail.',
+                                'Connection filtering, outbound-spam controls, and quarantine policies provide additional safeguards. Review quarantine reports and release messages only after confirming they are safe.'
+                            ]},
+                            {t: 'note', x: 'Protection settings, available actions, and reporting detail depend on the tenant’s subscriptions, policies, and role permissions. Use a pilot and review false positives before broad policy changes.'}
+                        ]
                     },
                     {
-                        t: 'card', h: 'Threat intelligence', x: [{
-                            t: 'table', h: ['Tool', 'What it is', 'Key points'], r: [
-                                ['Microsoft Threat Intelligence Center (MSTIC)', 'Microsoft global security operations hub', 'Analyses <b>65+ trillion signals a day</b>; nation-state actor tracking; dark web monitoring; endpoint telemetry; feeds intelligence into products'],
-                                ['Threat Explorer', 'Real-time investigation in <b>Defender for Office 365 Plan 2</b>', 'Live email threats; pivot by sender, subject, URL, file hash; see delivered / blocked / clicked; act from the pane (delete mail, block sender, start automated investigation)'],
-                                ['Threat Analytics', 'Curated reports from Microsoft researchers', 'Attacker behaviour, mapped to <b>MITRE ATT&amp;CK</b>, remediation steps; integrated in the Defender XDR portal']]
-                        }]
-                    }
+                        t: 'card', h: 'Threat intelligence: context for better decisions', x: [
+                            {t: 'p', x: 'Threat intelligence turns observations about attackers and their methods into context that defenders can use. Indicators such as a malicious URL or file hash can help find known activity; tactics, techniques, and procedures (TTPs) describe how an attacker operates. Treat intelligence as a lead to validate against your own alerts, identities, devices, and data—not as proof that an incident occurred.'},
+                            {t: 'table', h: ['Intelligence area', 'Why it can matter to an organization'], r: [
+                                ['Identity, endpoint, and cloud threats', 'Highlight suspicious sign-ins, device behavior, cloud-app use, or data movement that may need investigation.'],
+                                ['Vulnerabilities, firmware, and supply chains', 'Help prioritize exposure in software, devices, dependencies, and suppliers.'],
+                                ['Ransomware groups, botnets, and threat infrastructure', 'Provide indicators and behavioral context that can inform detection, blocking, and hunting.'],
+                                ['Fraud, BEC, and social engineering', 'Inform protections and user guidance for impersonation, payment diversion, and credential theft.'],
+                                ['State-sponsored activity, influence operations, and IoT/OT threats', 'Add context for targeted campaigns and environments that may require specialized monitoring.'],
+                                ['Incident-response and threat-hunting findings', 'Improve understanding of attacker behavior and reveal investigative leads for future detection.']
+                            ]},
+                            {t: 'p', x: 'The Microsoft Threat Intelligence Center (MSTIC), as named in this learning material, combines large-scale telemetry with specialist analysis and external intelligence. The lesson cites <b>more than 65 trillion signals per day</b>; published scale figures can change over time. Intelligence can cover adversary campaigns, vulnerabilities, identity and endpoint activity, threat infrastructure, and other areas shown in the diagram.'},
+                            {t: 'note', x: 'A threat-intelligence indicator may be outdated, shared by legitimate infrastructure, or irrelevant to your tenant. Confirm time range, source confidence, and local evidence before blocking an address or disrupting an account.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Threat Explorer: investigate email campaigns', x: [
+                            {t: 'p', x: 'Threat Explorer is an email investigation experience in Microsoft Defender for Office 365. The Microsoft Learn lesson identifies it with Plan 2; confirm the current tenant licensing, portal location, and permissions before relying on a particular view or action.'},
+                            {t: 'ul', x: [
+                                'Search and pivot on useful message details such as sender, recipient, subject, URL, or attachment hash to find related messages.',
+                                'Review delivery and threat information, including whether messages were blocked, quarantined, delivered, or interacted with, where that telemetry is available.',
+                                'Use the results to establish the campaign’s scope and identify users who may need follow-up. Supported response actions can include removing malicious mail or blocking a sender, subject to role permissions and organizational procedures.'
+                            ]},
+                            {t: 'p', x: '<b>Example:</b> after a user reports a suspicious invoice email, search for the sender and URL, check who received the message and whether anyone selected the link, then coordinate containment and account checks with the incident-response team.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Threat Analytics: understand the wider campaign', x: [
+                            {t: 'p', x: 'Threat Analytics provides curated reports from Microsoft security researchers about selected threats and campaigns. It answers a different question from Threat Explorer: Explorer helps investigate activity in your organization, while Analytics helps explain the broader threat and recommended defenses.'},
+                            {t: 'ul', x: [
+                                'Review attacker goals and techniques, including mappings to the <b>MITRE ATT&amp;CK</b> framework where provided.',
+                                'Check which products, services, or configurations may be exposed and review the report’s recommended mitigations.',
+                                'Use the findings to prioritize patching, detection coverage, incident hunting, and user guidance. Verify that recommendations apply to your environment before changing controls.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'A practical threat-investigation workflow', x: [
+                            {t: 'ol', x: [
+                                '<b>Validate the signal:</b> review the alert, source, time, affected account or device, and supporting evidence.',
+                                '<b>Scope the activity:</b> use available pivots such as sender, recipient, URL, file hash, sign-in, or device to find related events and determine who or what was affected.',
+                                '<b>Assess impact:</b> determine whether a message was delivered or selected, credentials may have been exposed, a device is compromised, or sensitive data may have moved.',
+                                '<b>Contain and remediate:</b> follow incident procedures to remove malicious messages, block confirmed indicators, secure accounts, or isolate affected devices as appropriate.',
+                                '<b>Recover and improve:</b> validate recovery, document the incident, tune detections and policies, and share relevant user guidance.'
+                            ]},
+                            {t: 'note', x: 'Coordinate high-impact actions with the incident-response owner. Preserve evidence and follow your organization’s approval and communication process.'}
+                        ]
+                    },
+                    {t: 'note', x: 'Source: <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/4-examine-threat-protection-intelligence" target="_blank" rel="noopener noreferrer">Examine threat protection and intelligence in Microsoft 365</a> on Microsoft Learn. The diagram links to its original Microsoft Learn media.'}
                 ]
             },
 
             {
                 id: 'm1u5', group: 'Module 1: Security foundations', title: 'Unit 5: Identity and authentication', blocks: [
-                    {t: 'p', x: '<b>Identity</b> = who is trying to access? <b>Authentication</b> = how do we prove it? Both handled by <b>Microsoft Entra ID</b>.'},
-                    {t: 'card', h: 'Identity in Microsoft 365', x: [{t: 'ul', x: ['An identity has a username (UPN, e.g. jane.doe@contoso.com), a sign-in method, attributes (title, department, groups) and permissions.', '<b>Cloud-only:</b> created and managed entirely in Entra ID.', '<b>Hybrid:</b> originates in on-premises Active Directory and is synchronised to Entra ID with <b>Microsoft Entra Connect Sync</b> or <b>Cloud Sync</b>.', 'Once authenticated, Entra ID authorises based on roles, group membership and policies.']}]},
+                    {t: 'p', x: 'Microsoft 365 access starts by identifying the person, device, or application requesting a resource and verifying the presented proof. Microsoft Entra ID provides cloud identity and authentication services; the resource then applies its own permissions and access policies. A successful sign-in proves an identity, but does not automatically grant access to every resource.'},
+                    {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/identity-authentication.png', alt: 'A user, machine, or software application requests a resource. Access is allowed when authentication succeeds and denied when it fails.', caption: 'Authentication verifies the requester before access to a resource is considered.', source: 'https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/5-explore-identity-authentication'},
                     {
-                        t: 'card', h: 'Sign-in methods', x: [{
-                            t: 'table', h: ['Method', 'How it works'], r: [
-                                ['Microsoft Authenticator', 'TOTP or push notification (2FA); passwordless with biometric or device PIN'],
-                                ['FIDO2 security keys', 'USB or NFC token; public-key cryptography; no password transmitted (useful on public kiosks)'],
-                                ['Windows Hello', 'Face, fingerprint or PIN tied to the device; MFA = something you have (device) + something you are (biometric)'],
-                                ['Certificate-based authentication (CBA)', 'Certificate on smart card or device; proves possession of private key, usually plus PIN']]
-                        },
-                        {t: 'ul', x: ['<b>MFA:</b> two or more verification forms; drastically cuts account compromise even when a password is stolen.', '<b>Self-Service Password Reset (SSPR):</b> user registers methods (phone, Authenticator) and resets without helpdesk.', '<b>Entra Identity Protection:</b> ML detects risky sign-ins and behaviour; can require extra verification, block, or flag.', 'Policy options: MFA for all or only high risk; require passwordless; block legacy authentication; monitor activity.']}]
+                        t: 'card', h: 'Identity, authentication, and authorization', x: [
+                            {t: 'table', h: ['Concept', 'Question answered', 'Microsoft 365 example'], r: [
+                                ['Identity', 'Who or what is requesting access?', 'A named user, a device, or an application/workload identity'],
+                                ['Authentication', 'What proof establishes the identity?', 'Password plus an additional verification method, or an approved passwordless method'],
+                                ['Authorization', 'What is this identity allowed to access or do?', 'SharePoint checks the user’s site permissions and applicable policies']
+                            ]},
+                            {t: 'ul', x: [
+                                'A user identity typically has a user principal name (UPN), sign-in methods, attributes such as department or job title, group memberships, and assigned roles or permissions.',
+                                '<b>Cloud-only identities</b> are created and managed in Microsoft Entra ID without an on-premises Active Directory dependency.',
+                                '<b>Hybrid identities</b> are synchronized from on-premises Active Directory to Entra ID. Microsoft Entra Connect Sync or Cloud Sync can synchronize identity data; synchronization is distinct from the method used to authenticate a sign-in.',
+                                'Applications and services can also have workload identities. Protect their credentials and permissions just as carefully as user accounts, and grant only the access they need.'
+                            ]},
+                            {t: 'note', x: 'Authentication and authorization are separate checks. A user can prove who they are and still be denied a file because they lack permission, the device does not meet policy, or the request is considered risky.'}
+                        ]
                     },
                     {
-                        t: 'card', h: 'Authentication in hybrid environments', x: [{
-                            t: 'table', h: ['Method', 'Behaviour', 'When to use'], r: [
-                                ['Password hash synchronization (PHS)', 'Hash of the password hash synced to the cloud; sign-in validated in the cloud, no on-premises server involved', 'Simplest and most resilient; <b>most commonly recommended</b>; supports Identity Protection and smart lockout'],
-                                ['Pass-through authentication (PTA)', 'Encrypted request queued in cloud; on-premises agent validates against Active Directory in real time; passwords never stored in the cloud', 'Need real-time on-premises validation or compliance forbids cloud hashes'],
-                                ['Federation (e.g. AD FS)', 'Redirect to on-premises federation server which issues a token Entra ID trusts', 'Highly regulated, custom sign-in pages; more infrastructure; Microsoft now recommends PHS or PTA']]
-                        },
-                        {t: 'p', x: 'PHS and PTA are configured through Entra Connect Sync or Cloud Sync.'}]
+                        t: 'card', h: 'Authentication methods and multifactor authentication', x: [
+                            {t: 'p', x: 'An authentication method provides evidence that a person controls an account or a registered device. Organizations can choose methods according to risk, user needs, device support, and policy.'},
+                            {t: 'table', h: ['Method', 'How it proves identity', 'Useful detail'], r: [
+                                ['Microsoft Authenticator', 'Can provide a one-time code or approve a sign-in; phone sign-in can use local device verification', 'Use number matching where available to reduce accidental approval of unexpected prompts.'],
+                                ['FIDO2 security key', 'Uses public-key cryptography and possession of a registered hardware key', 'Phishing-resistant when used in a supported sign-in flow; USB or NFC keys are common examples.'],
+                                ['Windows Hello for Business', 'Uses a device-bound credential unlocked with a PIN or biometric gesture', 'The PIN or biometric stays on the device; it is not sent to Microsoft 365 as the user’s password.'],
+                                ['Certificate-based authentication', 'Uses a trusted certificate and proof of possession of its private key', 'A smart card or device certificate may also require a PIN, subject to configuration.']
+                            ]},
+                            {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/explore-microsoft-365-security-foundations/media/multifactor-authentication.png', alt: 'Multifactor authentication uses different proof categories: something known such as a password or PIN, something possessed such as a phone or hardware token, and something inherent such as a fingerprint.', caption: 'MFA combines verification factors; the pictured methods are examples rather than an exhaustive list.', source: 'https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/5-explore-identity-authentication'},
+                            {t: 'ul', x: [
+                                '<b>Multifactor authentication (MFA)</b> requires evidence from at least two different factor categories: something you know, something you have, or something you are. Two passwords are not two different factors.',
+                                '<b>Passwordless sign-in</b> avoids entering a reusable password at sign-in. FIDO2 security keys and Windows Hello for Business use cryptographic credentials; Authenticator phone sign-in is another option when enabled and supported.',
+                                'MFA reduces the value of a stolen password, but it does not make every prompt safe. Users should deny unexpected requests and report repeated or suspicious prompts.'
+                            ]}
+                        ]
                     },
-                    {t: 'card', h: 'Single sign-on (SSO)', x: [{t: 'ul', x: ['Sign in once to Entra ID (identity provider); a short-lived <b>token</b> is reused across Outlook, SharePoint, Teams, OneDrive and approved non-Microsoft apps (Salesforce, Adobe, ServiceNow) until the session expires or risk changes.', '<b>Cloud-only setup:</b> no on-premises dependency; typical of cloud-first organisations and small to mid-sized businesses.', '<b>Hybrid setup:</b> identities synced from on-premises Active Directory; domain-joined machines sign in automatically.', 'Device-based: Intune SSO extensions on iOS and macOS; on Entra-joined or hybrid-joined Windows, SSO is default via Windows Integrated Authentication.', 'Example: Jane signs into an Entra-joined laptop with Windows Hello; Outlook, Teams and OneDrive open without prompts; on her phone Authenticator signs her into Teams.', 'Benefit: fewer password prompts means less reuse of weak passwords and fewer phishing opportunities. SSO + Conditional Access + MFA = seamless and secure.']}]}
+                    {
+                        t: 'card', h: 'Authentication choices for hybrid identities', x: [
+                            {t: 'p', x: 'Hybrid identity has two related but separate concerns: synchronizing users and attributes to Entra ID, and deciding where a user’s password is validated. The right sign-in method depends on resilience, compliance, existing infrastructure, and operational capability.'},
+                            {t: 'table', h: ['Method', 'Where sign-in is validated', 'Operational trade-offs'], r: [
+                                ['Password hash synchronization (PHS)', 'Entra ID verifies a derived password-hash representation synchronized from Active Directory; the cloud sign-in does not require a live on-premises validation agent.', 'Usually the simplest and most resilient cloud sign-in option. The plain-text password is not synchronized. Supports cloud identity protections such as risk-based sign-in evaluation.'],
+                                ['Pass-through authentication (PTA)', 'An on-premises authentication agent validates the password against Active Directory in response to a cloud sign-in request.', 'Useful when real-time on-premises validation is required. Agent and directory availability need to be planned and monitored; the PTA flow does not validate against a cloud-stored password hash.'],
+                                ['Federation', 'Entra ID redirects the user to a trusted identity provider, such as AD FS, which authenticates and returns a trusted token or assertion.', 'Can meet specialized requirements or preserve an existing federation design, but adds infrastructure and operational dependencies.']
+                            ]},
+                            {t: 'p', x: 'For many deployments Microsoft recommends evaluating PHS or PTA before choosing federation because they can reduce infrastructure to maintain and integrate well with cloud security capabilities. Keep synchronization health, agent availability, and emergency access procedures in the operational plan.'},
+                            {t: 'note', x: 'Do not confuse “where the identity is mastered” with “where sign-in is validated.” A synchronized user may still authenticate using different supported methods, and supported combinations depend on the tenant configuration.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Single sign-on (SSO)', x: [
+                            {t: 'p', x: 'SSO lets a person authenticate with Microsoft Entra ID and then access multiple approved applications without repeatedly entering credentials. Entra issues tokens that applications can use as proof of the signed-in session. Tokens have scopes and lifetimes; session, Conditional Access, or risk policies can still require reauthentication.'},
+                            {t: 'ul', x: [
+                                '<b>Cloud-only environment:</b> identities and sign-in are managed in Entra ID, without an on-premises directory dependency.',
+                                '<b>Hybrid environment:</b> synchronized identities can use cloud sign-in, PTA, or federation as configured. Windows devices joined or hybrid-joined to Entra can provide SSO to supported apps through the device sign-in experience.',
+                                '<b>Mobile and desktop apps:</b> configured Authenticator or platform SSO capabilities can reduce repeated prompts on supported iOS, macOS, and Windows devices.',
+                                'SSO improves usability and can reduce repeated password entry, but it is not an authorization bypass. Each app still checks its permissions, and Conditional Access can evaluate the user, device, app, and risk.'
+                            ]},
+                            {t: 'note', x: 'Protect the device and session that hold SSO tokens. A compromised device or stolen token can expose multiple applications, so combine SSO with MFA or phishing-resistant authentication, device protections, Conditional Access, and sign-in monitoring.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Entra ID features that strengthen authentication', x: [
+                            {t: 'ul', x: [
+                                '<b>Conditional Access and authentication policies:</b> require an authentication strength or MFA for selected users, applications, or risk conditions; block legacy authentication methods that cannot meet modern controls.',
+                                '<b>Microsoft Entra Identity Protection:</b> evaluates user and sign-in risk signals, such as unfamiliar sign-in properties or known compromised credentials. Configured policies can require stronger verification, block a request, or trigger remediation.',
+                                '<b>Self-Service Password Reset (SSPR):</b> lets eligible users reset or unlock an account after proving their identity with registered methods. Configure registration, authentication requirements, and support processes to match organizational policy.',
+                                '<b>Authentication-method registration:</b> help users register more than one approved method and provide clear recovery guidance. Prefer stronger, phishing-resistant methods for administrators and other high-risk roles where supported.',
+                                'Roll out policy changes with a pilot, monitor sign-in logs and user impact, and maintain carefully protected emergency-access procedures.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Worked example: sign in once, then open a resource', x: [
+                            {t: 'ol', x: [
+                                '<b>Identify:</b> a user, managed device, or application presents its identity to Microsoft Entra ID.',
+                                '<b>Authenticate:</b> Entra evaluates the configured sign-in method. The user may provide a password and MFA, or use an approved passwordless method such as Windows Hello for Business or a FIDO2 key.',
+                                '<b>Evaluate access policy:</b> Conditional Access can consider the user, application, device compliance, location, and risk, and can require additional controls or deny the request.',
+                                '<b>Authorize at the resource:</b> after successful sign-in, SharePoint or another service checks whether the identity has permission to the requested content or action.',
+                                '<b>Use SSO carefully:</b> a supported app can use the existing Entra session without asking for the password again, while policies and resource permissions continue to apply.'
+                            ]},
+                            {t: 'note', x: 'The key sequence is <b>identify → authenticate → evaluate policy → authorize</b>. SSO streamlines repeated authentication; it does not remove the need for resource permissions or ongoing access controls.'}
+                        ]
+                    },
+                    {t: 'note', x: 'Source: <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/5-explore-identity-authentication" target="_blank" rel="noopener noreferrer">Explore identity and authentication in Microsoft 365</a> on Microsoft Learn. Diagrams link to their original Microsoft Learn media.'}
                 ]
             },
 
             {
                 id: 'm1u6', group: 'Module 1: Security foundations', title: 'Unit 6: Manage access and permissions', blocks: [
-                    {t: 'p', x: '<b>Authorization</b> decides what an authenticated user may do, enforcing least privilege. Layered: admin roles (broad), resource-specific permissions (narrow), Conditional Access (contextual).'},
-                    {t: 'card', h: 'Authorization mechanisms', x: [{t: 'ul', x: ['<b>RBAC:</b> built-in, service-specific Entra roles. Global Administrator (full control, only a few trusted people), Exchange Administrator, SharePoint Administrator, Teams Administrator, User Administrator, and more; custom roles possible.', '<b>Group-based and resource-specific:</b> for normal users. Microsoft 365 Group membership grants shared mailbox, calendar, SharePoint site, Planner. SharePoint levels: site, library, folder, file; built-in roles <b>Visitor</b> (read), <b>Member</b> (edit), <b>Owner</b> (full control).', '<b>Conditional Access:</b> dynamic rules from risk, device compliance, location, app sensitivity.', '<b>PIM:</b> just-in-time admin roles with automatic removal.', '<b>Access packages</b> (entitlement management): bundle permissions across resources with workflows and approval; good for onboarding and external collaborators.', '<b>Sensitivity labels:</b> restrict print, copy, forward; protection follows the document.']}]},
+                    {t: 'p', x: 'Authentication establishes who or what is signed in; <b>authorization</b> decides which resources and actions that identity can use. Microsoft 365 applies authorization through several layers. The goal is least privilege: give each person the access needed for their work, for only as long as it is needed.'},
+                    {
+                        t: 'card', h: 'Authorization is layered', x: [
+                            {t: 'table', h: ['Control', 'What it grants or evaluates', 'Example'], r: [
+                                ['Administrative RBAC role', 'Administrative actions within a service or tenant scope', 'Exchange Administrator manages Exchange settings; Global Administrator has broad tenant-wide control.'],
+                                ['Group or resource permission', 'Access to a specific collaboration resource or data set', 'A SharePoint Visitor can read a site; a Member can edit.'],
+                                ['Conditional Access', 'Whether the sign-in or session meets contextual policy', 'Require MFA or a compliant device for a selected app.'],
+                                ['Privileged Identity Management (PIM)', 'Time-limited activation of an eligible privileged role', 'Activate an admin role for an approved task, then let it expire.'],
+                                ['Sensitivity label protection', 'How labeled content can be used after access is granted', 'Encrypt a document or restrict printing and forwarding.']
+                            ]},
+                            {t: 'p', x: 'These controls complement one another rather than replace one another. Conditional Access does not give a user permission to a SharePoint file, and a SharePoint role does not make an unsafe sign-in trustworthy.'},
+                            {t: 'ul', x: [
+                                '<b>RBAC:</b> assign a built-in or custom role that matches the administrative task. Use service-specific roles such as Teams Administrator or User Administrator instead of granting Global Administrator by default.',
+                                '<b>Resource permissions:</b> grant access at the appropriate scope, such as a Microsoft 365 group, SharePoint site, library, folder, or file. SharePoint’s common site roles are Visitor (read), Member (edit), and Owner (full control).',
+                                'Prefer group-based assignments for users with the same job or project needs. Avoid unnecessary one-off grants and excessive breaking of SharePoint permission inheritance, which make access harder to review.'
+                            ]}
+                        ]
+                    },
                     {
                         t: 'card', h: 'Users and groups', x: [
-                            {t: 'p', x: 'A <b>user</b> in Entra ID is an individual identity (UPN, credentials, licences, roles): employees, guests, service accounts. Properties (title, department, manager) drive organisation and automation. <b>Groups</b> assign access at scale and simplify onboarding and offboarding.'},
-                            {
-                                t: 'table', h: ['Group type', 'Purpose', 'Notes'], r: [
-                                    ['Security group', 'Assign permissions to SharePoint, Teams, mailboxes, Conditional Access', 'Access only; no mailbox or storage of its own'],
-                                    ['Microsoft 365 group', 'Collaboration', 'Auto-creates shared mailbox, calendar, SharePoint library, Planner board, optional Teams workspace; permissions at group level'],
-                                    ['Mail-enabled security group', 'Permissions plus email distribution', 'Works as security group and distribution list'],
-                                    ['Distribution group', 'Email distribution only', 'Cannot assign permissions (e.g. Company Announcements)'],
-                                    ['Dynamic group', 'Membership by attributes (e.g. Department = Sales)', 'Auto add and remove; <b>no manual membership</b>; can be security or Microsoft 365 type']]
-                            }]
+                            {t: 'p', x: 'A user object represents an individual identity and includes a unique user principal name (UPN), attributes, group memberships, and assigned roles or licenses. Employees and external collaborators can be represented as users; attributes such as department, location, or manager can support access rules and automation.'},
+                            {t: 'p', x: '<b>Groups</b> make access easier to assign and maintain at scale: grant access to a group, then manage membership as people join, change roles, or leave.'},
+                            {t: 'table', h: ['Group type', 'Purpose', 'Notes'], r: [
+                                ['Security group', 'Assign access to resources and policies', 'Does not create collaboration resources such as a shared mailbox or calendar.'],
+                                ['Microsoft 365 group', 'Coordinate collaboration across Microsoft 365', 'Connects members to shared resources such as a mailbox, calendar, SharePoint site, and Planner; a Team can be connected.'],
+                                ['Mail-enabled security group', 'Assign permissions and distribute email', 'Combines security-group use with an email address for sending to members.'],
+                                ['Distribution group', 'Send email to a set of recipients', 'For email distribution; not intended to grant access to Microsoft 365 resources.'],
+                                ['Dynamic group', 'Automate membership from user or device attributes', 'Membership follows its rule; admins do not manually add or remove individual members. Can be a security group or, where supported, a Microsoft 365 group.']
+                            ]},
+                            {t: 'note', x: 'Choose the group type based on its job. A Microsoft 365 group provides collaboration resources; a security group is primarily for assigning access; a distribution group sends email but does not grant resource permissions.'}
+                        ]
                     },
-                    {t: 'card', h: 'Group administration', x: [{t: 'ul', x: ['<b>Microsoft 365 admin center:</b> everyday tasks, small to medium environments.', '<b>Microsoft Entra admin center:</b> dynamic group rules, Conditional Access tied to groups, audit and sign-in logs.', '<b>PowerShell and Microsoft Graph API:</b> bulk and automated changes, HR system integration.', 'Best practice: align groups to departments (Finance Team), projects (Product Launch Q1) and dynamic attributes; keep membership current so leaving a group revokes access.']}]}
+                    {
+                        t: 'card', h: 'Context-aware and time-limited access', x: [
+                            {t: 'ul', x: [
+                                '<b>Conditional Access</b> evaluates signals such as user, application, location, device compliance, and sign-in risk. It can require MFA, require a compliant device, apply supported session controls, or block the request. It governs access conditions; the target service still checks its resource permissions.',
+                                '<b>PIM</b> reduces standing administrative access. A user can be eligible for a role and activate it only when needed, for a limited duration. Organization settings may require MFA, justification, or approval; activation and expiration are auditable.',
+                                '<b>Access packages</b> in Microsoft Entra entitlement management bundle access to resources such as groups, applications, or sites. Request, approval, expiration, and review workflows help manage onboarding, projects, and external collaborators.',
+                                '<b>Sensitivity labels</b> can apply content-level protection such as encryption or restrictions on printing, copying, or forwarding. They complement resource permissions and can protect supported documents after they are shared.'
+                            ]},
+                            {t: 'note', x: 'A simple way to reason about a request: Conditional Access evaluates the context, RBAC controls administrative actions, resource permissions decide access to the site or file, and a sensitivity label can govern permitted use of the content.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Group administration and lifecycle', x: [
+                            {t: 'ul', x: [
+                                '<b>Microsoft 365 admin center:</b> convenient for common group tasks such as creating groups and managing members.',
+                                '<b>Microsoft Entra admin center:</b> configure dynamic membership rules, review identity and group details, and examine relevant audit or sign-in activity.',
+                                '<b>PowerShell and Microsoft Graph:</b> automate repeatable or bulk operations and integrate approved identity changes with business systems. Use appropriate permissions, validate inputs, and keep an audit trail.',
+                                'Align groups with clear purposes—such as a department, project, or access tier—and name them so owners can understand their scope.',
+                                'Assign owners, review membership periodically, and remove access when a person changes role or leaves. Dynamic groups can keep membership aligned with reliable attributes, but incorrect or stale profile data can produce incorrect access.'
+                            ]}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'Worked example: Marketing and event planning', x: [
+                            {t: 'p', x: 'Sarah joins the Marketing Team. Adding her to the team’s Microsoft 365 group gives her access to its connected collaboration resources according to the group’s configuration. She also needs to view documents on the separate Event Planning SharePoint site, so she is added as a Visitor there rather than receiving edit rights.'},
+                            {t: 'ol', x: [
+                                '<b>Keep duties separate:</b> Sarah’s collaboration access does not make her an administrator. A service administrator role should be assigned only to someone responsible for that service.',
+                                '<b>Apply context:</b> Conditional Access may require MFA or a compliant device when she signs in to the site.',
+                                '<b>Respect content protection:</b> a sensitivity label may restrict how a confidential document can be used, even if Sarah can open it.',
+                                '<b>Remove stale access:</b> when the project ends or Sarah changes roles, remove the temporary site membership or use a time-bound access workflow.'
+                            ]},
+                            {t: 'note', x: 'For broad, consistent access, use a well-owned group. For exceptional or temporary access, use a narrow resource assignment or an access package with an expiration or review.'}
+                        ]
+                    },
+                    {t: 'note', x: 'Source: <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/6-manage-access-permissions" target="_blank" rel="noopener noreferrer">Manage access and permissions in Microsoft 365</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm1u7', group: 'Module 1: Security foundations', title: 'Unit 7: Identity and access management in Microsoft Entra', blocks: [
+                    {t: 'p', x: 'Microsoft Entra provides identity and access capabilities for Microsoft 365, Azure, and supported external applications. Together, identity, risk evaluation, governance, and privileged-access controls support Zero Trust: verify each request, grant only the needed access, and review it over time.'},
                     {
-                        t: 'card', h: 'Microsoft Entra family', x: [{
-                            t: 'table', h: ['Capability', 'Purpose'], r: [
-                                ['Entra ID', 'Central directory: authentication, SSO, groups and roles, app integration'],
-                                ['Conditional Access', 'Dynamic, risk-based access policies (MFA, device compliance, geography)'],
-                                ['Identity Secure Score', 'Tracks identity posture; prioritised recommendations; benchmarking'],
-                                ['Privileged Identity Management (PIM)', 'Just-in-time privileged access to Entra and Azure roles'],
-                                ['Entra ID Governance', 'Identity lifecycle, entitlement management, access reviews'],
-                                ['Entra ID Protection', 'ML detection of compromised accounts and risky sign-ins; automated remediation'],
-                                ['Entra Verified ID', 'Decentralised identity: issue, present, verify digital credentials'],
-                                ['Entra Permissions Management', 'Visibility and right-sizing of permissions across Azure, AWS, Google Cloud'],
-                                ['Entra Internet Access and Private Access', 'Zero Trust replacements for VPN and proxy']]
-                        }]
+                        t: 'card', h: 'Microsoft Entra capability map', x: [
+                            {t: 'table', h: ['Capability', 'How it supports identity and access'], r: [
+                                ['Microsoft Entra ID', 'Directory, authentication, SSO, groups, roles, and application integration.'],
+                                ['Conditional Access', 'Evaluates sign-in context and applies access requirements or restrictions.'],
+                                ['Identity Secure Score', 'Tracks identity-security recommendations and improvement actions.'],
+                                ['Privileged Identity Management (PIM)', 'Provides time-limited, controlled activation of privileged roles.'],
+                                ['Entra ID Governance and Identity Protection', 'Support identity lifecycle, access reviews, entitlement workflows, and risk-based protection.'],
+                                ['Verified ID', 'Supports issuing and verifying digital identity credentials.'],
+                                ['Entra Permissions Management (retired)', 'Older material uses this name for multicloud permissions visibility; Microsoft announced its retirement in 2025.'],
+                                ['Global Secure Access', 'Supports Zero Trust access to internet and private resources; verify current packaging and licensing.']
+                            ]},
+                            {t: 'note', x: 'This unit focuses on <b>Conditional Access</b>, <b>Identity Secure Score</b>, and <b>PIM</b>. The wider Entra portfolio has separate licensing and configuration requirements; verify current availability in your tenant.'}
+                        ]
                     },
                     {
                         t: 'card', h: 'Conditional Access', x: [
-                            {t: 'p', x: 'Policy engine that evaluates signals in real time to grant or restrict access.'},
-                            {t: 'ul', x: ['<b>Signals:</b> user and sign-in risk (low, medium, high), device state (Intune compliance), application sensitivity, location and IP, session context (Defender for Cloud Apps).']},
-                            {t: 'h4', x: 'Common policies'},
-                            {t: 'ul', x: ['Require MFA for external access.', 'Block access from unmanaged devices (SharePoint, OneDrive need Intune-compliant device).', 'Require risk mitigation for high-risk users (block or MFA).', 'Enforce Terms of Use acceptance.', 'Restrict guests to specific apps (Teams or one SharePoint site).', '<b>Block legacy authentication</b> (POP3, IMAP, SMTP) to stop brute force and password spray.', 'Apply session controls with Defender for Cloud Apps (monitor, block downloads, watermark).']},
-                            {t: 'note', x: 'Use the <b>What If</b> tool in the Entra admin center to simulate policy impact before deployment. Example scenario: Windows 365 Cloud PC requires MFA every sign-in, compliant Intune device, approved regions and low user risk.'}]
+                            {t: 'p', x: 'Conditional Access evaluates signals during a sign-in and applies the policy outcome configured for that request. A policy typically identifies <b>who or what</b> it applies to, <b>which app or action</b> is involved, <b>which conditions</b> matter, and <b>what access control</b> to require or deny.'},
+                            {t: 'table', h: ['Signal or condition', 'Example use'], r: [
+                                ['User, group, or workload identity', 'Apply stronger controls to administrators or a defined user population.'],
+                                ['Application or user action', 'Protect a sensitive application or administrative action.'],
+                                ['Sign-in or user risk', 'Require remediation or block a request that Identity Protection identifies as risky.'],
+                                ['Device state', 'Require a supported, Intune-compliant device for selected resources.'],
+                                ['Location or network', 'Apply different requirements by country, IP range, or named location.'],
+                                ['Session context', 'Use supported Defender for Cloud Apps controls to monitor or limit actions such as downloads.']
+                            ]},
+                            {t: 'h4', x: 'Common policy patterns'},
+                            {t: 'ul', x: [
+                                'Require MFA or a stronger authentication method for selected users, applications, or risk conditions.',
+                                'Require a compliant device for access to sensitive SharePoint or OneDrive content; choose a different, deliberately limited experience for unmanaged devices where supported.',
+                                'Block legacy authentication clients that cannot satisfy modern authentication requirements.',
+                                'Restrict guest access to the applications and resources external collaborators need, and require acceptance of applicable terms of use.',
+                                'Use sign-in or user risk policies to require remediation or block access; do not treat a familiar location as a substitute for identity and device checks.'
+                            ]},
+                            {t: 'note', x: 'Before enabling a policy broadly, review its included and excluded users, target apps, conditions, and grant/session controls. Use the Entra <b>What If</b> tool and a pilot group, monitor sign-in logs, and maintain carefully controlled emergency-access procedures to reduce lockout risk.'}
+                        ]
                     },
-                    {t: 'card', h: 'Identity Secure Score', x: [{t: 'ul', x: ['<b>Security recommendations:</b> curated, each worth points (enforce MFA, remove stale accounts, block legacy protocols, configure Conditional Access).', '<b>Improvement actions:</b> step-by-step tasks linked to recommendations.', '<b>Action statuses:</b> Completed, Planned, Resolved via Third Party, Risk Accepted.', '<b>Benchmarking</b> against similar organisations by industry, region or size.', 'Example: 30% MFA registration, 100+ inactive accounts, legacy auth allowed; fixing them raised the score 40 points and the trend graph proved progress to auditors.']}]},
+                    {
+                        t: 'card', h: 'Identity Secure Score', x: [
+                            {t: 'p', x: 'Identity Secure Score summarizes selected identity-security recommendations and helps teams organize improvement work. Each action contributes to a score when completed or assigned an applicable status. Use it to track posture and prioritize changes—not as proof of compliance or a guarantee that the tenant is secure.'},
+                            {t: 'ul', x: [
+                                '<b>Recommendations and improvement actions:</b> review the risk addressed, implementation guidance, prerequisites, and potential effect on users before making a change. Examples include strengthening MFA coverage, removing unused accounts after checking dependencies, and blocking legacy authentication.',
+                                '<b>Action statuses:</b> record whether an action is completed, planned, mitigated by a third-party control, or accepted as a risk, using the statuses available in the portal.',
+                                '<b>Trends and comparisons:</b> use score history and any available peer benchmarks to communicate progress and identify areas for investigation. Comparisons are context, not a substitute for assessing your own risks.'
+                            ]},
+                            {t: 'p', x: '<b>Example:</b> a review finds that many users have not registered an approved MFA method and that some accounts appear inactive. Confirm account ownership and dependencies, plan user registration and cleanup, then track the recommendations and remaining exceptions over time.'}
+                        ]
+                    },
                     {
                         t: 'card', h: 'Privileged Identity Management (PIM)', x: [
-                            {t: 'p', x: 'Just-in-time access to sensitive roles instead of permanent admin rights. Reduces the attack surface by limiting time and scope of elevated access.'},
-                            {t: 'ul', x: ['<b>Time-bound activation</b> (e.g. Security Administrator for two hours).', '<b>MFA and business justification</b> on activation.', '<b>Approval workflows</b> (team lead or manager approves).', '<b>Access reviews and expiration</b> (e.g. re-approve after 30 days); prevents privilege creep.', '<b>Audit logs and alerts</b> in Entra admin center and Microsoft Sentinel; alert on Global Administrator activation.']},
-                            {t: 'h4', x: 'Example flow'},
-                            {t: 'ul', x: ['Engineer is <b>eligible</b> for Network Contributor.', 'Requests activation for 4 hours: MFA plus justification.', 'Team lead approves.', 'Access works for the window, then revokes automatically.', 'Logged and reviewed at quarterly access review (supports ISO 27001).']}]
-                    }
+                            {t: 'p', x: 'PIM reduces standing access by separating being <b>eligible</b> for a privileged role from having that role <b>active</b>. An eligible administrator activates only the role needed, for a defined period, and only after satisfying the organization’s configured requirements.'},
+                            {t: 'ul', x: [
+                                '<b>Activation controls:</b> a role can require MFA, a reason, a ticket or other justification, and approval from designated reviewers.',
+                                '<b>Time limits:</b> activation expires automatically at the end of its allowed window. Assignments themselves can also have expiration or review requirements.',
+                                '<b>Access reviews:</b> confirm that users still need eligible or active role assignments and remove those that are no longer justified.',
+                                '<b>Audit and alerts:</b> review activation, approval, and role-change records; use available alerts and monitoring for sensitive events.'
+                            ]},
+                            {t: 'h4', x: 'Example activation flow'},
+                            {t: 'ol', x: [
+                                'An engineer is eligible for a narrowly scoped Azure role but does not hold it permanently.',
+                                'For a planned network change, the engineer requests activation for a short window and provides the required justification and MFA.',
+                                'If approval is configured, the designated approver reviews the request before activation.',
+                                'The engineer performs the approved work; the role expires automatically, and the activation remains available for audit and review.'
+                            ]},
+                            {t: 'note', x: 'Use the narrowest role and scope that can complete the task. Avoid elevating to Global Administrator when a service-specific or resource-scoped role is sufficient.'}
+                        ]
+                    },
+                    {
+                        t: 'card', h: 'How the controls work together', x: [
+                            {t: 'p', x: 'A team can use Secure Score to spot a gap in its identity controls, then plan and pilot a Conditional Access policy requiring a compliant device and MFA for a sensitive application. Administrators who maintain that policy can be eligible for a scoped role through PIM and activate it only for the change window.'},
+                            {t: 'ul', x: [
+                                'Conditional Access evaluates the context of each sign-in and applies the configured access controls.',
+                                'Identity Secure Score helps prioritize and report posture improvements.',
+                                'PIM limits when privileged changes can be made and records the activation.',
+                                'Sign-in, audit, and access-review data help confirm that the controls remain appropriate.'
+                            ]},
+                            {t: 'note', x: 'Validate the intended policy effect, protect emergency access, communicate user impact, and monitor after rollout. Product capabilities and licensing vary by tenant.'}
+                        ]
+                    },
+                    {t: 'note', x: 'Source: <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/7-explore-identity-access-management" target="_blank" rel="noopener noreferrer">Explore identity and access management in Microsoft Entra</a> on Microsoft Learn.'}
                 ]
             },
 
@@ -1809,9 +2043,10 @@
         }
 
         main {
-            width: auto;
-            max-width: none;
-            margin-left: 252px;
+            width: min(1080px, calc(100% - 252px));
+            max-width: 1080px;
+            margin-left: max(252px, calc(50% - 414px));
+            margin-right: auto;
             padding: 100px clamp(22px, 3vw, 48px) 72px
         }
 
@@ -1835,7 +2070,9 @@
 
             main {
                 width: auto;
+                max-width: none;
                 margin-left: 0;
+                margin-right: 0;
                 padding: 90px clamp(18px, 4vw, 32px) 56px
             }
         }
