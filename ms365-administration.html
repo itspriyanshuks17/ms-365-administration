@@ -1039,102 +1039,279 @@
                     {
                         t: 'card', h: 'Layered architecture', x: [{
                             t: 'table', h: ['Layer', 'Contents'], r: [
-                                ['Identity', 'Microsoft Entra ID (formerly Azure Active Directory): authentication, Conditional Access, identity protection'],
-                                ['Service', 'Exchange, Teams, SharePoint, OneDrive, Copilot'],
-                                ['Data', '<b>Microsoft Graph</b> (RESTful API) connects data across services; powers Copilot context'],
-                                ['Intelligence', 'Copilot and AI agents using data and signals across Microsoft 365'],
-                                ['Security and compliance', 'DLP, eDiscovery, retention, auditing (Purview, Defender, Secure Score)']]
+                                ['Identity', 'Microsoft Entra ID authenticates users and workloads, evaluates access, and provides identity protection'],
+                                ['Services', 'Exchange Online, Teams, SharePoint Online, OneDrive, and Microsoft 365 Copilot'],
+                                ['Data', '<b>Microsoft Graph</b> provides a unified API for accessing data and relationships across Microsoft 365 services'],
+                                ['Intelligence', 'Copilot and agents use permitted organizational context to assist users and automate work'],
+                                ['Security and compliance', 'Purview, Defender, access controls, auditing, and posture recommendations apply across the platform']]
                         },
-                        {t: 'p', x: 'Example impact: a Conditional Access change in Entra ID affects Teams, SharePoint and Exchange at once; Purview DLP applies across email, chat and files. Microsoft <b>Entra</b> is the broader platform: Entra ID, Permissions Management, Verified ID.'}]
+                        {t: 'p', x: 'These layers work together rather than as isolated products. For example, an Entra Conditional Access policy can affect sign-ins to Teams, SharePoint, and Exchange, while a Purview DLP policy can apply to supported email, chat, and file-sharing activities.'},
+                        {t: 'p', x: 'The overview below shows how Entra connects different identity types to cloud and on-premises resources through access policies and shared security capabilities.'},
+                        {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/introduction-microsoft-365-core-services-admin-control/media/microsoft-entra-overview.png', alt: 'Microsoft Entra connects human, workload, customer, partner, and device identities with data, SaaS, cloud, and on-premises resources through granular access policies.', caption: 'Microsoft Entra provides secure access across identities and resources.', source: 'https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/2-explore-microsoft-365-ecosystem'}]
                     },
-                    {t: 'card', h: 'Domain names', x: [{t: 'ul', x: ['Default domain: <code>contoso.onmicrosoft.com</code>; most organisations add and verify a <b>custom domain</b> (contoso.com).', 'Verification of ownership is via <b>DNS records</b>; then configure Exchange, SharePoint, Teams to use it.', 'Multiple domains in one tenant supported (brands, subsidiaries, regions); security and compliance features respect domain boundaries.']}]},
+                    {t: 'card', h: 'Identity and access across services', x: [
+                        {t: 'p', x: '<b>Microsoft Entra ID</b> is the tenant identity provider for Microsoft 365. It authenticates people and workloads, supports single sign-on, and supplies identity and sign-in signals to services and access policies.'},
+                        {t: 'ul', x: [
+                            '<b>Authentication</b> verifies the identity presenting a sign-in. <b>Authorization</b> determines what that identity may do after sign-in; a successful sign-in does not grant access to every resource.',
+                            '<b>Conditional Access</b> evaluates context such as user, application, device compliance, location, and sign-in risk. A policy can allow access, require a control such as MFA, or block the request.',
+                            '<b>Identity protection and governance</b> help identify risky sign-ins and keep assignments appropriate through reviews and time-limited access where configured.',
+                            'Entra supports more than employee accounts: the diagram includes workload identities, customers, partners, and devices. Apply the identity type and policy appropriate to each scenario.'
+                        ]},
+                        {t: 'note', x: 'Microsoft Entra is a broader identity and access product family. Microsoft Entra Permissions Management was retired in 2025; do not treat it as a currently available service.'}
+                    ]},
+                    {t: 'card', h: 'Domain names and tenant identity', x: [
+                        {t: 'p', x: 'A Microsoft 365 tenant starts with a Microsoft-provided domain such as <code>contoso.onmicrosoft.com</code>. Organizations commonly add a verified custom domain such as <code>contoso.com</code> so sign-in names and email addresses match their public identity.'},
+                        {t: 'ul', x: [
+                            'Prove ownership by adding the DNS record Microsoft requests. After verification, configure the needed Microsoft 365 services and assign the domain to users, groups, and mail-enabled objects.',
+                            'A tenant can contain multiple verified domains for brands, subsidiaries, or regions. Plan which domain is primary and how names and email addresses should be assigned.',
+                            'A domain name identifies an organization; it is not, by itself, an access-control boundary. Use Entra permissions, Conditional Access, sharing controls, and workload policies to govern access.'
+                        ]}
+                    ]},
                     {
                         t: 'card', h: 'Core services', x: [{
                             t: 'table', h: ['Service', 'Key points'], r: [
-                                ['Exchange Online', 'Cloud email and calendar. Object types: <b>user mailboxes</b>, <b>shared mailboxes</b>, <b>distribution lists</b>. Transport (mail flow) rules; hybrid with on-premises; built-in anti-malware, anti-spam, DLP'],
-                                ['Microsoft Teams', 'Collaboration hub: chat, meetings, calls, apps. Built on <b>Microsoft 365 Groups and SharePoint</b>: every team provisions a SharePoint site and an Exchange group mailbox. Channels with threaded conversations, files, tabs. Policies via Teams admin center or PowerShell; assign individually, in bulk, by policy package or group'],
-                                ['SharePoint Online', 'Content management and intranet. <b>Communication sites</b> (broadcast) and <b>team sites</b> (linked to Microsoft 365 Groups). Document libraries with versioning, metadata, co-authoring; lists with Power Automate and Power Apps; folders'],
-                                ['OneDrive', 'Personal storage, typically 1 TB per user. Sync client; <b>Known Folder Move (KFM)</b> redirects Desktop, Documents, Pictures to OneDrive. Sharing links with view/edit, expiry, password; version history'],
-                                ['Copilot and agents', 'AI assistant using LLMs and organisational data: contextual assistance, content generation, workflow automation, personalised insights via Graph. Agents automate tasks, personalise help, converse in natural language; custom agents built in <b>Copilot Studio</b>']]
+                                ['Exchange Online', 'Cloud email and calendaring; user and shared mailboxes, distribution groups, mail-flow rules, anti-malware and anti-spam protections, and hybrid deployment options'],
+                                ['Microsoft Teams', 'Chat, meetings, calling, channels, and apps; teams connect Microsoft 365 Groups with SharePoint content and Exchange group resources'],
+                                ['SharePoint Online', 'Organizational content management and intranet; team and communication sites, document libraries, lists, metadata, versioning, and co-authoring'],
+                                ['OneDrive', 'A user’s work-file storage and sync experience; sharing, version history, and Known Folder Move for supported Windows folders'],
+                                ['Copilot and agents', 'AI-assisted work using the user’s permitted organizational context; agents can assist with specialized tasks and workflows']]
                         }]
                     },
-                    {t: 'card', h: 'Copilot as the Intelligence Layer engine', x: [{t: 'ul', x: ['Connects signals through Microsoft Graph to understand intent, relationships and workflow patterns.', 'Graph respects RBAC, sensitivity labels and Conditional Access, so Copilot only returns data the user is authorised to see.', 'Functions: contextual intelligence, cross-service automation (extract action items from Teams meeting, create Planner tasks, notify via Outlook), personalised recommendations, conversational interaction, extensibility (Copilot Studio), governance and control by IT admins.']}]},
-                    {t: 'card', h: 'Security and compliance', x: [{t: 'ul', x: ['Zero Trust: access based on identity, device health, location, behaviour; Conditional Access for MFA, risky-location blocking, compliant devices.', 'Defender XDR (incl. Defender for Office 365) against phishing, malware, BEC.', 'Purview: sensitivity labels (encryption, watermarking, access restrictions), DLP (card numbers, health records), eDiscovery, audit logs, retention.', 'Copilot respects permissions, applies DLP and labels, and logs interactions for audit.']}]}
+                    {t: 'card', h: 'Exchange Online: messaging and mail flow', x: [
+                        {t: 'ul', x: [
+                            '<b>User mailbox:</b> an individual’s email, calendar, and contacts. <b>Shared mailbox:</b> a common address that delegated team members can manage. <b>Distribution group:</b> sends a message to its membership; it is not a shared mailbox.',
+                            '<b>Mail-flow rules</b> (transport rules) evaluate message properties or content and can apply configured actions, such as adding a disclaimer, redirecting, rejecting, or protecting a message. Coordinate these with Purview DLP when the policy concerns sensitive content.',
+                            'Built-in Exchange Online Protection capabilities help filter spam and malware. Additional Defender for Office 365 capabilities depend on licensing and configuration.',
+                            'Hybrid Exchange deployments can keep some mailboxes on-premises while others are hosted online; mail flow and recipient management must be planned across both environments.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Teams: collaboration built on Microsoft 365 services', x: [
+                        {t: 'p', x: 'Teams brings together persistent chat, meetings, calling, and apps. A team is associated with a Microsoft 365 group and connected resources, including a SharePoint site for files and an Exchange group mailbox and calendar.'},
+                        {t: 'ul', x: [
+                            'Channels organize conversations around a project or topic. Tabs can surface tools such as Planner or OneNote, while channel conversations provide a persistent collaboration history.',
+                            'Files in standard channels are stored in the team’s SharePoint site. Troubleshooting access can therefore require checking both Teams membership and SharePoint permissions.',
+                            'Admins manage meeting, messaging, app, and collaboration policies in the Teams admin center or with PowerShell. Assign policies individually, in bulk, or through supported group and policy-package workflows.',
+                            'Use the least-privileged administrative role that covers the task; a Teams administrator does not need Global Administrator for routine Teams policy work.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'SharePoint Online and OneDrive: content and files', x: [
+                        {t: 'h4', x: 'SharePoint Online'},
+                        {t: 'ul', x: [
+                            '<b>Communication sites</b> publish information broadly; <b>team sites</b> support collaboration and can be connected to a Microsoft 365 group.',
+                            'Document libraries support version history, metadata, content organization, and co-authoring. Lists store structured information and can be extended with Power Apps forms or Power Automate workflows.',
+                            'Folders provide hierarchy, but consistent metadata and clear permissions can make content easier to find and govern. Review inheritance and unique permissions when troubleshooting access.'
+                        ]},
+                        {t: 'h4', x: 'OneDrive'},
+                        {t: 'ul', x: [
+                            'OneDrive is primarily each user’s work-file storage, with a sync client for online and offline access. Available storage depends on the subscription and tenant configuration.',
+                            '<b>Known Folder Move</b> can redirect supported Windows folders such as Desktop, Documents, and Pictures to OneDrive so their contents sync and are available across devices.',
+                            'Sharing links can be configured for view or edit access and, where allowed, with expiration or a password. Version history can help recover earlier file versions; administrators govern organization-wide sharing settings.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Copilot and agents across the ecosystem', x: [
+                        {t: 'p', x: 'Microsoft 365 Copilot appears within apps such as Word, Outlook, Teams, and Excel, and also acts as an intelligence experience across services. Microsoft Graph provides a unified way for Microsoft 365 solutions to work with organizational data and relationships, subject to the requesting user’s permissions and applicable controls.'},
+                        {t: 'ul', x: [
+                            '<b>Contextual assistance:</b> summarize meetings, find relevant work information, or help draft content using the context available to the user.',
+                            '<b>Content and workflow support:</b> create or refine documents, presentations, and messages; turn meeting discussions into proposed actions or follow-up work.',
+                            '<b>Agents:</b> specialized assistants can answer questions or carry out task-oriented workflows. Custom agents can be built with Copilot Studio and connected to approved organizational sources and processes.',
+                            'Admins should govern data access, app availability, licensing, and responsible use. Copilot does not repair broad permissions: review existing SharePoint, OneDrive, and group access to reduce oversharing before enabling broad AI experiences.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Security and compliance span the services', x: [{t: 'ul', x: [
+                        '<b>Microsoft Entra:</b> identity, MFA, Conditional Access, and sign-in risk controls help determine who can access a service and under what conditions.',
+                        '<b>Microsoft Defender:</b> protection and investigation capabilities help address threats such as phishing, malware, and business email compromise; exact capabilities depend on product and license.',
+                        '<b>Microsoft Purview:</b> sensitivity labels classify and can protect information; DLP policies can detect sensitive content and apply configured actions; retention, audit, and eDiscovery capabilities support governance and investigations.',
+                        '<b>Microsoft Secure Score</b> provides security posture recommendations to help prioritize improvements. Treat it as a planning signal, not a guarantee of security.',
+                        'Security controls are complementary: permissions decide who can access content, labels and DLP govern handling, and monitoring supports investigation and response.'
+                    ]}]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/2-explore-microsoft-365-ecosystem" target="_blank" rel="noopener noreferrer">Explore the Microsoft 365 ecosystem and core service components</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm2u3', group: 'Module 2: Core services and admin controls', title: 'Unit 3: Microsoft 365 admin center and key admin tools', blocks: [
-                    {t: 'card', h: 'The admin center', x: [{t: 'ul', x: ['Web portal at <code>admin.microsoft.com</code>; unified tenant management; <b>role-aware</b> (what you see depends on your roles).', 'Dashboard: user activity, licence usage, service health, recommended actions.', 'Navigation categories: Users, Devices, Roles, Billing, Reports, Settings.', 'Links out to specialised portals: Exchange admin center (EAC), Teams admin center, SharePoint admin center.']}]},
-                    {t: 'card', h: 'User and licence management', x: [{t: 'ul', x: ['Licence type determines features: <b>E3</b> = Exchange, SharePoint, Teams core productivity; <b>E5</b> adds Defender for Office 365, eDiscovery, compliance analytics.', '<b>Users &gt; Active users:</b> create users (manual or bulk import), assign or remove licences, reset passwords, configure MFA, set location, department, job title.', '<b>Billing &gt; Licenses:</b> view subscriptions, assign, purchase.', '<b>Group-based licensing:</b> auto-provisions licences to group members. Limits: maximum <b>20 groups</b> per assignment, <b>no nested groups</b>; each user needs a <b>location</b> set.', 'Example: new remote employee gets E3, MFA enabled, added to Remote Workers security group, Conditional Access applied by group.']}]},
-                    {
-                        t: 'card', h: 'Service management portals', x: [{
-                            t: 'table', h: ['Portal', 'Typical tasks'], r: [
-                                ['Exchange admin center (EAC)', 'Mailboxes (user, shared, resource); mail flow rules, connectors, accepted domains; retention policies, litigation hold'],
-                                ['Teams admin center', 'Teams and channels; meeting policies, messaging, app permissions; call quality and usage analytics'],
-                                ['SharePoint admin center', 'Site collections, storage quotas; sharing policies and access controls; activity and usage. <b>OneDrive settings are managed here</b> (sync, sharing, storage, retention, device access)']]
-                        },
-                        {t: 'note', x: 'Troubleshooting file sharing in Teams may need both Teams and SharePoint settings, because Teams files live in SharePoint.'}]
-                    },
-                    {t: 'card', h: 'Configuration tasks', x: [{t: 'ul', x: ['<b>Org Settings:</b> domains and DNS records, vanity domains, data residency, external sharing, collaboration boundaries; multitenant role, calendar sharing and collaboration settings.', '<b>Organisation profile:</b> company name, logo, contact info, branding.', '<b>Security defaults:</b> MFA for all, block legacy authentication, baseline policies.', '<b>Email signatures and disclaimers:</b> Exchange transport rules.', '<b>External sharing:</b> allow or restrict guest access, require authentication, set expiry; e.g. allow for projects, restrict for Finance and Legal.']}]},
-                    {t: 'card', h: 'Monitoring', x: [{t: 'ul', x: ['<b>Service Health dashboard:</b> real-time incidents, advisories, planned maintenance with resolution timelines; subscribe to email alerts.', '<b>Usage reports:</b> adoption and engagement across Exchange, Teams, SharePoint, OneDrive (active users, storage, collaboration).', '<b>Message Center:</b> upcoming features, deprecations, configuration recommendations.']}]},
-                    {
-                        t: 'card', h: 'PowerShell and automation', x: [{
-                            t: 'table', h: ['Module', 'Use'], r: [
-                                ['Exchange Online PowerShell', 'Mailboxes, transport rules, compliance settings'],
-                                ['Teams PowerShell Module', 'Policies, teams, provisioning'],
-                                ['SharePoint Online Management Shell', 'Sites, storage, sharing'],
-                                ['Microsoft Graph PowerShell SDK', 'Unified API access across services']]
-                        },
-                        {t: 'p', x: 'Enables bulk operations, scheduled scripts (e.g. disable mailboxes inactive 90 days, which also saves licences), and integration with other systems.'},
-                        {t: 'note', x: '<b>Outage scenario:</b> users report email problems; check Service Health (Exchange Online incident), subscribe to updates, notify users via Teams, watch Message Center, verify mail flow with Exchange PowerShell, send a follow-up and update documentation once resolved.'}]
-                    }
+                    {t: 'p', x: 'The Microsoft 365 admin center is the role-aware starting point for common tenant administration: users, licenses, settings, reports, and service health. Use it for tenant-wide tasks, then open a workload-specific admin center when a setting requires deeper control.'},
+                    {t: 'card', h: 'Navigate the role-aware admin center', x: [
+                        {t: 'p', x: 'Open <code>admin.microsoft.com</code> and sign in with an administrator account. The portal adapts to assigned roles: administrators see the tasks and data permitted by their roles, so two admins may have different navigation and actions.'},
+                        {t: 'ul', x: [
+                            'The home dashboard highlights common actions, user and license information, service health, and recommended actions. Tiles and navigation can change as Microsoft updates the portal.',
+                            'The navigation organizes work into areas such as <b>Users</b>, <b>Devices</b>, <b>Teams &amp; groups</b>, <b>Roles</b>, <b>Billing</b>, <b>Reports</b>, <b>Health</b>, <b>Settings</b>, and <b>Setup</b>. Under Users, common tasks include active-user, guest, and contact management. Use search or navigation to locate the relevant task.',
+                            'The main admin center is an entry point, not the only control plane. Exchange, Teams, SharePoint, Security, and Purview each have workload-specific portals and role requirements.',
+                            'Follow least privilege: assign a narrow administrative role for the job and use Global Administrator only when the task truly requires it.'
+                        ]},
+                        {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/introduction-microsoft-365-core-services-admin-control/media/microsoft-365-admin-center.png', alt: 'Microsoft 365 admin center home page showing the left navigation, common actions, organization dashboard, and admin center layout.', caption: 'The Microsoft 365 admin center brings common tenant tasks and service links together.', source: 'https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/3-explore-microsoft-365-admin-center'}
+                    ]},
+                    {t: 'card', h: 'User lifecycle and license management', x: [
+                        {t: 'h4', x: 'Manage user accounts'},
+                        {t: 'ul', x: [
+                            '<b>Users &gt; Active users</b> is a common place to create accounts individually or by bulk import, update contact and profile details, reset passwords, configure or manage MFA, and assign or remove licenses.',
+                            'Keep attributes such as usage location, department, and job title accurate. Usage location is required for license assignment and some service availability decisions.',
+                            'Use <b>Microsoft 365 groups</b> for shared collaboration resources, <b>security groups</b> to scope access or policies, and <b>distribution groups</b> to address email to a set of recipients. Choose the group type that matches the task.',
+                            'Review guest accounts and remove or expire access when a person leaves or a project ends; avoid leaving accounts or group memberships without an owner.'
+                        ]},
+                        {t: 'h4', x: 'Choose and assign licenses'},
+                        {t: 'ul', x: [
+                            'A license determines which services and features are available. Microsoft 365 E3 commonly includes core productivity services such as Exchange Online, SharePoint, and Teams; E5 or add-on licenses can provide additional capabilities such as Defender for Office 365, eDiscovery, and compliance analytics. Exact entitlements depend on the SKU and service plans assigned.',
+                            '<b>Billing &gt; Licenses</b> lets administrators review subscriptions and available quantities, assign licenses, and purchase more when authorized.',
+                            '<b>Group-based licensing</b> applies selected licenses to group members and can simplify joiner/mover/leaver workflows. The training describes a maximum of 20 groups per assignment, no nested group evaluation, and a required user usage location; verify current limits and prerequisites in Microsoft documentation.',
+                            '<b>Example onboarding:</b> create the account, set location and job attributes, assign the appropriate license, enable or require MFA according to policy, add the user to the Remote Workers security group, and confirm the intended Conditional Access policy applies. Verify the user can reach the expected Exchange, Teams, OneDrive, and SharePoint services.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Choose the right service admin center', x: [
+                        {t: 'table', h: ['Portal', 'Common responsibilities'], r: [
+                            ['Exchange admin center (EAC)', 'Manage user, shared, and resource mailboxes; mail-flow rules; connectors and accepted domains; retention and hold settings.'],
+                            ['Teams admin center', 'Manage teams and channels, meeting and messaging policies, apps, calling, and usage or call-quality reports.'],
+                            ['SharePoint admin center', 'Manage site collections, storage quotas, sharing policies, access controls, and usage. OneDrive tenant settings for sync, sharing, storage, retention, and device access are managed here.'],
+                            ['Microsoft Entra admin center', 'Manage identities, directory roles, Conditional Access, sign-in diagnostics, and identity governance.'],
+                            ['Microsoft Purview portal', 'Manage data protection, retention, audit, eDiscovery, and compliance workflows.']
+                        ]},
+                        {t: 'p', x: 'You can often open these portals from links in the Microsoft 365 admin center. Use the portal that owns the setting, and confirm your assigned role allows the change.'},
+                        {t: 'note', x: '<b>Troubleshooting example:</b> if a user cannot open a file from a Teams channel, check team membership and channel context, then verify the SharePoint site or library permissions and sharing settings. Teams files are stored in SharePoint.'}
+                    ]},
+                    {t: 'card', h: 'Organization settings, security, and sharing', x: [
+                        {t: 'ul', x: [
+                            '<b>Organization profile:</b> maintain the organization name, logo, and contact information. Branding appears in supported experiences such as Outlook and Teams.',
+                            '<b>Org settings:</b> review domains and DNS, vanity domains, data residency options, external sharing, and collaboration boundaries across services such as Teams and SharePoint. Multitenant organizations may also manage tenant roles, calendar sharing, and cross-tenant collaboration settings.',
+                            '<b>Security defaults:</b> provide a predefined baseline for modern authentication, MFA requirements, blocking legacy authentication, and related identity protections. They are not a granular replacement for Conditional Access; plan the tenant design before enabling or changing them.',
+                            '<b>External sharing:</b> set organization-wide and site-level rules for SharePoint and OneDrive. Require authenticated guests where appropriate, limit link types, and use expiration settings; a site cannot be more permissive than the organization-level boundary. For example, allow authenticated project collaboration while applying tighter restrictions to Finance or Legal sites.',
+                            '<b>Email disclaimers and signatures:</b> use Exchange mail-flow rules when an organization needs centrally applied message text; test rules against representative mail before broad rollout.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Monitor service health, usage, and changes', x: [
+                        {t: 'table', h: ['Tool', 'What it answers'], r: [
+                            ['Service Health', 'Is Microsoft reporting an incident, advisory, or planned maintenance that affects a workload? Review its description, impact, resolution timeline, and status updates, then subscribe to relevant notifications.'],
+                            ['Usage reports', 'How are services being adopted? Review active users, storage consumption, and collaboration activity across Exchange, Teams, SharePoint, and OneDrive.'],
+                            ['Message Center', 'What changes, new features, deprecations, or configuration recommendations are upcoming? Review changes early and plan communications or configuration updates.'],
+                            ['Sign-in and audit logs', 'Is a problem tied to a sign-in or administrative change? Use the appropriate Entra or Purview logs for detailed investigation; Service Health does not replace tenant-level diagnostics.']
+                        ]},
+                        {t: 'p', x: 'Service Health is the first check for a suspected Microsoft-side outage. Subscribe to email alerts for relevant services. If no incident explains a symptom such as a spike in failed sign-ins from one region, compare affected users and inspect Entra sign-in reports and Conditional Access results for a tenant-side cause before changing policy.'}
+                    ]},
+                    {t: 'card', h: 'PowerShell and Microsoft Graph automation', x: [
+                        {t: 'table', h: ['Tooling', 'Typical use'], r: [
+                            ['Exchange Online PowerShell', 'Mailbox administration, mail-flow configuration, and Exchange reporting.'],
+                            ['Microsoft Teams PowerShell', 'Teams, policies, and supported provisioning or reporting tasks.'],
+                            ['SharePoint Online Management Shell', 'SharePoint sites, storage, and tenant or site sharing settings.'],
+                            ['Microsoft Graph PowerShell SDK', 'Scriptable access to Microsoft Graph resources across supported Microsoft 365 services.']
+                        ]},
+                        {t: 'ul', x: [
+                            'Automation is useful for repeatable bulk changes, scheduled compliance reports, onboarding, provisioning, and integration with other systems. Choose the supported module or API for the resource being managed.',
+                            'Use least-privileged permissions, test against a small pilot or test group, review the target set before applying changes, and log outcomes. Handle errors explicitly rather than assuming a batch succeeded.',
+                            'A scheduled script might identify mailboxes with no activity for 90 days, but treat the result as a review candidate rather than automatically disabling accounts. Define inactivity, ownership, retention, and approval requirements before taking action.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Worked example: respond to an email outage', x: [
+                        {t: 'ol', x: [
+                            'Confirm scope: identify affected users, locations, clients, and whether the issue is sending, receiving, or both.',
+                            'Check Exchange Online in Service Health. If Microsoft reports an incident, review its impact and resolution updates, subscribe to notifications, and share confirmed status with users through an available channel such as Teams.',
+                            'Watch the Message Center for related changes or recommended actions. If there is no matching incident, check recent tenant changes and relevant sign-in or mail-flow diagnostics.',
+                            'When evidence points to a tenant-side mail-flow issue, use Exchange Online PowerShell or the Exchange admin center to verify the relevant configuration; avoid unrelated policy changes during an outage.',
+                            'After service recovers, confirm users can send and receive mail, send a final update, and document the incident, resolution, and follow-up actions.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/3-explore-microsoft-365-admin-center" target="_blank" rel="noopener noreferrer">Explore the Microsoft 365 admin center and key admin tools</a> on Microsoft Learn.'}
                 ]
             },
 
             {
                 id: 'm2u4', group: 'Module 2: Core services and admin controls', title: 'Unit 4: Exchange, Teams, and SharePoint configuration', blocks: [
-                    {
-                        t: 'card', h: 'Exchange Online', x: [
-                            {t: 'h4', x: 'Roles'},
-                            {t: 'ul', x: ['<b>Global administrator:</b> full access, use sparingly.', '<b>Exchange administrator:</b> mailboxes, mail flow, anti-spam.', '<b>Organization Management role group:</b> most Exchange features via EAC or PowerShell.', 'Exchange RBAC roles: <b>Role Management</b> (create and modify role groups), <b>View-Only Organization Management</b> (helpdesk-style). Manage in EAC under Roles &gt; Admin roles.', 'End users get <b>role assignment policies</b> (manage own mailbox settings, own distribution groups, Outlook on the web and mobile), not direct roles.']},
-                            {t: 'h4', x: 'Mailboxes'},
-                            {
-                                t: 'table', h: ['Type', 'Details'], r: [
-                                    ['User mailbox', 'Auto-provisioned when an Exchange Online licence is assigned; default quota (e.g. 50 GB or 100 GB); Plan 2 enables archiving and retention'],
-                                    ['Shared mailbox', 'Common address like support@contoso.com; <b>no licence needed</b> unless accessed on mobile devices; assign permissions, send-as or send-on-behalf'],
-                                    ['Resource mailbox', 'Rooms and equipment; auto accept or decline by availability, booking policies, delegates for manual approval']]
-                            },
-                            {t: 'h4', x: 'Mail flow and policies'},
-                            {t: 'ul', x: ['<b>Transport rules:</b> inspect content, headers, attachments; block, encrypt, redirect, add disclaimers (block executables; encrypt mail containing card numbers using Purview DLP).', '<b>Accepted domains</b> (verify ownership to enable mail flow) and <b>connectors</b> (route to on-premises or non-Microsoft systems; hybrid mail flow).']},
-                            {t: 'h4', x: 'Security and compliance'},
-                            {t: 'ul', x: ['<b>Retention policies:</b> retention tags and policies; e.g. keep deleted mail 30 days.', '<b>Litigation hold:</b> preserves all mailbox content including deleted items and original versions for legal discovery (e.g. CEO mailbox during an investigation).']}]
-                    },
-                    {
-                        t: 'card', h: 'SharePoint Online', x: [
-                            {t: 'ul', x: ['Roles: <b>Global administrator</b>; <b>SharePoint administrator</b> (site collections, permissions, sharing); managed in the SharePoint admin center.', 'End-user access: Microsoft 365 group membership (auto access to site) and site-level roles: Visitor (read), Member (edit), Owner (full control).']},
-                            {t: 'h4', x: 'Site provisioning'},
-                            {t: 'ul', x: ['<b>Team sites:</b> collaboration; linked to Microsoft 365 Groups; provision shared library, group mailbox, calendar.', '<b>Communication sites:</b> broadcast company news, policies, training to wide audience (e.g. HR onboarding).', '<b>Site templates:</b> document centre, project management, knowledge base; configure versioning, metadata.']},
-                            {t: 'h4', x: 'Libraries and lists'},
-                            {t: 'ul', x: ['<b>Libraries:</b> versioning, metadata tagging, content types, real-time co-authoring, approval workflows (e.g. Legal Contracts library).', '<b>Custom lists:</b> structured data (issue tracking, asset inventory); Power Automate triggers alerts.']},
-                            {t: 'h4', x: 'Permissions and sharing'},
-                            {t: 'ul', x: ['Permissions at site, library, folder or item level via SharePoint groups or Entra ID.', '<b>External sharing:</b> guest access per site, authenticated links, expiry; sensitive sites (Finance) can block it.', '<b>Permission inheritance:</b> child objects inherit from the parent container; admins can <b>break inheritance</b> for unique permissions.', 'Sharing links: View or Edit, expiry date, password; e.g. vendor link expires in 7 days, view only.']}]
-                    },
-                    {
-                        t: 'card', h: 'Microsoft Teams', x: [
-                            {t: 'ul', x: ['Roles: <b>Global administrator</b>, <b>Teams administrator</b> (team creation, policies, app integrations), managed in Teams admin center; delegate permissions under Settings &gt; Delegation &gt; Manage Delegates.', 'End users gain chats, channels, SharePoint files, apps and calendars through team membership; no elevated role needed.']},
-                            {t: 'h4', x: 'Teams and channels'},
-                            {t: 'ul', x: ['A team can be created manually or automatically when a Microsoft 365 group is provisioned with team creation; privacy public or private.', 'Channel types: <b>standard</b> (all members), <b>private</b> (selected members), <b>shared</b> (across teams).']},
-                            {t: 'h4', x: 'Policies'},
-                            {
-                                t: 'table', h: ['Policy', 'Controls'], r: [
-                                    ['Meeting policies', 'Recording, transcription, anonymous join (e.g. recording for managers only)'],
-                                    ['Messaging policies', 'Chat features, file sharing, GIFs and stickers, external chat'],
-                                    ['App permissions', 'Approve or block non-Microsoft and custom apps']]
-                            },
-                            {t: 'h4', x: 'Integration and automation'},
-                            {t: 'ul', x: ['<b>Tabs and connectors:</b> pin SharePoint, OneNote, Power BI; connectors pull in Trello or Salesforce updates.', '<b>Bots and workflows:</b> helpdesk bot; Power Automate routes approvals and unresolved issues.']}]
-                    }
+                    {t: 'p', x: 'Configuring Microsoft 365’s core collaboration services—<b>Exchange Online</b>, <b>SharePoint Online</b>, and <b>Microsoft Teams</b>—is essential for secure, efficient, and seamless communication and teamwork. Together, these services form the backbone of modern workplace communication, collaboration, and content management. Initial setup lays the groundwork for scalable operations while enforcing organizational policies, compliance requirements, and user experience standards.'},
+                    {t: 'card', h: 'The three core collaboration services', x: [
+                        {t: 'table', h: ['Service', 'Primary role', 'Core configuration focus'], r: [
+                            ['Exchange Online', 'Enterprise email, calendaring, and mail flow.', 'Provision user/shared/resource mailboxes, configure mail routing (accepted domains, connectors, transport rules), and apply security and compliance policies.'],
+                            ['SharePoint Online', 'Document management, team collaboration, and intranet portals.', 'Provision team and communication sites, configure document libraries and custom lists, and manage permissions and external sharing.'],
+                            ['Microsoft Teams', 'Unified hub for chat, meetings, calls, and app integrations.', 'Plan team structures and channel types (standard, private, shared), enforce meeting/messaging/app policies, and integrate tabs, connectors, bots, and workflows.']
+                        ]},
+                        {t: 'p', x: 'Becoming proficient in setting up these services—creating mailboxes, provisioning SharePoint sites, and configuring Teams policies—ensures the Microsoft 365 environment is robust, compliant, and ready to support evolving organizational needs.'}
+                    ]},
+                    {t: 'card', h: 'Exchange Online configuration', x: [
+                        {t: 'p', x: 'Exchange Online is the enterprise-grade email and calendaring solution at the heart of Microsoft 365. Designed for large-scale deployments, it integrates with <b>Microsoft Entra ID</b> for identity management so access to mailboxes and resources is tightly controlled. Beyond email, Exchange Online enables collaboration through <b>shared calendars</b>, <b>distribution groups</b>, and integration with <b>Outlook</b> and <b>Teams</b>. Administrators can automate mailbox provisioning, delegate access, and monitor usage through the <b>Exchange admin center (EAC)</b> or <b>PowerShell</b>.'},
+                        {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/introduction-microsoft-365-core-services-admin-control/media/exchange-home-page.png', alt: 'Exchange admin center home page showing left navigation (Home, Recipients, Mail flow, Roles, Migration, Reports, Insights, Organization, Public folders, Classic Exchange admin center, Microsoft 365 admin center) and dashboard cards for Training & guide, Inbound messages (2.0k messages by TLS1.0/TLS1.1/TLS1.2/NoTLS), Non-accepted domain (From CORP to O365), and Outbound messages (533 messages).', caption: 'The Exchange admin center (EAC) dashboard surfaces mail-flow telemetry (inbound/outbound TLS breakdown and non-accepted domain traffic from on-premises CORP to O365), admin training, and navigation for recipients, mail flow, roles, migration, reports, and organization settings.', source: 'https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/4-examine-exchange-teams-sharepoint'},
+                        {t: 'h4', x: 'Administrative roles, RBAC, and end-user policies'},
+                        {t: 'ul', x: [
+                            '<b>Global Administrator:</b> Full access across Microsoft 365, including Exchange Online; use sparingly for security.',
+                            '<b>Exchange Administrator:</b> Manages mailboxes, mail flow, and anti-spam policies.',
+                            '<b>Organization Management role group:</b> Grants access to most Exchange Online features through the EAC or PowerShell.',
+                            '<b>Exchange Online RBAC roles:</b> Include <b>Role Management</b> (allows creation and modification of role groups) and <b>View-Only Organization Management</b> (for helpdesk-style read-only access). Admins manage these in the EAC under <b>Roles &gt; Admin roles</b> or through PowerShell.',
+                            '<b>End-user role assignment policies:</b> Everyday business users are not assigned admin roles directly; instead, end-user capabilities are bundled into <b>role assignment policies</b> managed in the EAC. These allow users to manage their own mailbox settings, create and manage distribution groups they own, and access Outlook on the web and mobile apps.'
+                        ]},
+                        {t: 'h4', x: 'Mailbox creation and types'},
+                        {t: 'p', x: 'Mailbox creation is the first and most fundamental step in configuring Exchange Online. Every user who needs email access must have a mailbox.'},
+                        {t: 'table', h: ['Mailbox type', 'Purpose, licensing, and configuration'], r: [
+                            ['User mailbox', 'Automatically provisioned when an Exchange Online license is assigned to a user in the Microsoft 365 admin center. Accessible via Outlook on the web, desktop, and mobile, with a default quota (e.g., 50 GB or 100 GB). Admins can customize language, time zone, and mailbox features. <b>Example:</b> assigning an <b>Exchange Online Plan 2</b> license to a new employee creates a 100-GB mailbox and enables advanced features like archiving and retention.'],
+                            ['Shared mailbox', 'Used when multiple users need access to a common email address (e.g., <code>support@contoso.com</code> or <code>info@contoso.com</code>). <b>Does not require a separate license unless users access it with mobile devices.</b> Admins create it in the EAC, assign permissions, and configure <b>Send As</b> or <b>Send on Behalf</b> rights. <b>Example:</b> a helpdesk team collectively manages incoming support requests for timely responses and accountability.'],
+                            ['Resource mailbox', 'Manages rooms and equipment (conference rooms, projectors, company vehicles). Can be configured to automatically accept or decline meeting requests based on availability, enforce booking policies, and send automated responses. Admins configure scheduling options in the EAC and assign delegates if manual approval is required. <b>Example:</b> <b>“Conference Room A”</b> automatically accepts booking requests directly from Outlook without admin intervention.']
+                        ]},
+                        {t: 'h4', x: 'Mail flow, accepted domains, and connectors'},
+                        {t: 'ul', x: [
+                            '<b>Transport rules (mail flow rules):</b> Inspect email content, headers, and attachments to enforce organizational policies. Rules can block or encrypt sensitive emails, redirect messages, or append disclaimers. <b>Examples:</b> block emails with executable attachments for all users to reduce malware risk; automatically encrypt emails containing credit card numbers using <b>Microsoft Purview DLP</b> policies.',
+                            '<b>Accepted domains:</b> Define the email domains Exchange Online can handle for an organization. Admins add domains in the EAC and <b>verify ownership</b> to enable mail flow (e.g., adding <code>contoso.com</code> lets users send and receive mail with that domain).',
+                            '<b>Connectors:</b> Route email between Exchange Online and on-premises servers or non-Microsoft systems (e.g., enabling <b>hybrid mail flow</b> with an on-premises Exchange server).'
+                        ]},
+                        {t: 'h4', x: 'Security and compliance (retention and legal hold)'},
+                        {t: 'ul', x: [
+                            '<b>Retention policies:</b> Manage the lifecycle of email data by specifying how long messages are retained before deletion. Admins create <b>retention tags and policies</b> in the EAC, assign them to mailboxes, and monitor compliance. <b>Example:</b> retain deleted emails for <b>30 days</b> before permanent deletion so users can recover messages and meet legal requirements.',
+                            '<b>Litigation hold:</b> Preserves all email content in a mailbox—including <b>deleted items and original versions</b>—for legal discovery. Admins enable litigation hold in the EAC, specify <b>hold duration</b>, and monitor mailbox activity. <b>Example:</b> placing the <b>CEO’s mailbox</b> on litigation hold during an internal investigation ensures all relevant communications remain retained and accessible for review.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'SharePoint Online configuration', x: [
+                        {t: 'p', x: 'SharePoint Online is Microsoft 365’s platform for content management, collaboration, and intranet portals. Its flexible architecture supports team sites, communication sites, and custom solutions. It includes <b>versioning</b>, <b>metadata tagging</b>, and <b>real-time co-authoring</b>, integrates with <b>Microsoft Entra ID</b> for granular access control, and uses <b>external sharing policies</b> to balance collaboration with security. It also supports <b>custom lists</b>, <b>Power Automate</b> workflows, and integration with <b>Teams</b> and <b>OneDrive</b>, while admins manage site templates, storage quotas, and site activity.'},
+                        {t: 'image', src: 'https://learn.microsoft.com/en-us/training/wwl/introduction-microsoft-365-core-services-admin-control/media/sharepoint-hub-example.png', alt: 'SharePoint Contoso Home site showing the top hub navigation bar (Contoso, Working at Contoso, News, Marketing, Operations) highlighted in red, site navigation (Home, Documents, Pages, org template, Site contents), site actions (+ Create site, Following, Site access), page controls (+ New, Page details, Analytics, Share), and hero content tiles.', caption: 'A SharePoint hub-style home page (Contoso Home) connects organizational navigation across departments (Working at Contoso, News, Marketing, Operations) with site libraries, pages, analytics, and sharing controls.', source: 'https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/4-examine-exchange-teams-sharepoint'},
+                        {t: 'h4', x: 'Administrative roles and user access'},
+                        {t: 'ul', x: [
+                            '<b>Global Administrator:</b> Full access across Microsoft 365, including SharePoint Online; use sparingly for security.',
+                            '<b>SharePoint Administrator:</b> Manages site collections, permissions, and sharing policies in the <b>SharePoint Admin Center</b>.',
+                            '<b>Microsoft 365 group membership:</b> Everyday users added to a Microsoft 365 group automatically gain access to the associated SharePoint site.',
+                            '<b>Site-level permissions:</b> Configured during site provisioning and library setup using three primary roles: <b>Visitor</b> (read-only access), <b>Member</b> (edit access), and <b>Owner</b> (full control over the site).'
+                        ]},
+                        {t: 'h4', x: 'Site provisioning: types and templates'},
+                        {t: 'table', h: ['Site option', 'Purpose and configuration details'], r: [
+                            ['Team sites', 'Designed for group collaboration and automatically linked to <b>Microsoft 365 Groups</b>. Creating a team site provisions a <b>shared document library, group mailbox, and calendar</b>. Admins customize navigation, add web parts, and configure permissions. <b>Example:</b> the <b>Marketing</b> department’s team site holds a shared library for campaign assets, a planning calendar, and a group mailbox.'],
+                            ['Communication sites', 'Intended for broadcasting information to a wide audience (company news, policies, training materials) with visually rich layouts, customizable pages, and multimedia web parts. <b>Example:</b> the <b>HR</b> department’s communication site hosts onboarding materials, benefits info, and policy documents for all employees.'],
+                            ['Site templates', 'Built-in templates for scenarios such as <b>document centers</b>, <b>project management</b>, or <b>knowledge bases</b>. Admins customize site structure, versioning, metadata, and permissions. <b>Example:</b> deploying a <b>project site template</b> for a cross-functional initiative gives teams a structured space for tasks, documents, and communication.']
+                        ]},
+                        {t: 'h4', x: 'Document libraries and custom lists'},
+                        {t: 'ul', x: [
+                            '<b>Document library configuration:</b> Store files with <b>version history</b>, <b>metadata tagging</b>, <b>real-time co-authoring</b>, <b>content types</b>, and <b>content approval workflows</b>. <b>Example:</b> the Legal department’s <b>Contracts library</b> uses versioning to track changes, metadata fields for <b>contract type</b> and <b>expiration date</b>, and approval workflows for compliance.',
+                            '<b>Custom lists:</b> Structured data storage for <b>issue tracking</b>, <b>asset inventories</b>, or <b>contact management</b>. Admins define columns and formatting, and <b>Power Automate</b> triggers workflows on list activity (e.g., sending notifications or updating records). <b>Example:</b> an <b>asset inventory list</b> with columns for <b>serial number</b>, <b>location</b>, and <b>status</b> sends automatic email alerts when an asset is marked for maintenance or replacement.'
+                        ]},
+                        {t: 'h4', x: 'Permissions, inheritance, and external sharing'},
+                        {t: 'ul', x: [
+                            '<b>Access control:</b> Permissions can be assigned at the <b>site, library, folder, or item level</b> using SharePoint groups or Microsoft Entra ID. <b>Example:</b> all employees have <b>Read</b> access to the HR site, while only HR staff have <b>Edit</b> permissions for sensitive documents.',
+                            '<b>External sharing:</b> Controls how users share outside the organization. Admins can allow <b>guest access</b> for specific sites, <b>require authentication</b> for shared links, and set <b>expiration dates</b>. <b>Example:</b> a partner project site allows guest access, whereas sensitive sites like <b>Finance</b> restrict external sharing entirely.',
+                            '<b>Permission inheritance:</b> By default, SharePoint uses a hierarchical model where folders and documents inherit permissions from their parent library or site. Admins can <b>break inheritance</b> to apply unique permissions at any level (e.g., restricting a single folder inside a library open to all site members).',
+                            '<b>Sharing links:</b> Users can send <b>View</b> or <b>Edit</b> links for documents, folders, or libraries—even externally—without admin help, configured with <b>expiration dates</b> and <b>password protection</b>. <b>Example:</b> share a document with a <b>vendor</b> for review with a <b>7-day expiration</b> and <b>view-only</b> access.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Microsoft Teams configuration', x: [
+                        {t: 'p', x: 'Microsoft Teams is the central hub for teamwork in Microsoft 365, uniting <b>chat, meetings, calls, and app integrations</b> across devices. Built on <b>Microsoft 365 Groups</b>, Teams integrates deeply with <b>SharePoint, Exchange, and OneDrive</b>. Beyond chat and meetings, Teams provides extensibility through <b>tabs, connectors, and bots</b>, while admins manage app permissions, monitor <b>usage analytics</b>, and troubleshoot issues.'},
+                        {t: 'h4', x: 'Administrative roles, delegation, and user access'},
+                        {t: 'ul', x: [
+                            '<b>Global Administrator:</b> Full access across Microsoft 365, including Teams; use sparingly for security.',
+                            '<b>Teams Administrator:</b> Manages team creation, policies, and app integrations in the <b>Teams Admin Center</b>.',
+                            '<b>Delegate permissions:</b> Modified directly in Teams under <b>Settings &gt; Delegation &gt; Manage Delegates</b>.',
+                            '<b>Everyday user access:</b> Tied to <b>Microsoft 365 group membership</b>. Adding a user to a team automatically grants access to <b>team chats and channels</b>, <b>shared files stored in SharePoint</b>, and <b>integrated apps and calendars</b>—no elevated roles are needed unless managing team settings or policies.'
+                        ]},
+                        {t: 'h4', x: 'Teams and channels'},
+                        {t: 'ul', x: [
+                            '<b>Team creation:</b> Created manually by users or admins, or <b>automatically when a Microsoft 365 group is provisioned</b> through methods that include team creation (such as creating a group inside Teams). Admins define settings, membership, and privacy (<b>public or private</b>). <b>Example:</b> a <b>“Product Development”</b> team with channels for <b>Design</b>, <b>Engineering</b>, and <b>QA</b>.',
+                            '<b>Channel types:</b> <b>Standard</b> (open to all team members), <b>Private</b> (restricted to selected members), and <b>Shared</b> (across multiple teams).',
+                            '<b>Channel management:</b> Organize by topic, project, or function, and configure <b>moderation</b>, <b>posting permissions</b>, and <b>tabs</b>. <b>Example:</b> adding a <b>private channel for leadership discussions</b> inside Product Development keeps sensitive topics confidential and restricted to designated members.'
+                        ]},
+                        {t: 'h4', x: 'Policy configuration'},
+                        {t: 'p', x: 'Admins create policies in the Teams Admin Center, assign them to users or groups, and monitor compliance to balance productivity and security:'},
+                        {t: 'table', h: ['Policy type', 'Controls and real-world example'], r: [
+                            ['Meeting policies', 'Control meeting features such as <b>recording, transcription, and anonymous join</b>. <b>Example:</b> allow meeting recording for <b>managers</b> while restricting it for <b>general staff</b> to balance productivity with privacy.'],
+                            ['Messaging policies', 'Control <b>chat features, file sharing, GIFs, stickers, and external chat</b> based on compliance requirements. <b>Example:</b> disable <b>GIFs and stickers</b> in chats for <b>regulated departments</b> to maintain professionalism and organizational standards.'],
+                            ['App permissions', 'Approve or block <b>non-Microsoft and custom apps</b>, configure integration settings, and monitor usage. <b>Example:</b> allow <b>Planner</b> and <b>Power BI</b> integration while blocking unapproved non-Microsoft apps to reduce security risks.']
+                        ]},
+                        {t: 'h4', x: 'Integration and automation'},
+                        {t: 'ul', x: [
+                            '<b>Tabs:</b> Pin apps such as <b>SharePoint, OneNote, and Power BI</b> inside channels for quick access to resources and dashboards without leaving Teams.',
+                            '<b>Connectors:</b> Integrate external services like project management or CRM systems (e.g., <b>Trello</b> or <b>Salesforce</b>). <b>Example:</b> pinning a SharePoint document library and a Power BI dashboard in the <b>“Project Status”</b> channel while connectors pull updates from Trello or Salesforce.',
+                            '<b>Bots and Power Automate workflows:</b> Bots automate routine tasks (helpdesk, HR inquiries, project management), while Power Automate routes approvals or sends channel-based notifications. <b>Example:</b> a <b>helpdesk bot</b> answers common IT questions automatically while a <b>Power Automate</b> workflow routes unresolved issues to the appropriate technician.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/4-examine-exchange-teams-sharepoint" target="_blank" rel="noopener noreferrer">Examine Microsoft Exchange, Teams, and SharePoint</a> on Microsoft Learn.'}
                 ]
             },
 
@@ -1861,7 +2038,7 @@
                 m1u10: [],
                 m2u2: [["What links data across services for Copilot?", "Microsoft Graph."], ["Where do files shared in a Teams channel live?", "In the team’s SharePoint site."]],
                 m2u3: [["Where do you check for an Exchange Online outage?", "Service Health in the Microsoft 365 admin center."], ["Where are OneDrive settings managed?", "SharePoint admin center."]],
-                m2u4: [["Which mailbox suits support@ for a team?", "Shared mailbox."], ["Legal needs deleted mail preserved. What do you apply?", "Litigation hold."]],
+                m2u4: [["Which mailbox suits support@ for a team, and when does it need a license?", "A shared mailbox; it does not require a separate license unless users access it with mobile devices."], ["Legal needs deleted mail and original versions preserved for discovery. What do you apply?", "Litigation hold (configured in the EAC with a hold duration)."], ["How are everyday user mailbox capabilities (like managing own settings or owned distribution groups) assigned in Exchange Online?", "Through role assignment policies managed in the EAC—not by assigning admin roles directly."], ["How do you restrict a single folder in a SharePoint library that is otherwise open to all site members?", "Break permission inheritance on that folder and apply unique permissions."], ["Where do you modify delegated user permissions in Microsoft Teams?", "Directly in Teams under Settings > Delegation > Manage Delegates."]],
                 m2u5: [["Block downloads on unmanaged devices but allow viewing. How?", "Conditional Access session controls with Defender for Cloud Apps."]],
                 m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."]],
                 m3u2: [["Match only your real employee IDs. Which classifier?", "Exact Data Match."], ["Retention label or policy for a whole location?", "Retention policy."]],
@@ -1933,6 +2110,7 @@
                 ['m2u2', 'Ecosystem layers', ['Identity>Services>Data (Graph)>Intelligence (Copilot)', 'Security and compliance applies across all layers']],
                 ['m2u3', 'New user onboarding', ['Create user>Set location>Assign licence>Enable MFA>Add to groups']],
                 ['m2u4', 'Mail flow', ['Sender>Exchange Online filtering>Transport rules>Mailbox']],
+                ['m2u4', 'SharePoint permission model', ['Site>Library (inherits)>Folder (break inheritance if unique)>Item']],
                 ['m2u5', 'Device-based access', ['Intune checks device>Compliant?>Conditional Access>Allow or block']],
                 ['m2u6', 'Custom role', ['Define permissions>Set scope>Assign group>Review and audit']],
                 ['m3u2', 'Protecting data', ['Discover>Classify>Label>Protect>Retain or delete']],
