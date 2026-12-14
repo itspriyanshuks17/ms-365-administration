@@ -1317,41 +1317,178 @@
 
             {
                 id: 'm2u5', group: 'Module 2: Core services and admin controls', title: 'Unit 5: Security, identity and compliance foundations', blocks: [
-                    {t: 'p', x: 'Baseline controls use <b>Microsoft Entra, Microsoft Purview and Microsoft Intune</b>, applied through the admin center and PowerShell, with automation and reporting.'},
-                    {t: 'card', h: 'Device access policies', x: [{t: 'ul', x: ['<b>Device compliance policies (Intune):</b> minimum standards: encryption (BitLocker), antivirus, firewall status, minimum OS version, password complexity. A compliant device is flagged in Intune and used as a Conditional Access condition. Example: Windows 11 laptops accessing SharePoint need BitLocker and Defender Antivirus.', '<b>Conditional Access based on device state:</b> compliant, hybrid Azure AD joined, or Intune-managed. Example: Teams and Exchange only for compliant and hybrid-joined devices; or browser-only sessions on personal devices.', '<b>App protection policies:</b> app-level, <b>no full device enrolment</b>; block copy to personal apps, block access from <b>rooted</b> (Android) or <b>jailbroken</b> (iOS) devices that have bypassed OS security.']}]},
-                    {t: 'card', h: 'Conditional Access configuration', x: [{t: 'ul', x: ['<b>User and group targeting:</b> e.g. MFA for the Finance group on Exchange Online; block guests from SharePoint unless on a compliant device.', '<b>Sign-in risk evaluation:</b> signals from Defender for Identity and others (unfamiliar location, impossible travel, leaked credentials, malware); actions: MFA, block, password reset.', '<b>Session controls</b> (via Defender for Cloud Apps): limit download, copy, print even after access is granted; e.g. browser-only SharePoint with no download from unmanaged devices.', 'Admin builds a policy by choosing users or groups, cloud apps, conditions (sign-in risk, device platform), then action (require MFA, block, session control).']}]},
-                    {
-                        t: 'card', h: 'Content protection policies', x: [{
-                            t: 'table', h: ['Tool', 'What it does', 'Example'], r: [
-                                ['Sensitivity labels (Purview Information Protection)', 'Classify and protect; encryption, restricted groups, headers, footers, watermarks; manual or automatic', '"Confidential - Legal" encrypts and limits to Legal; adds watermark'],
-                                ['DLP', 'Detect sensitive data (card, health, government ID); block, notify, alert; across Outlook, SharePoint, Teams', 'Block email with SSNs to external recipients; incident logged in Purview portal'],
-                                ['Retention policies', 'Preserve or delete by business and regulatory need; emails, documents, Teams messages', 'HR site: keep 7 years, then auto-delete unless on legal hold']]
-                        }]
-                    },
-                    {
-                        t: 'card', h: 'Deployment, monitoring and best practices', x: [
-                            {t: 'ul', x: ['<b>Microsoft Purview portal:</b> DLP alerts, audit logs, policy matches, reports.', '<b>Microsoft Entra admin center:</b> Conditional Access sign-in logs showing applied policies.', '<b>Intune reporting dashboards:</b> compliance status, app protection enforcement, trends.']},
-                            {t: 'h4', x: 'Best practices'},
-                            {t: 'ul', x: ['Start with a <b>pilot group</b> before organisation-wide rollout.', 'Use <b>built-in templates</b> for DLP and Conditional Access (e.g. "Protect sensitive information").', 'Review audit logs and policy reports regularly.', 'Educate users on why policies exist (labels, DLP triggers).', 'Use <b>Power Automate</b> to automate alerts and enforcement.']}]
-                    }
+                    {t: 'p', x: 'Securing Microsoft 365 environments begins with strong identity controls, access policies, and compliance configurations that protect users, devices, and data against unauthorized access and misuse across <b>Exchange Online</b>, <b>SharePoint Online</b>, and <b>Microsoft Teams</b>. Administrators configure baseline policies for <b>device access</b>, <b>Conditional Access</b>, and <b>content protection</b> primarily using <b>Microsoft Entra</b>, <b>Microsoft Purview</b>, and <b>Microsoft Intune</b>—applied through the Microsoft 365 admin center and PowerShell, and paired with automation and reporting for ongoing visibility.'},
+                    {t: 'card', h: 'Device access policies', x: [
+                        {t: 'p', x: 'Device access policies ensure only trusted, compliant devices meeting organizational security standards can connect to Exchange Online, SharePoint Online, and Teams. <b>Microsoft Intune</b> integrates with <b>Microsoft Entra ID</b> to evaluate device health and compliance in real time.'},
+                        {t: 'h4', x: 'Key configuration areas'},
+                        {t: 'ul', x: [
+                            '<b>Device compliance policies (Microsoft Intune):</b> Define minimum security standards—encryption (e.g., <b>BitLocker</b> for Windows), antivirus protection, firewall status, minimum OS version, and password complexity. Compliant devices are marked <b>“compliant”</b> in Intune and used as a condition in Entra ID Conditional Access. <b>Example:</b> require all Windows 11 laptops accessing SharePoint Online to have BitLocker enabled and Defender Antivirus running; noncompliant devices are denied access until resolved.',
+                            '<b>Conditional Access based on device state (Microsoft Entra ID):</b> Evaluate whether a device is <b>compliant</b>, <b>hybrid Azure AD joined</b>, or <b>managed by Intune</b> to enforce Zero Trust principles. <b>Examples:</b> block access to Teams and Exchange Online unless the device is both compliant and hybrid Azure AD joined; or allow personal devices via <b>browser-only sessions</b> with limited functionality.',
+                            '<b>App protection policies (BYOD / unmanaged devices):</b> Operate at the <b>app level without requiring full device enrollment</b>. Secure corporate data inside apps like Outlook and Teams on iOS and Android by restricting copy/paste into personal apps, blocking local data saving, and blocking access from rooted or jailbroken devices.'
+                        ]},
+                        {t: 'table', h: ['Compromised device state', 'What it means'], r: [
+                            ['Rooted device', 'A smartphone or tablet (typically Android) modified to gain privileged <b>“root access”</b> over the OS—bypassing manufacturer/carrier restrictions to alter system files and install unauthorized apps, which disables built-in security features.'],
+                            ['Jailbroken device', 'A smartphone or tablet (typically iOS) modified to remove manufacturer-imposed restrictions—granting root access to install unauthorized apps, customize system behavior, and bypass OS-enforced security controls.']
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Conditional Access policies', x: [
+                        {t: 'p', x: 'Conditional Access (CA) is a dynamic access control engine built into <b>Microsoft Entra ID</b>. It evaluates signals—user identity, device compliance, location, and risk level—to grant, block, or limit access. Admins configure CA by targeting <b>users or groups</b>, selecting <b>cloud apps</b> (e.g., Exchange Online, Teams), defining <b>conditions</b> (sign-in risk, device platform), and choosing <b>actions</b> (require MFA, block access, or apply session controls via Microsoft Defender for Cloud Apps).'},
+                        {t: 'ul', x: [
+                            '<b>User and group targeting:</b> Tailor access controls by role, department, or risk profile (executives and finance often need stricter controls). <b>Examples:</b> require <b>MFA</b> for all members of the <b>Finance</b> group accessing Exchange Online; block <b>guest users</b> from SharePoint unless using a compliant device.',
+                            '<b>Sign-in risk evaluation:</b> Assesses each sign-in attempt using signals from <b>Microsoft Defender for Identity</b> and other sources to detect anomalies—<b>unfamiliar locations</b>, <b>impossible travel</b>, <b>leaked credentials</b>, and <b>malware indicators</b>. <b>Example:</b> a sign-in from an IP address in an unvisited country/region is flagged as high risk, triggering a CA policy that blocks access to all Microsoft 365 services and requires identity verification plus a password reset.',
+                            '<b>Session controls (Microsoft Defender for Cloud Apps):</b> Limit user actions during an active session even after access is granted—restricting <b>downloading files</b>, <b>copying data</b>, or <b>printing documents</b>. <b>Examples:</b> allow browser-based SharePoint Online access from unmanaged devices while blocking downloads and printing; restrict clipboard access in Teams so sensitive data cannot be copied into personal apps.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Content protection policies', x: [
+                        {t: 'p', x: 'Content protection provides a unified approach to securing data across Exchange, SharePoint, and Teams via classification, labeling, and policy enforcement. Protection can be applied <b>manually by users</b> or <b>automatically through content inspection</b> (detecting personal identifiers, financial records, or health information).'},
+                        {t: 'table', h: ['Tool', 'Capabilities and enforcement', 'Worked example'], r: [
+                            ['Sensitivity labels (Microsoft Purview Information Protection)', 'Classify and protect data across M365; apply <b>encryption</b>, restrict access to specific groups, and add visual markings (<b>headers, footers, watermarks</b>). Applied manually or automatically via predefined rules.', 'A <b>“Confidential – Legal”</b> label applied to a Word document encrypts the file, restricts opening to the Legal group, and adds a watermark and header—protecting it at rest and in transit.'],
+                            ['Data Loss Prevention (DLP)', 'Monitors and controls sharing of sensitive data using content inspection (credit card numbers, health records, government IDs). Can <b>block actions, notify users, or generate admin alerts</b> across Outlook, SharePoint, and Teams.', 'A DLP policy blocks an Outlook email containing <b>Social Security numbers</b> to external recipients, notifies the user of the policy violation, and logs the incident in the Microsoft Purview portal.'],
+                            ['Retention policies', 'Manages data lifecycle by preserving or deleting emails, documents, and Teams messages according to business and regulatory requirements (supports compliance, reduces storage costs, and improves governance). Can retain indefinitely or delete after a set period.', 'An HR SharePoint site retention policy preserves all documents for <b>7 years</b>, then automatically deletes them unless placed on <b>legal hold</b>.']
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Policy deployment, monitoring, and best practices', x: [
+                        {t: 'h4', x: 'Ongoing monitoring and auditing'},
+                        {t: 'ul', x: [
+                            '<b>Microsoft Purview portal:</b> Insights into DLP alerts, audit logs, policy matches, user activity, and compliance audit reports.',
+                            '<b>Microsoft Entra admin center:</b> Detailed Conditional Access sign-in logs showing which policies were evaluated and whether access was granted or blocked.',
+                            '<b>Intune reporting dashboards:</b> Visibility into device compliance status, app protection enforcement, and trends over time.',
+                            '<b>Monitoring example:</b> an admin spots DLP alerts in Purview showing repeated attempts to share sensitive HR employee data in Teams; audit logs reveal the attempts came from unmanaged devices, prompting tighter Conditional Access policies.'
+                        ]},
+                        {t: 'h4', x: 'Implementation best practices'},
+                        {t: 'ol', x: [
+                            '<b>Start with a pilot group:</b> Validate policies with a small, representative group to catch overly restrictive rules or DLP false positives (e.g., users blocked by outdated device configurations) before org-wide rollout.',
+                            '<b>Use built-in templates:</b> Accelerate deployment and reduce complexity with preconfigured DLP and Conditional Access templates (e.g., the <b>“Protect sensitive information”</b> DLP template for credit cards and SSNs).',
+                            '<b>Review audit logs and policy reports regularly:</b> Spot patterns such as repeated unauthorized-location attempts or spikes in DLP-blocked emails that indicate users need guidance or thresholds need tuning.',
+                            '<b>Educate users on how policies work and why they matter:</b> Use short videos, interactive modules, or live sessions (e.g., a quick tutorial on labeling documents) to foster compliance and reduce support tickets.',
+                            '<b>Use automation tools like Power Automate:</b> Streamline enforcement and alerting—such as notifying the security team and user when a DLP rule triggers, or revoking access when a device becomes noncompliant.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/5-establish-security-foundations" target="_blank" rel="noopener noreferrer">Establish security, identity, and compliance foundations</a> on Microsoft Learn.'}
                 ]
             },
 
             {
-                id: 'm2u6', group: 'Module 2: Core services and admin controls', title: 'Unit 6: Assign admin roles with RBAC', blocks: [
-                    {t: 'card', h: 'RBAC concepts', x: [{t: 'ul', x: ['RBAC restricts access to authorised users by organisational role, using built-in and custom admin roles.', 'Built on <b>least privilege</b> and <b>separation of duties</b> (e.g. separate Global Administrator from Billing Administrator; helpdesk resets passwords but cannot manage compliance policies).', 'Example split: IT support manages users and devices; compliance manages audit logs and DLP; communications manages Teams and Exchange.']}]},
-                    {t: 'card', h: 'Predefined roles', x: [{t: 'ul', x: ['Most common delegation method; built-in roles cover users, passwords, Exchange, Teams, compliance.', 'Exchange Admin gets Exchange only; Teams Admin cannot see mailboxes or compliance; prevents <b>privilege creep</b>.', 'Assign in the Microsoft 365 admin center (search users or groups, review permissions) or PowerShell for bulk (e.g. Helpdesk Admin to a security group).']}]},
-                    {
-                        t: 'card', h: 'Custom roles', x: [{t: 'p', x: 'For finer control when built-in roles are too broad (e.g. contractor with read-only user profiles; healthcare role limited to authorised medical staff). Created in Microsoft Entra ID.'},
-                        {t: 'ul', x: ['<b>1. Define permissions:</b> pick exactly what is needed (e.g. "Read Audit Logs", no write permissions).', '<b>2. Assign scope:</b> limit to groups, departments or resources (Teams management scoped to the Marketing group).', '<b>3. Assign users or groups:</b> groups preferred; membership changes update access automatically (Project Admin role for a project group).']}]
-                    },
-                    {
-                        t: 'card', h: 'Secure delegation and auditing', x: [{t: 'ul', x: ['<b>Use groups</b> for role assignment (remove from IT Support group to revoke User Admin).', '<b>Review role assignments regularly</b> (e.g. remove contractor still holding SharePoint Admin).', '<b>Document</b> role definitions, assignments and rationale for audits.', 'Revoke temporary elevation as soon as the task is done.']},
-                        {t: 'h4', x: 'Monitor and audit'},
-                        {t: 'ul', x: ['<b>Microsoft Purview portal audit logs:</b> role changes and admin activity.', '<b>Entra admin center:</b> current assignments and patterns (e.g. Global Admin assigned out of hours).', '<b>Automated alerts</b> for changes to critical roles (Global Admin, Compliance Admin).']},
+                id: 'm2u6', group: 'Module 2: Core services and admin controls', title: 'Unit 6: Assign admin roles using Role-Based Access Control', blocks: [
+                    {t: 'p', x: 'As organizations grow, it is impractical and unsafe for a single administrator to manage all security, compliance, and service configuration. <b>Role-Based Access Control (RBAC)</b> provides a structured, auditable model for delegating administrative responsibilities based on the <b>principle of least privilege</b>—granting users and admins only the permissions needed for their specific tasks, nothing more and nothing less.'},
+                    {t: 'card', h: 'RBAC concepts and separation of duties', x: [
+                        {t: 'ul', x: [
+                            '<b>Least privilege:</b> Minimizes accidental or malicious changes, supports compliance, and prevents privilege abuse (e.g., a helpdesk technician can reset passwords but cannot manage compliance policies or access sensitive data).',
+                            '<b>Departmental role alignment:</b> Separate teams receive only their relevant roles—<b>IT support</b> manages user accounts and devices, <b>compliance</b> accesses audit logs and DLP policies, and <b>communications</b> manages Teams and Exchange settings.',
+                            '<b>Separation of duties:</b> Prevents any single individual from having unchecked power (similar to separating who approves financial transactions from who processes them). In Microsoft 365, separate roles such as <b>Global Administrator</b> and <b>Billing Administrator</b> to reduce fraud/error and meet regulatory standards.'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Predefined vs. custom admin roles', x: [
+                        {t: 'h4', x: 'Assign predefined admin roles'},
+                        {t: 'ul', x: [
+                            'Most common delegation method; Microsoft provides built-in roles for common tasks (managing users, resetting passwords, Exchange, Teams, compliance).',
+                            '<b>Prevents privilege creep:</b> Assigning <b>Exchange Admin</b> grants Exchange settings only (not SharePoint or Teams); <b>Teams Admin</b> manages Teams policies without seeing Exchange mailboxes or compliance features.',
+                            '<b>How to assign:</b> Use the <b>Microsoft 365 admin center</b> (search users or groups, review permissions, assign) or <b>PowerShell</b> for bulk assignments and reporting (e.g., assigning <b>Helpdesk Admin</b> to all members of a support security group).'
+                        ]},
+                        {t: 'h4', x: 'Create and assign custom roles'},
+                        {t: 'p', x: 'When predefined roles are too broad, create custom roles in <b>Microsoft Entra ID</b> (e.g., giving a contractor read-only access to user profiles without modifying settings, or a healthcare role limiting patient-record access to authorized medical staff).'},
+                        {t: 'ol', x: [
+                            '<b>Define permissions for the custom role:</b> Identify exact permissions needed (e.g., reading directory data, managing devices, administering specific apps) and exclude unnecessary write/modify rights—such as a role with only <b>“Read Audit Logs”</b>.',
+                            '<b>Assign scope to the custom role:</b> Limit permissions to specific groups, departments, or resources (e.g., scoping a Teams management custom role to the <b>Marketing</b> group so it cannot touch other departments’ Teams).',
+                            '<b>Assign users or groups to the custom role:</b> Prefer groups so membership changes automatically update role assignments (e.g., assigning a custom <b>“Project Admin”</b> role to a product-launch project group).'
+                        ]}
+                    ]},
+                    {t: 'card', h: 'Secure delegation, monitoring, and best practices', x: [
+                        {t: 'h4', x: 'Delegate responsibilities securely'},
+                        {t: 'ul', x: [
+                            '<b>Use groups for role assignment:</b> Assign roles (e.g., <b>User Admin</b>) to security groups (e.g., <b>“IT Support”</b>) rather than individuals so removing a departing technician from the group instantly revokes admin rights and avoids orphaned permissions.',
+                            '<b>Regularly review role assignments:</b> Run scheduled audits to catch outdated permissions and prevent privilege creep (e.g., a monthly audit reveals a contractor still holds <b>SharePoint Admin</b> after their contract ended).',
+                            '<b>Document role definitions and assignments:</b> Record each role’s purpose, assigned users/groups, and rationale for compliance audits (e.g., proving only the compliance team accesses sensitive audit logs).',
+                            '<b>Revoke temporary elevation promptly:</b> If a helpdesk admin receives temporary elevated permissions for a critical issue, remove them as soon as the task is complete.'
+                        ]},
+                        {t: 'h4', x: 'Monitor and audit role assignments'},
+                        {t: 'ul', x: [
+                            '<b>Review audit logs in the Microsoft Purview portal:</b> Track role changes and admin activities to detect unauthorized changes, investigate incidents, and demonstrate compliance.',
+                            '<b>Track role assignments in the Microsoft Entra admin center:</b> Inspect current role assignments and access patterns (e.g., investigating an out-of-hours <b>Global Admin</b> assignment and updating monitoring rules to flag future occurrences).',
+                            '<b>Set up automated alerts for critical role changes:</b> Configure alerts for assignments or removals of high-risk roles such as <b>Global Admin</b>, <b>Compliance Admin</b>, or sensitive custom roles (e.g., verifying a planned Compliance Admin role rotation).'
+                        ]},
                         {t: 'h4', x: 'Implementation best practices'},
-                        {t: 'ul', x: ['Pilot group first; use built-in role templates; train admins on least privilege; automate with Power Automate.']}]
-                    }
+                        {t: 'ul', x: [
+                            '<b>Start with a pilot group:</b> Test new role assignments (e.g., a new <b>Helpdesk Admin</b> role) with a small representative group and refine overly restrictive permissions before full rollout.',
+                            '<b>Use built-in templates for common scenarios:</b> Accelerate deployment and stay aligned with best practices (e.g., using the <b>Teams Admin</b> template for a new communications manager).',
+                            '<b>Educate users on role management:</b> Train IT staff and admins on RBAC, least privilege, how to request/assign/remove roles, and how to report suspicious activity.',
+                            '<b>Automate workflows:</b> Use tools like <b>Power Automate</b> to streamline role assignment and removal workflows.'
+                        ]}
+                    ]},
+                    {t: 'note', x: 'For the official unit, see <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/6-assign-admin-roles-rbac" target="_blank" rel="noopener noreferrer">Assign admin roles using Role-Based Access Control</a> on Microsoft Learn.'}
+                ]
+            },
+
+            {
+                id: 'm2u7', group: 'Module 2: Core services and admin controls', title: 'Unit 7: Module assessment - Core services and admin controls', blocks: [
+                    {t: 'p', x: 'Test your knowledge of Module 2 (Microsoft 365 ecosystem, admin centers, Exchange/SharePoint/Teams configuration, security/compliance foundations, and RBAC) with this ten-question knowledge check.'},
+                    {
+                        t: 'card', h: 'Check your knowledge', x: [
+                            {t: 'assessment', id: 'module2-core-services-assessment', questions: [
+                                {
+                                    prompt: 'Which Microsoft 365 service is primarily responsible for identity and access management across all other services?',
+                                    options: ['Microsoft Teams', 'Microsoft Copilot', 'Microsoft Entra ID'],
+                                    answer: 2,
+                                    explanation: 'Microsoft Entra ID provides identity and access management across Microsoft 365 services.'
+                                },
+                                {
+                                    prompt: 'Which of the following tools provides a centralized console for data governance, compliance management, and risk mitigation in Microsoft 365?',
+                                    options: ['Microsoft Purview', 'Microsoft Graph', 'Microsoft Defender XDR'],
+                                    answer: 0,
+                                    explanation: 'Microsoft Purview is the centralized platform for data governance, compliance management, and risk mitigation.'
+                                },
+                                {
+                                    prompt: 'What is the primary benefit of using Role-Based Access Control (RBAC) in Microsoft 365 administration?',
+                                    options: ['It allows any user to manage all settings in the tenant.', 'It restricts system access based on organizational roles, supporting least privilege.', 'It enables automatic mailbox provisioning for new users.'],
+                                    answer: 1,
+                                    explanation: 'RBAC restricts administrative access by organizational role, enforcing the principle of least privilege.'
+                                },
+                                {
+                                    prompt: 'Which Microsoft 365 service is primarily used for personal cloud storage?',
+                                    options: ['Teams', 'Exchange Online', 'OneDrive'],
+                                    answer: 2,
+                                    explanation: 'OneDrive provides personal cloud file storage and syncing for individual users.'
+                                },
+                                {
+                                    prompt: 'Which service acts as the collaboration hub in Microsoft 365?',
+                                    options: ['Exchange Online', 'Microsoft Teams', 'SharePoint Online'],
+                                    answer: 1,
+                                    explanation: 'Microsoft Teams is the central collaboration hub bringing together chat, meetings, calls, files, and apps.'
+                                },
+                                {
+                                    prompt: 'What is a shared mailbox in Exchange Online used for?',
+                                    options: ['Personal email', 'Video calls', 'Group communication'],
+                                    answer: 2,
+                                    explanation: 'Shared mailboxes let multiple users access and manage a common email address (such as support@contoso.com) for group communication.'
+                                },
+                                {
+                                    prompt: 'What does a retention policy in Exchange Online do?',
+                                    options: ['Deletes emails immediately', 'Specifies how long messages are retained before deletion', 'Blocks all incoming mail'],
+                                    answer: 1,
+                                    explanation: 'Retention policies manage the email lifecycle by defining how long messages are kept before deletion.'
+                                },
+                                {
+                                    prompt: 'What is the role of sensitivity labels in Microsoft Purview?',
+                                    options: ['To classify and protect data', 'To delete files', 'To grant admin rights'],
+                                    answer: 0,
+                                    explanation: 'Sensitivity labels classify and protect data across Microsoft 365 with encryption, access restrictions, and visual markings.'
+                                },
+                                {
+                                    prompt: 'What is the main benefit of using Role-Based Access Control (RBAC) in Microsoft 365?',
+                                    options: ['Granting all users full admin rights', 'Assigning permissions based on job responsibilities', 'Allowing anonymous access'],
+                                    answer: 1,
+                                    explanation: 'RBAC aligns administrative permissions with specific job responsibilities so admins only have the access they need.'
+                                },
+                                {
+                                    prompt: 'What does a conditional access policy do in Microsoft 365?',
+                                    options: ['Allows unrestricted access', 'Deletes user accounts', 'Enforces access controls based on identity, device, and risk'],
+                                    answer: 2,
+                                    explanation: 'Conditional Access evaluates identity, device compliance, location, and risk signals to allow, limit, or block access.'
+                                }
+                            ]}
+                        ]
+                    },
+                    {t: 'note', x: 'See the <a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/7-knowledge-check" target="_blank" rel="noopener noreferrer">Module assessment</a> on Microsoft Learn.'}
                 ]
             },
 
@@ -2039,8 +2176,9 @@
                 m2u2: [["What links data across services for Copilot?", "Microsoft Graph."], ["Where do files shared in a Teams channel live?", "In the team’s SharePoint site."]],
                 m2u3: [["Where do you check for an Exchange Online outage?", "Service Health in the Microsoft 365 admin center."], ["Where are OneDrive settings managed?", "SharePoint admin center."]],
                 m2u4: [["Which mailbox suits support@ for a team, and when does it need a license?", "A shared mailbox; it does not require a separate license unless users access it with mobile devices."], ["Legal needs deleted mail and original versions preserved for discovery. What do you apply?", "Litigation hold (configured in the EAC with a hold duration)."], ["How are everyday user mailbox capabilities (like managing own settings or owned distribution groups) assigned in Exchange Online?", "Through role assignment policies managed in the EAC—not by assigning admin roles directly."], ["How do you restrict a single folder in a SharePoint library that is otherwise open to all site members?", "Break permission inheritance on that folder and apply unique permissions."], ["Where do you modify delegated user permissions in Microsoft Teams?", "Directly in Teams under Settings > Delegation > Manage Delegates."]],
-                m2u5: [["Block downloads on unmanaged devices but allow viewing. How?", "Conditional Access session controls with Defender for Cloud Apps."]],
-                m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."]],
+                m2u5: [["Block downloads on unmanaged devices but allow viewing. How?", "Conditional Access session controls with Defender for Cloud Apps."], ["What is the difference between a rooted device and a jailbroken device?", "Rooted (typically Android) gains root access to bypass carrier/manufacturer limits; jailbroken (typically iOS) removes manufacturer restrictions to gain root access and bypass OS security controls."], ["Which tool lets you protect corporate data in Outlook/Teams on BYOD without full device enrollment?", "Intune App Protection Policies."]],
+                m2u6: [["A helpdesk only resets passwords. What do you assign?", "A narrow built-in role such as Password Administrator, never Global Administrator."], ["What are the three steps to create a custom role in Microsoft Entra ID?", "1. Define permissions, 2. Assign scope, 3. Assign users or groups."], ["Why assign admin roles to security groups instead of individual users?", "Membership changes automatically update role assignments—removing a user from the group immediately revokes their admin rights."]],
+                m2u7: [],
                 m3u2: [["Match only your real employee IDs. Which classifier?", "Exact Data Match."], ["Retention label or policy for a whole location?", "Retention policy."]],
                 m3u3: [["Which tool shows activity even when no policy fired?", "Activity Explorer."]],
                 m3u4: [["You need review sets and redaction. Which eDiscovery?", "Premium."], ["What is shadow AI?", "AI tools used without IT approval or oversight."]],
