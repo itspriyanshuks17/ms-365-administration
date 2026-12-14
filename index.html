@@ -6,9 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A guided collection of Microsoft 365 administration topics based on Microsoft Learn.">
     <title>Microsoft 365 Administration | Learning Hub</title>
+    <script>
+        (() => {
+            let savedTheme;
+            try {
+                savedTheme = localStorage.getItem('m365-learning-theme');
+            } catch (error) {
+                console.warn('Unable to read the saved theme preference.', error);
+            }
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme;
+        })();
+    </script>
     <style>
         :root {
-            color-scheme: light dark;
+            color-scheme: light;
             --bg: #f5f8fc;
             --surface: #fff;
             --surface-raised: #fff;
@@ -23,21 +35,20 @@
             --shadow: 0 16px 38px #12355b12
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0e1624;
-                --surface: #141f30;
-                --surface-raised: #19263a;
-                --text: #edf4ff;
-                --muted: #a7b6cc;
-                --line: #2a3a52;
-                --accent: #78baff;
-                --accent-dark: #a6d2ff;
-                --accent-soft: #1b3049;
-                --hero-start: #102b4d;
-                --hero-end: #174e83;
-                --shadow: 0 16px 38px #00000030
-            }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0e1624;
+            --surface: #141f30;
+            --surface-raised: #19263a;
+            --text: #edf4ff;
+            --muted: #a7b6cc;
+            --line: #2a3a52;
+            --accent: #78baff;
+            --accent-dark: #a6d2ff;
+            --accent-soft: #1b3049;
+            --hero-start: #102b4d;
+            --hero-end: #174e83;
+            --shadow: 0 16px 38px #00000030
         }
 
         * {
@@ -122,6 +133,33 @@
             border: 1px solid var(--line);
             border-radius: 8px;
             color: var(--text)
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
         }
 
         .page {
@@ -471,7 +509,7 @@
             }
 
             .site-nav {
-                gap: 12px
+                gap: 8px
             }
 
             .site-nav a {
@@ -482,8 +520,21 @@
                 display: none
             }
 
+            .site-nav a[href*="#revision"] {
+                display: none
+            }
+
             .site-nav .nav-cta {
                 padding: 7px 10px
+            }
+
+            .theme-toggle {
+                width: 40px;
+                padding: 8px
+            }
+
+            .theme-label {
+                display: none
             }
 
             .hero {
@@ -525,6 +576,12 @@
             }
         }
 
+        @media (max-width: 520px) {
+            .brand span:last-child {
+                display: none
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto
@@ -550,6 +607,10 @@
                 <a href="#modules">Learning modules</a>
                 <a href="ms365-administration.html#revision">Quick revision</a>
                 <a class="nav-cta" href="ms365-administration.html">Open study notes <span aria-hidden="true">→</span></a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                    <span id="themeIcon" aria-hidden="true">☾</span>
+                    <span class="theme-label" id="themeLabel">Dark theme</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -660,6 +721,35 @@
             <p>Study notes are a learning companion; Microsoft Learn is the source for the official learning path.</p>
         </div>
     </footer>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const button = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            const storageKey = 'm365-learning-theme';
+
+            function updateButton(theme) {
+                const dark = theme === 'dark';
+                icon.textContent = dark ? '☀' : '☾';
+                label.textContent = dark ? 'Light theme' : 'Dark theme';
+                button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+                button.setAttribute('aria-pressed', String(dark));
+            }
+
+            updateButton(root.dataset.theme);
+            button.addEventListener('click', () => {
+                const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                root.dataset.theme = theme;
+                updateButton(theme);
+                try {
+                    localStorage.setItem(storageKey, theme);
+                } catch (error) {
+                    console.warn('Unable to save the theme preference.', error);
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
